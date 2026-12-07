@@ -414,24 +414,24 @@
     .bg-water { background: linear-gradient(90deg, #0284c7 0%, #38bdf8 60%, #bae6fd 100%); box-shadow: 0 0 10px rgba(56, 189, 248, 0.4); }
     .bg-warn  { background: linear-gradient(90deg, #be123c 0%, #f43f5e 60%, #fda4af 100%) !important; box-shadow: 0 0 10px rgba(251, 113, 133, 0.5) !important; }
 
-    /* ================= KHU VỰC ĐIỀU KHIỂN ================= */
-    .control-card { padding: 6px 10px; background: linear-gradient(145deg, rgba(26, 33, 44, 0.8) 0%, rgba(12, 15, 22, 0.89) 100%); }
+    /* ================= KHU VỰC ĐIỀU KHIỂN (GỌN NHẸ) ================= */
+    .control-card { padding: 6px 8px; background: linear-gradient(145deg, rgba(26, 33, 44, 0.8) 0%, rgba(12, 15, 22, 0.89) 100%); }
     .ctrl-item {
       display: flex; justify-content: space-between; align-items: center;
-      padding: 13px 10px; min-height: 58px; gap: 12px; border-radius: 15px;
+      padding: 8px 10px; min-height: 44px; gap: 10px; border-radius: 13px;
       cursor: pointer; user-select: none; border: 1px solid transparent;
       transition: background 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, transform 0.16s ease;
     }
     .ctrl-item:hover { background: rgba(255, 255, 255, 0.05); }
     .ctrl-item:active { background: rgba(255, 255, 255, 0.09); transform: scale(0.99); }
-    .ctrl-item + .ctrl-item { margin-top: 4px; }
+    .ctrl-item + .ctrl-item { margin-top: 2px; }
 
     .ctrl-item.pump-running { background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(52, 211, 153, 0.05)); border-color: rgba(52, 211, 153, 0.35); box-shadow: 0 0 18px rgba(52, 211, 153, 0.14); }
     .ctrl-item.shade-active { background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(251, 191, 36, 0.05)); border-color: rgba(251, 191, 36, 0.35); box-shadow: 0 0 18px rgba(251, 191, 36, 0.12); }
     .ctrl-item.test-running { background: linear-gradient(135deg, rgba(124, 58, 237, 0.2), rgba(167, 139, 250, 0.06)); border-color: rgba(167, 139, 250, 0.42); box-shadow: 0 0 18px rgba(167, 139, 250, 0.16); }
 
-    .ctrl-title { display: flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 600; }
-    .ctrl-sub { font-size: 12px; color: var(--muted-card); margin-top: 3px; line-height: 1.35; }
+    .ctrl-title { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; line-height: 1.25; }
+    .ctrl-sub { font-size: 11px; color: var(--muted-card); margin-top: 2px; line-height: 1.3; }
 
     .live-dot { display: none; width: 7px; height: 7px; border-radius: 50%; animation: ledBlink 1s ease-in-out infinite; flex-shrink: 0; }
     .ctrl-item.pump-running .live-dot.green  { display: inline-block; background: var(--green);  box-shadow: 0 0 8px var(--green); }
@@ -439,21 +439,21 @@
     .ctrl-item.test-running .live-dot.purple { display: inline-block; background: var(--purple); box-shadow: 0 0 8px var(--purple); }
 
     .toggle {
-      width: 54px; height: 31px; border-radius: 999px; position: relative; flex-shrink: 0; cursor: pointer;
+      width: 44px; height: 25px; border-radius: 999px; position: relative; flex-shrink: 0; cursor: pointer;
       background: linear-gradient(135deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.1));
       border: 1px solid rgba(255, 255, 255, 0.16); box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
       transition: background 0.25s ease, box-shadow 0.25s ease;
     }
     .toggle::after {
-      content: ''; position: absolute; top: 2.5px; left: 3px; width: 24px; height: 24px; border-radius: 50%;
-      background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 100%); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.38);
+      content: ''; position: absolute; top: 2px; left: 2.5px; width: 19px; height: 19px; border-radius: 50%;
+      background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 100%); box-shadow: 0 2px 5px rgba(0, 0, 0, 0.38);
       transition: transform 0.25s cubic-bezier(0.34, 1.4, 0.64, 1);
     }
     .toggle.on-auto  { background: linear-gradient(135deg, #0284c7 0%, #38bdf8 100%); box-shadow: 0 0 14px rgba(56, 189, 248, 0.4); }
     .toggle.on-pump  { background: linear-gradient(135deg, #059669 0%, #34d399 100%); box-shadow: 0 0 14px rgba(52, 211, 153, 0.45); }
     .toggle.on-shade { background: linear-gradient(135deg, #d97706 0%, #fbbf24 100%); box-shadow: 0 0 14px rgba(251, 191, 36, 0.42); }
     .toggle.on-test  { background: linear-gradient(135deg, #7c3aed 0%, #a78bfa 100%); box-shadow: 0 0 14px rgba(167, 139, 250, 0.45); }
-    .toggle.on-auto::after, .toggle.on-pump::after, .toggle.on-shade::after, .toggle.on-test::after { transform: translateX(22px); }
+    .toggle.on-auto::after, .toggle.on-pump::after, .toggle.on-shade::after, .toggle.on-test::after { transform: translateX(18px); }
 
     /* ================= BIỂU ĐỒ ================= */
     .charts-stack { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
@@ -684,28 +684,27 @@
 
       .dashboard-body {
         display: grid;
-        grid-template-columns: 390px 1fr;
-        grid-template-rows: auto auto auto;
+        grid-template-columns: 330px 1fr;
+        grid-template-rows: auto 1fr auto;
         grid-template-areas:
           "control chat"
-          "charts charts"
-          "history history";
-        gap: 20px;
-        align-items: stretch;
+          "history chat"
+          "charts charts";
+        gap: 16px 20px;
+        align-items: start;
       }
-      .block-control    { grid-area: control; }
-      .block-quick-chat { grid-area: chat; }
+      .block-control    { grid-area: control; align-self: start; }
+      .block-quick-chat { grid-area: chat; align-self: stretch; }
       .block-charts     { grid-area: charts; }
-      .block-history    { grid-area: history; }
-      .block-control .control-card { flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+      .block-history    { grid-area: history; align-self: stretch; }
+      .block-control .control-card { flex: none; padding: 6px 8px; }
       .block-quick-chat .chat-card { flex: 1; }
-      .block-history .history-card { flex: 1; display: flex; flex-direction: column; padding: 16px 18px; }
-      .history-list { gap: 11px; font-size: 13px; }
+      .block-history .history-card { flex: 1; display: flex; flex-direction: column; padding: 13px 15px; }
+      .history-list { gap: 9px; font-size: 12.2px; }
       .history-list li:nth-child(n + 4) { display: flex; }
-      .history-list li { padding-bottom: 9px; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
+      .history-list li { padding-bottom: 8px; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
       .history-list li:last-child { padding-bottom: 0; border-bottom: none; }
-      .control-card { padding: 8px 12px; }
-      .ctrl-item { padding: 14px 12px; }
+      .ctrl-item { padding: 9px 10px; min-height: 44px; }
 
       .charts-stack { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; flex: 1; }
       .chart-card { padding: 16px 18px 14px; display: flex; flex-direction: column; }
@@ -744,20 +743,79 @@
       font-size: 10.8px;
     }
 
+    /* ================= HIỆU ỨNG ĐỘNG CHO CHATBOT ================= */
+    @keyframes chatAuraFloat {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.55; }
+      50%      { transform: translate3d(14px, -10px, 0) scale(1.08); opacity: 0.85; }
+    }
+    @keyframes orbBreathe {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.36), 0 8px 20px rgba(16, 185, 129, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.35); }
+      50%      { box-shadow: 0 0 0 6px rgba(52, 211, 153, 0), 0 10px 26px rgba(56, 189, 248, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.45); }
+    }
+    @keyframes orbSpinSlow {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+    @keyframes bubblePopUser {
+      0%   { opacity: 0; transform: translate3d(10px, 10px, 0) scale(0.94); }
+      70%  { opacity: 1; transform: translate3d(-1px, -1px, 0) scale(1.01); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+    @keyframes bubblePopBot {
+      0%   { opacity: 0; transform: translate3d(-10px, 10px, 0) scale(0.94); }
+      70%  { opacity: 1; transform: translate3d(1px, -1px, 0) scale(1.01); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+    @keyframes btnShineSweep {
+      0%   { transform: translateX(-120%) skewX(-20deg); }
+      100% { transform: translateX(240%) skewX(-20deg); }
+    }
+    @keyframes typingBounce {
+      0%, 60%, 100% { transform: translateY(0) scale(0.9); opacity: 0.45; }
+      30%           { transform: translateY(-5px) scale(1.1); opacity: 1; }
+    }
+
     /* ================= KHUNG CHATBOT (HIỆN ĐẠI & LIQUID GLASS BENTO) ================= */
     .chat-card {
-      --glass-tint: rgba(52, 211, 153, 0.16);
+      --glass-tint: rgba(52, 211, 153, 0.2);
+      position: relative;
       background: linear-gradient(
-        150deg,
-        rgba(17, 38, 38, 0.86) 0%,
-        rgba(13, 19, 28, 0.93) 55%,
-        rgba(8, 11, 17, 0.96) 100%
+        148deg,
+        rgba(16, 40, 40, 0.88) 0%,
+        rgba(12, 18, 28, 0.94) 55%,
+        rgba(7, 10, 16, 0.97) 100%
       );
-      border-color: rgba(52, 211, 153, 0.3);
+      border-color: rgba(52, 211, 153, 0.34);
       display: flex;
       flex-direction: column;
       gap: 12px;
       transform: translate3d(0, 0, 0);
+      box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.42),
+        0 0 28px rgba(16, 185, 129, 0.08),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.28);
+    }
+
+    .chat-aura {
+      position: absolute;
+      width: 210px;
+      height: 210px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 1;
+      filter: blur(42px);
+      animation: chatAuraFloat 8s ease-in-out infinite;
+    }
+    .chat-aura.emerald {
+      top: -65px;
+      right: -45px;
+      background: radial-gradient(circle, rgba(52, 211, 153, 0.28) 0%, transparent 70%);
+    }
+    .chat-aura.cyan {
+      bottom: -75px;
+      left: -50px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.22) 0%, transparent 70%);
+      animation-delay: -4s;
     }
 
     .chat-head {
@@ -771,29 +829,44 @@
     .chat-head-left {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 11px;
       min-width: 0;
     }
 
     .chat-avatar {
-      width: 38px;
-      height: 38px;
-      border-radius: 13px;
+      position: relative;
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      background: linear-gradient(135deg, rgba(52, 211, 153, 0.32), rgba(56, 189, 248, 0.22));
-      border: 1px solid rgba(52, 211, 153, 0.48);
-      color: #6ee7b7;
-      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+      background: linear-gradient(135deg, rgba(52, 211, 153, 0.36), rgba(56, 189, 248, 0.24));
+      border: 1px solid rgba(110, 231, 183, 0.55);
+      color: #a7f3d0;
+      animation: orbBreathe 3.4s ease-in-out infinite;
+      overflow: hidden;
+    }
+    .chat-avatar::after {
+      content: '';
+      position: absolute;
+      inset: -40%;
+      background: conic-gradient(from 0deg, transparent 0%, rgba(255, 255, 255, 0.28) 25%, transparent 50%);
+      animation: orbSpinSlow 7s linear infinite;
+      pointer-events: none;
+    }
+    .chat-avatar svg {
+      position: relative;
+      z-index: 2;
+      filter: drop-shadow(0 0 6px rgba(52, 211, 153, 0.6));
     }
 
     .chat-title-main {
       font-size: 14.5px;
       font-weight: 700;
       color: #f8fafc;
-      line-height: 1.2;
+      line-height: 1.22;
       letter-spacing: -0.1px;
     }
 
@@ -822,34 +895,47 @@
       background: rgba(251, 191, 36, 0.14);
       color: #fde68a;
       white-space: nowrap;
+      transition: all 0.25s ease;
     }
     .chat-pill::before {
       content: '';
-      width: 6px;
-      height: 6px;
+      width: 6.5px;
+      height: 6.5px;
       border-radius: 50%;
       background: currentColor;
-      box-shadow: 0 0 7px currentColor;
+      box-shadow: 0 0 8px currentColor;
     }
     .chat-pill.ready {
-      border-color: rgba(52, 211, 153, 0.48);
+      border-color: rgba(52, 211, 153, 0.5);
       background: rgba(52, 211, 153, 0.16);
       color: #6ee7b7;
     }
     .chat-pill.busy {
-      border-color: rgba(56, 189, 248, 0.5);
-      background: rgba(56, 189, 248, 0.16);
+      border-color: rgba(56, 189, 248, 0.55);
+      background: rgba(56, 189, 248, 0.18);
       color: #7dd3fc;
     }
     .chat-pill.busy::before {
-      animation: ledBlink 1s ease-in-out infinite;
+      animation: ledBlink 0.9s ease-in-out infinite;
+    }
+
+    .chat-count-badge {
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #cbd5e1;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
     }
 
     .chat-ghost-btn {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      border: 1px solid rgba(255, 255, 255, 0.17);
+      border: 1px solid rgba(255, 255, 255, 0.18);
       background: rgba(255, 255, 255, 0.07);
       color: #e2e8f0;
       font-family: inherit;
@@ -859,38 +945,34 @@
       border-radius: 11px;
       cursor: pointer;
       white-space: nowrap;
-      transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease, color 0.2s ease;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.16s ease, color 0.2s ease, box-shadow 0.2s ease;
     }
     .chat-ghost-btn:hover {
-      background: rgba(255, 255, 255, 0.14);
-      border-color: rgba(255, 255, 255, 0.3);
+      background: rgba(52, 211, 153, 0.16);
+      border-color: rgba(52, 211, 153, 0.45);
       color: #ffffff;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.18);
+      transform: translateY(-1px);
     }
-    .chat-ghost-btn:active { transform: scale(0.96); }
-    .chat-ghost-btn.primary-outline {
-      border-color: rgba(52, 211, 153, 0.42);
-      background: rgba(52, 211, 153, 0.12);
-      color: #a7f3d0;
-    }
-    .chat-ghost-btn.primary-outline:hover {
-      background: rgba(52, 211, 153, 0.22);
-      border-color: rgba(52, 211, 153, 0.62);
-    }
+    .chat-ghost-btn:active { transform: scale(0.95); }
 
     /* ================= BỐ CỤC TRANG CHATBOT 2 CỘT HIỆN ĐẠI ================= */
     .chat-workspace {
       display: flex;
       flex-direction: column;
-      gap: 15px;
+      gap: 16px;
       min-width: 0;
     }
 
     .chat-stage {
       padding: 0;
       gap: 0;
-      background: linear-gradient(155deg, rgba(16, 30, 38, 0.88) 0%, rgba(10, 15, 24, 0.94) 55%, rgba(7, 10, 15, 0.97) 100%);
-      border-color: rgba(52, 211, 153, 0.34);
-      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.42), inset 0 1.5px 1px rgba(255, 255, 255, 0.26);
+      background: linear-gradient(155deg, rgba(15, 32, 38, 0.9) 0%, rgba(10, 15, 24, 0.95) 55%, rgba(6, 9, 14, 0.98) 100%);
+      border-color: rgba(52, 211, 153, 0.36);
+      box-shadow:
+        0 22px 48px rgba(0, 0, 0, 0.46),
+        0 0 36px rgba(16, 185, 129, 0.09),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.28);
     }
 
     .chat-stage-header {
@@ -899,43 +981,57 @@
       align-items: center;
       gap: 12px;
       flex-wrap: wrap;
-      padding: 15px 18px;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.01) 100%);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+      padding: 16px 18px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.015) 100%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     }
 
     .chat-stage-body {
+      position: relative;
       display: flex;
       flex-direction: column;
       flex: 1;
       min-height: 0;
-      padding: 14px 16px 16px;
+      padding: 15px 16px 16px;
       gap: 12px;
     }
 
     .chat-welcome-banner {
       display: flex;
+      flex-direction: column;
+      gap: 11px;
+      padding: 14px 15px;
+      border-radius: 17px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.15) 0%, rgba(56, 189, 248, 0.1) 60%, rgba(167, 139, 250, 0.08) 100%);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      transition: all 0.28s ease;
+    }
+    .chat-welcome-banner.is-compact {
+      padding: 10px 13px;
+    }
+    .chat-welcome-banner.is-compact .chat-cap-grid {
+      display: none;
+    }
+    .chat-welcome-top {
+      display: flex;
       align-items: flex-start;
       gap: 12px;
-      padding: 13px 15px;
-      border-radius: 16px;
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.14) 0%, rgba(56, 189, 248, 0.09) 100%);
-      border: 1px solid rgba(52, 211, 153, 0.28);
     }
     .chat-welcome-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 11px;
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      background: rgba(52, 211, 153, 0.2);
-      border: 1px solid rgba(52, 211, 153, 0.4);
+      background: linear-gradient(135deg, rgba(52, 211, 153, 0.28), rgba(56, 189, 248, 0.18));
+      border: 1px solid rgba(52, 211, 153, 0.45);
       color: #6ee7b7;
     }
     .chat-welcome-text h3 {
-      font-size: 13.5px;
+      font-size: 13.8px;
       font-weight: 700;
       color: #f8fafc;
       margin-bottom: 3px;
@@ -944,6 +1040,31 @@
       font-size: 12px;
       line-height: 1.48;
       color: #cbd5e1;
+    }
+
+    .chat-cap-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .chat-cap-item {
+      padding: 9px 10px;
+      border-radius: 12px;
+      background: rgba(6, 11, 18, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .chat-cap-item strong {
+      font-size: 11.5px;
+      color: #a7f3d0;
+      font-weight: 700;
+    }
+    .chat-cap-item span {
+      font-size: 10.8px;
+      color: #94a3b8;
+      line-height: 1.35;
     }
 
     .chat-sidebar {
@@ -959,8 +1080,8 @@
       flex-direction: column;
       gap: 11px;
       transform: translate3d(0, 0, 0);
-      background: linear-gradient(148deg, rgba(24, 32, 44, 0.84) 0%, rgba(11, 15, 22, 0.92) 100%);
-      border-color: rgba(255, 255, 255, 0.15);
+      background: linear-gradient(148deg, rgba(24, 32, 44, 0.86) 0%, rgba(11, 15, 22, 0.94) 100%);
+      border-color: rgba(255, 255, 255, 0.16);
     }
 
     .chat-side-title {
@@ -995,25 +1116,43 @@
     }
     .chat-ctx-tile {
       padding: 10px 11px;
-      border-radius: 13px;
+      border-radius: 14px;
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid rgba(255, 255, 255, 0.09);
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 4px;
+      transition: transform 0.2s ease, border-color 0.25s ease, background 0.25s ease;
     }
-    .chat-ctx-tile.soil  { border-color: rgba(52, 211, 153, 0.24); background: rgba(16, 185, 129, 0.08); }
-    .chat-ctx-tile.temp  { border-color: rgba(251, 191, 36, 0.24); background: rgba(245, 158, 11, 0.08); }
-    .chat-ctx-tile.water { border-color: rgba(56, 189, 248, 0.24); background: rgba(14, 165, 233, 0.08); }
-    .chat-ctx-tile.humid { border-color: rgba(167, 139, 250, 0.24); background: rgba(124, 58, 237, 0.08); }
+    .chat-ctx-tile:hover { transform: translateY(-1.5px); }
+    .chat-ctx-tile.soil  { border-color: rgba(52, 211, 153, 0.28); background: linear-gradient(145deg, rgba(16, 185, 129, 0.12), rgba(16, 185, 129, 0.04)); }
+    .chat-ctx-tile.temp  { border-color: rgba(251, 191, 36, 0.28); background: linear-gradient(145deg, rgba(245, 158, 11, 0.12), rgba(245, 158, 11, 0.04)); }
+    .chat-ctx-tile.water { border-color: rgba(56, 189, 248, 0.28); background: linear-gradient(145deg, rgba(14, 165, 233, 0.12), rgba(14, 165, 233, 0.04)); }
+    .chat-ctx-tile.humid { border-color: rgba(167, 139, 250, 0.28); background: linear-gradient(145deg, rgba(124, 58, 237, 0.12), rgba(124, 58, 237, 0.04)); }
 
+    .chat-ctx-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
     .chat-ctx-label {
       font-size: 10.5px;
       color: #94a3b8;
       font-weight: 500;
     }
+    .chat-ctx-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+    }
+    .chat-ctx-tile.soil .chat-ctx-dot  { background: var(--green); box-shadow: 0 0 6px var(--green); }
+    .chat-ctx-tile.temp .chat-ctx-dot  { background: var(--orange); box-shadow: 0 0 6px var(--orange); }
+    .chat-ctx-tile.water .chat-ctx-dot { background: var(--blue); box-shadow: 0 0 6px var(--blue); }
+    .chat-ctx-tile.humid .chat-ctx-dot { background: var(--purple); box-shadow: 0 0 6px var(--purple); }
+
     .chat-ctx-val {
-      font-size: 16px;
+      font-size: 17px;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
       color: #f8fafc;
@@ -1036,7 +1175,7 @@
     .chat-ctx-meta-row span { color: #94a3b8; }
     .chat-ctx-meta-row strong { color: #f8fafc; font-weight: 600; text-align: right; }
 
-    /* Danh sách câu hỏi gợi ý dạng thẻ bấm */
+    /* Danh sách câu hỏi gợi ý dạng thẻ bấm có icon */
     .chat-prompt-list {
       display: flex;
       flex-direction: column;
@@ -1049,8 +1188,8 @@
       gap: 10px;
       width: 100%;
       padding: 10px 12px;
-      border-radius: 13px;
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.11);
       background: rgba(255, 255, 255, 0.045);
       color: #e2e8f0;
       font-family: inherit;
@@ -1059,70 +1198,51 @@
       text-align: left;
       line-height: 1.38;
       cursor: pointer;
-      transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+      transition: background 0.22s ease, border-color 0.22s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
     }
     .chat-prompt-item:hover {
-      background: rgba(52, 211, 153, 0.13);
-      border-color: rgba(52, 211, 153, 0.42);
+      background: linear-gradient(135deg, rgba(52, 211, 153, 0.16), rgba(56, 189, 248, 0.08));
+      border-color: rgba(52, 211, 153, 0.48);
       color: #ffffff;
+      transform: translateX(3px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
     }
     .chat-prompt-item:active { transform: scale(0.98); }
+    .chat-prompt-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+    .chat-prompt-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: rgba(52, 211, 153, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      color: #6ee7b7;
+    }
     .chat-prompt-arrow {
       flex-shrink: 0;
       color: #6ee7b7;
-      opacity: 0.75;
-      transition: transform 0.2s ease;
+      opacity: 0.7;
+      transition: transform 0.2s ease, opacity 0.2s ease;
     }
     .chat-prompt-item:hover .chat-prompt-arrow {
-      transform: translateX(2px);
+      transform: translateX(3px);
       opacity: 1;
     }
 
-    /* Hộp cấu hình Cloudflare Worker */
-    .chat-config-box {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .chat-config-label {
-      font-size: 11.5px;
-      color: #bae6fd;
-      font-weight: 600;
-    }
+    /* Ghi chú thông tin trợ lý AI */
     .chat-config-note {
       font-size: 11px;
       color: #94a3b8;
       line-height: 1.45;
     }
-    .chat-config-input {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 11px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(8, 13, 22, 0.9);
-      color: #f8fafc;
-      font-family: inherit;
-      font-size: 12.2px;
-      outline: none;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-    .chat-config-input:focus {
-      border-color: var(--blue);
-      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.18);
-    }
-    .chat-config-actions {
-      display: flex;
-      gap: 7px;
-      flex-wrap: wrap;
-    }
-    .chat-config-feedback {
-      font-size: 11.2px;
-      line-height: 1.4;
-      color: #94a3b8;
-      min-height: 16px;
-    }
-    .chat-config-feedback.ok { color: #6ee7b7; }
-    .chat-config-feedback.err { color: #fda4af; }
 
     /* Chip gợi ý trong ô chat nhanh */
     .chat-chips {
@@ -1131,69 +1251,111 @@
       gap: 6px;
     }
     .chat-chip-btn {
-      border: 1px solid rgba(52, 211, 153, 0.28);
-      background: rgba(52, 211, 153, 0.09);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      background: linear-gradient(135deg, rgba(52, 211, 153, 0.11), rgba(56, 189, 248, 0.06));
       color: #d1fae5;
       font-family: inherit;
       font-size: 11.5px;
       font-weight: 500;
-      padding: 6px 10px;
+      padding: 6px 11px;
       border-radius: 999px;
       cursor: pointer;
       text-align: left;
-      transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.16s ease, box-shadow 0.2s ease;
     }
     .chat-chip-btn:hover {
-      background: rgba(52, 211, 153, 0.18);
-      border-color: rgba(52, 211, 153, 0.5);
+      background: linear-gradient(135deg, rgba(52, 211, 153, 0.22), rgba(56, 189, 248, 0.12));
+      border-color: rgba(52, 211, 153, 0.55);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.18);
     }
-    .chat-chip-btn:active { transform: scale(0.97); }
+    .chat-chip-btn:active { transform: scale(0.96); }
 
     /* Vùng tin nhắn hội thoại */
+    .chat-messages-wrap {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-height: 0;
+    }
+
     .chat-messages {
       display: flex;
       flex-direction: column;
-      gap: 11px;
+      gap: 12px;
       overflow-y: auto;
-      padding: 13px;
-      border-radius: 16px;
-      background: rgba(5, 9, 15, 0.58);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 14px;
+      border-radius: 17px;
+      background:
+        radial-gradient(circle at 85% 15%, rgba(52, 211, 153, 0.06), transparent 45%),
+        radial-gradient(circle at 15% 85%, rgba(56, 189, 248, 0.05), transparent 45%),
+        rgba(5, 9, 15, 0.64);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.35);
       -webkit-overflow-scrolling: touch;
+      scroll-behavior: smooth;
       scrollbar-width: thin;
       scrollbar-color: rgba(148, 163, 184, 0.35) transparent;
     }
     .chat-messages::-webkit-scrollbar { width: 6px; }
     .chat-messages::-webkit-scrollbar-track { background: transparent; }
     .chat-messages::-webkit-scrollbar-thumb {
-      background: rgba(148, 163, 184, 0.3);
+      background: rgba(148, 163, 184, 0.32);
       border-radius: 999px;
     }
     .chat-messages.compact {
-      min-height: 118px;
-      max-height: 190px;
+      min-height: 124px;
+      max-height: 196px;
     }
     .chat-messages.full {
-      min-height: 320px;
-      max-height: 460px;
+      min-height: 330px;
+      max-height: 470px;
       flex: 1;
     }
+
+    .chat-scroll-bottom {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      z-index: 5;
+      display: none;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(52, 211, 153, 0.5);
+      background: rgba(10, 22, 26, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: #6ee7b7;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+      transition: transform 0.16s ease, background 0.2s ease;
+    }
+    .chat-scroll-bottom.show { display: inline-flex; }
+    .chat-scroll-bottom:hover { background: rgba(16, 40, 42, 0.96); transform: translateY(-1px); }
+    .chat-scroll-bottom:active { transform: scale(0.95); }
 
     .chat-msg {
       display: flex;
       flex-direction: column;
       max-width: 88%;
       gap: 4px;
-      animation: fadeSlideIn 0.22s ease;
     }
     .chat-msg.user {
       align-self: flex-end;
       align-items: flex-end;
+      animation: bubblePopUser 0.32s cubic-bezier(0.22, 1.25, 0.36, 1);
     }
     .chat-msg.assistant,
     .chat-msg.system {
       align-self: flex-start;
       align-items: flex-start;
+      animation: bubblePopBot 0.32s cubic-bezier(0.22, 1.25, 0.36, 1);
     }
 
     .chat-msg-row {
@@ -1203,47 +1365,89 @@
       max-width: 100%;
     }
     .chat-mini-bot {
-      width: 24px;
-      height: 24px;
-      border-radius: 8px;
+      width: 26px;
+      height: 26px;
+      border-radius: 9px;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      background: linear-gradient(135deg, rgba(52, 211, 153, 0.28), rgba(56, 189, 248, 0.18));
-      border: 1px solid rgba(52, 211, 153, 0.42);
-      color: #6ee7b7;
+      background: linear-gradient(135deg, rgba(52, 211, 153, 0.32), rgba(56, 189, 248, 0.2));
+      border: 1px solid rgba(52, 211, 153, 0.48);
+      color: #a7f3d0;
       font-size: 10px;
       font-weight: 700;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2);
     }
 
     .chat-bubble {
-      padding: 10px 13px;
-      border-radius: 16px;
+      padding: 10.5px 14px;
+      border-radius: 17px;
       font-size: 13px;
-      line-height: 1.54;
-      white-space: pre-wrap;
+      line-height: 1.56;
       word-break: break-word;
+      transition: border-color 0.2s ease, background 0.2s ease;
     }
     .chat-msg.user .chat-bubble {
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.36) 0%, rgba(6, 148, 122, 0.26) 100%);
-      border: 1px solid rgba(52, 211, 153, 0.48);
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.38) 0%, rgba(6, 148, 122, 0.26) 100%);
+      border: 1px solid rgba(52, 211, 153, 0.52);
       color: #f8fafc;
       border-bottom-right-radius: 5px;
-      box-shadow: 0 6px 16px rgba(16, 185, 129, 0.15);
+      box-shadow: 0 8px 20px rgba(16, 185, 129, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      white-space: pre-wrap;
     }
     .chat-msg.assistant .chat-bubble {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.095) 0%, rgba(255, 255, 255, 0.05) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.045) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.15);
       color: #f1f5f9;
       border-bottom-left-radius: 5px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+    .chat-msg.assistant .chat-bubble:hover {
+      border-color: rgba(52, 211, 153, 0.32);
     }
     .chat-msg.system .chat-bubble {
-      background: rgba(251, 191, 36, 0.11);
-      border: 1px solid rgba(251, 191, 36, 0.32);
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.13), rgba(245, 158, 11, 0.07));
+      border: 1px solid rgba(251, 191, 36, 0.34);
       color: #fef3c7;
       font-size: 12.2px;
       border-bottom-left-radius: 5px;
+      white-space: pre-wrap;
+    }
+
+    /* Định dạng đoạn văn & danh sách trong tin nhắn AI */
+    .chat-rich-p {
+      margin: 0;
+    }
+    .chat-rich-p + .chat-rich-p,
+    .chat-rich-p + .chat-rich-ul,
+    .chat-rich-ul + .chat-rich-p {
+      margin-top: 7px;
+    }
+    .chat-rich-ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding-left: 2px;
+    }
+    .chat-rich-li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .chat-rich-bullet {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      margin-top: 7px;
+      flex-shrink: 0;
+      background: #34d399;
+      box-shadow: 0 0 7px rgba(52, 211, 153, 0.75);
+    }
+    .chat-bubble strong {
+      color: #a7f3d0;
+      font-weight: 700;
     }
 
     .chat-meta-row {
@@ -1265,55 +1469,57 @@
       font-size: 10.2px;
       font-weight: 600;
       cursor: pointer;
-      padding: 1px 5px;
+      padding: 1.5px 6px;
       border-radius: 6px;
       transition: color 0.18s ease, background 0.18s ease;
     }
     .chat-copy-btn:hover {
       color: #6ee7b7;
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(52, 211, 153, 0.14);
     }
 
     /* Hiệu ứng 3 chấm đang trả lời */
-    @keyframes typingBounce {
-      0%, 60%, 100% { transform: translateY(0); opacity: 0.45; }
-      30%           { transform: translateY(-4px); opacity: 1; }
-    }
     .typing-dots {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 3px 2px;
+      padding: 4px 3px;
     }
     .typing-dots span {
-      width: 6.5px;
-      height: 6.5px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
-      background: #6ee7b7;
+      background: linear-gradient(135deg, #6ee7b7, #38bdf8);
+      box-shadow: 0 0 8px rgba(52, 211, 153, 0.6);
       animation: typingBounce 1.15s ease-in-out infinite;
     }
     .typing-dots span:nth-child(2) { animation-delay: 0.16s; }
     .typing-dots span:nth-child(3) { animation-delay: 0.32s; }
 
-    /* Thanh nhập tin nhắn kiểu hiện đại */
+    /* Thanh nhập tin nhắn kiểu hiện đại có hiệu ứng sáng viền */
     .chat-form {
+      position: relative;
       display: flex;
       gap: 8px;
       align-items: center;
-      padding: 6px;
-      border-radius: 16px;
-      background: rgba(8, 13, 21, 0.88);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      padding: 6px 6px 6px 10px;
+      border-radius: 17px;
+      background: rgba(8, 13, 21, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.4);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
     }
     .chat-form:focus-within {
-      border-color: rgba(52, 211, 153, 0.58);
-      box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.14);
+      border-color: rgba(52, 211, 153, 0.65);
+      box-shadow:
+        0 0 0 3.5px rgba(52, 211, 153, 0.15),
+        0 10px 24px rgba(16, 185, 129, 0.14);
+      transform: translateY(-1px);
     }
     .chat-input {
       flex: 1;
       min-width: 0;
-      padding: 8px 10px;
+      padding: 8px 6px;
       border: none;
       background: transparent;
       color: #f8fafc;
@@ -1329,30 +1535,52 @@
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
       padding-right: 2px;
+      transition: color 0.2s ease;
     }
+    .chat-char-count.near-limit { color: #fbbf24; }
 
     .chat-send-btn {
+      position: relative;
+      overflow: hidden;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      border: 1px solid rgba(52, 211, 153, 0.55);
-      background: linear-gradient(135deg, #059669 0%, #34d399 100%);
-      color: #052e16;
+      border: 1px solid rgba(110, 231, 183, 0.6);
+      background: linear-gradient(135deg, #059669 0%, #10b981 48%, #34d399 100%);
+      color: #042f1a;
       font-family: inherit;
       font-size: 12.8px;
       font-weight: 700;
-      padding: 9px 14px;
-      border-radius: 12px;
+      padding: 9.5px 15px;
+      border-radius: 13px;
       cursor: pointer;
       white-space: nowrap;
       flex-shrink: 0;
-      box-shadow: 0 6px 16px rgba(16, 185, 129, 0.28);
-      transition: transform 0.15s ease, filter 0.2s ease, opacity 0.2s ease;
+      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      transition: transform 0.16s cubic-bezier(0.22, 1.3, 0.36, 1), filter 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease;
     }
-    .chat-send-btn:hover { filter: brightness(1.06); }
-    .chat-send-btn:active { transform: scale(0.95); }
-    .chat-send-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .chat-send-btn::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+      transform: translateX(-140%) skewX(-20deg);
+      pointer-events: none;
+    }
+    .chat-send-btn:hover {
+      filter: brightness(1.07);
+      box-shadow: 0 8px 22px rgba(16, 185, 129, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+      transform: translateY(-1px);
+    }
+    .chat-send-btn:hover::after {
+      animation: btnShineSweep 0.75s ease forwards;
+    }
+    .chat-send-btn:active { transform: scale(0.94); }
+    .chat-send-btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
 
     .chat-safety-note {
       display: flex;
@@ -1366,10 +1594,14 @@
       padding: 0 2px;
     }
 
+    @media (max-width: 440px) {
+      .chat-cap-grid { grid-template-columns: 1fr; }
+    }
+
     @media (max-width: 380px) {
       .dock-item { font-size: 10px; padding: 7px 2px; }
       .dock-item svg { width: 17px; height: 17px; }
-      .chat-send-btn { padding: 8px 11px; font-size: 12px; }
+      .chat-send-btn { padding: 8.5px 12px; font-size: 12px; }
       .chat-char-count { display: none; }
     }
 
@@ -1377,16 +1609,16 @@
       .glass-dock-wrap { max-width: 540px; }
       .glass-dock { grid-template-columns: repeat(4, 1fr); }
       .dock-item { font-size: 13px; padding: 10px 14px; }
-      .block-quick-chat .chat-messages.compact { flex: 1; min-height: 125px; max-height: 225px; }
+      .block-quick-chat .chat-messages.compact { flex: 1; min-height: 130px; max-height: 230px; }
 
       .chat-workspace {
         display: grid;
-        grid-template-columns: 335px 1fr;
+        grid-template-columns: 345px 1fr;
         gap: 20px;
         align-items: start;
       }
       .chat-stage {
-        min-height: 620px;
+        min-height: 640px;
       }
       .chat-messages.full {
         min-height: 410px;
@@ -1627,22 +1859,29 @@
           <!-- Ô CHAT NHANH VỚI CHATBOT -->
           <div class="section-block block-quick-chat">
             <div class="section-title">Trợ lý Chatbot AI</div>
-            <div class="card chat-card">
+            <div class="card chat-card liquid-glass">
+              <div class="chat-aura emerald" aria-hidden="true"></div>
+              <div class="chat-aura cyan" aria-hidden="true"></div>
+
               <div class="chat-head">
                 <div class="chat-head-left">
                   <span class="chat-avatar" aria-hidden="true">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z"/>
+                      <path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/>
                     </svg>
                   </span>
                   <div>
                     <div class="chat-title-main">Hỏi nhanh về vườn cây</div>
-                    <div class="chat-sub-main">Giải thích thông số hiện tại • Không tự bật thiết bị</div>
+                    <div class="chat-sub-main">Đọc trực tiếp số đo cảm biến • Chỉ tư vấn</div>
                   </div>
                 </div>
                 <div class="chat-head-actions">
-                  <span class="chat-pill" id="quickChatStatus">Chưa gắn Worker</span>
-                  <button type="button" class="chat-ghost-btn" onclick="switchTab('chat')">Mở toàn trang</button>
+                  <span class="chat-pill ready" id="quickChatStatus">Sẵn sàng</span>
+                  <button type="button" class="chat-ghost-btn" onclick="switchTab('chat')">
+                    <span>Mở toàn trang</span>
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                  </button>
                 </div>
               </div>
 
@@ -1651,10 +1890,13 @@
                 <button type="button" class="chat-chip-btn" data-prompt="Khi nào hệ thống tự bật bơm và khi nào tự đóng mái che?">Quy tắc tự tưới & mái che</button>
               </div>
 
-              <div class="chat-messages compact" id="quickChatMessages" aria-live="polite"></div>
+              <div class="chat-messages-wrap">
+                <div class="chat-messages compact" id="quickChatMessages" aria-live="polite"></div>
+                <button type="button" class="chat-scroll-bottom" id="quickScrollBottomBtn" aria-label="Cuộn xuống tin mới nhất">↓ Mới nhất</button>
+              </div>
 
               <form class="chat-form" id="quickChatForm">
-                <input type="text" class="chat-input" id="quickChatInput" maxlength="500" placeholder="Nhập câu hỏi nhanh về cây hoặc thông số..." autocomplete="off">
+                <input type="text" class="chat-input" id="quickChatInput" maxlength="500" placeholder="Hỏi nhanh về độ ẩm đất, nhiệt độ, mái che..." autocomplete="off">
                 <button type="submit" class="chat-send-btn" id="quickChatSendBtn">
                   <span>Gửi</span>
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
@@ -1772,10 +2014,10 @@
         <div class="section-title">Không gian Trợ lý AI • Vườn Thông Minh</div>
 
         <div class="chat-workspace">
-          <!-- CỘT TRÁI: NGỮ CẢNH TRỰC TIẾP, GỢI Ý & KẾT NỐI WORKER -->
+          <!-- CỘT TRÁI: NGỮ CẢNH TRỰC TIẾP, GỢI Ý & NGUYÊN TẮC AN TOÀN -->
           <aside class="chat-sidebar">
             <!-- Thẻ ngữ cảnh cảm biến -->
-            <div class="card chat-side-card">
+            <div class="card chat-side-card liquid-glass">
               <div class="chat-side-title">
                 <span class="chat-side-title-left">
                   <span class="chat-side-dot"></span>
@@ -1786,19 +2028,31 @@
 
               <div class="chat-ctx-grid">
                 <div class="chat-ctx-tile soil">
-                  <span class="chat-ctx-label">Độ ẩm đất</span>
+                  <div class="chat-ctx-top">
+                    <span class="chat-ctx-label">Độ ẩm đất</span>
+                    <span class="chat-ctx-dot"></span>
+                  </div>
                   <span class="chat-ctx-val" id="chatCtxSoil">--</span>
                 </div>
                 <div class="chat-ctx-tile temp">
-                  <span class="chat-ctx-label">Nhiệt độ</span>
+                  <div class="chat-ctx-top">
+                    <span class="chat-ctx-label">Nhiệt độ</span>
+                    <span class="chat-ctx-dot"></span>
+                  </div>
                   <span class="chat-ctx-val" id="chatCtxTemp">--</span>
                 </div>
                 <div class="chat-ctx-tile water">
-                  <span class="chat-ctx-label">Mực nước</span>
+                  <div class="chat-ctx-top">
+                    <span class="chat-ctx-label">Mực nước</span>
+                    <span class="chat-ctx-dot"></span>
+                  </div>
                   <span class="chat-ctx-val" id="chatCtxWater">--</span>
                 </div>
                 <div class="chat-ctx-tile humid">
-                  <span class="chat-ctx-label">Độ ẩm KK</span>
+                  <div class="chat-ctx-top">
+                    <span class="chat-ctx-label">Độ ẩm KK</span>
+                    <span class="chat-ctx-dot"></span>
+                  </div>
                   <span class="chat-ctx-val" id="chatCtxHumid">--</span>
                 </div>
               </div>
@@ -1820,7 +2074,7 @@
             </div>
 
             <!-- Thẻ câu hỏi gợi ý nhanh -->
-            <div class="card chat-side-card">
+            <div class="card chat-side-card liquid-glass">
               <div class="chat-side-title">
                 <span class="chat-side-title-left">
                   <span class="chat-side-dot purple"></span>
@@ -1830,56 +2084,87 @@
 
               <div class="chat-prompt-list">
                 <button type="button" class="chat-prompt-item chat-chip-btn" data-prompt="Dựa trên các số đo cảm biến hiện tại, tôi cần kiểm tra những gì ở chậu cây?">
-                  <span>Phân tích các số đo hiện tại & gợi ý kiểm tra</span>
+                  <span class="chat-prompt-left">
+                    <span class="chat-prompt-badge" aria-hidden="true">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+                    </span>
+                    <span>Phân tích số đo hiện tại & gợi ý kiểm tra</span>
+                  </span>
                   <svg class="chat-prompt-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
                 </button>
+
                 <button type="button" class="chat-prompt-item chat-chip-btn" data-prompt="Nếu lá cây xuất hiện đốm vàng hoặc héo mép lá, tôi nên kiểm tra các nguyên nhân nào trước?">
-                  <span>Kiểm tra khi lá bị đốm vàng hoặc héo mép</span>
+                  <span class="chat-prompt-left">
+                    <span class="chat-prompt-badge" aria-hidden="true">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+                    </span>
+                    <span>Kiểm tra khi lá bị đốm vàng hoặc héo mép</span>
+                  </span>
                   <svg class="chat-prompt-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
                 </button>
+
                 <button type="button" class="chat-prompt-item chat-chip-btn" data-prompt="Giải thích nguyên lý khóa chống cháy bơm khi mực nước <= 15% và khóa chéo 400ms giữa bơm với servo.">
-                  <span>Giải thích khóa chống cháy bơm & khóa chéo</span>
+                  <span class="chat-prompt-left">
+                    <span class="chat-prompt-badge" aria-hidden="true">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    </span>
+                    <span>Giải thích khóa chống cháy bơm & khóa chéo</span>
+                  </span>
                   <svg class="chat-prompt-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
                 </button>
+
                 <button type="button" class="chat-prompt-item chat-chip-btn" data-prompt="Khi mất Wi-Fi thì điều khiển trực tiếp tại mạch bằng cảm biến chạm TTP223 như thế nào?">
-                  <span>Hướng dẫn dùng cảm biến chạm TTP223</span>
+                  <span class="chat-prompt-left">
+                    <span class="chat-prompt-badge" aria-hidden="true">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 11V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v0"/><path d="M14 10V4a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>
+                    </span>
+                    <span>Hướng dẫn dùng cảm biến chạm TTP223</span>
+                  </span>
                   <svg class="chat-prompt-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
                 </button>
               </div>
             </div>
 
-            <!-- Thẻ cấu hình kết nối Cloudflare Worker -->
-            <div class="card chat-side-card">
+            <!-- Thẻ thông tin nguyên tắc an toàn -->
+            <div class="card chat-side-card liquid-glass">
               <div class="chat-side-title">
                 <span class="chat-side-title-left">
                   <span class="chat-side-dot blue"></span>
-                  <span>Kết nối Cloudflare Worker</span>
+                  <span>Nguyên tắc hoạt động</span>
                 </span>
               </div>
 
-              <div class="chat-config-box" id="workerConfigBox">
-                <label class="chat-config-label" for="workerUrlInput">Địa chỉ Worker (HTTPS):</label>
-                <input type="url" class="chat-config-input" id="workerUrlInput" placeholder="https://vuon-chatbot.ten-cua-ban.workers.dev">
-                <div class="chat-config-actions">
-                  <button type="button" class="chat-ghost-btn primary-outline" id="btnSaveWorkerUrl">Lưu URL</button>
-                  <button type="button" class="chat-ghost-btn" id="btnTestWorkerUrl">Kiểm tra kết nối</button>
-                  <button type="button" class="chat-ghost-btn" id="btnClearWorkerUrl">Xóa</button>
+              <div class="chat-ctx-meta-list" style="padding-top: 0; border-top: none;">
+                <div class="chat-ctx-meta-row">
+                  <span>Quyền hạn AI</span>
+                  <strong>Chỉ đọc & tư vấn</strong>
                 </div>
-                <div class="chat-config-feedback" id="workerConfigFeedback">Chưa nhập địa chỉ Worker.</div>
-                <p class="chat-config-note">
-                  API Key Gemini được cất kín trong mục <b>Secrets</b> của Cloudflare Worker — tuyệt đối không dán API Key vào ô này hoặc vào GitHub.
-                </p>
+                <div class="chat-ctx-meta-row">
+                  <span>Điều khiển bơm / mái</span>
+                  <strong>Không can thiệp</strong>
+                </div>
+                <div class="chat-ctx-meta-row">
+                  <span>Bảo mật API Key</span>
+                  <strong>Cloudflare Secrets</strong>
+                </div>
               </div>
+              <p class="chat-config-note">
+                Trợ lý AI kết nối qua cầu nối Cloudflare Worker tích hợp sẵn trong mã nguồn, giúp mọi thiết bị truy cập đều trò chuyện ngay mà không lộ khóa API.
+              </p>
             </div>
           </aside>
 
           <!-- CỘT PHẢI: KHUNG HỘI THOẠI CHÍNH -->
-          <div class="card chat-card chat-stage">
+          <div class="card chat-card chat-stage liquid-glass">
+            <div class="chat-aura emerald" aria-hidden="true"></div>
+            <div class="chat-aura cyan" aria-hidden="true"></div>
+
             <div class="chat-stage-header">
               <div class="chat-head-left">
                 <span class="chat-avatar" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z"/>
+                    <path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/>
                   </svg>
                 </span>
                 <div>
@@ -1888,7 +2173,8 @@
                 </div>
               </div>
               <div class="chat-head-actions">
-                <span class="chat-pill" id="fullChatStatus">Chưa gắn Worker</span>
+                <span class="chat-count-badge" id="chatTurnBadge">0 lượt hỏi</span>
+                <span class="chat-pill ready" id="fullChatStatus">Sẵn sàng</span>
                 <button type="button" class="chat-ghost-btn" id="btnClearChat">
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
                   <span>Cuộc trò chuyện mới</span>
@@ -1897,17 +2183,37 @@
             </div>
 
             <div class="chat-stage-body">
-              <div class="chat-welcome-banner">
-                <span class="chat-welcome-icon" aria-hidden="true">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a7 7 0 0 1 7 7c0 2.38-1.19 4.47-3 5.74V17a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2v-2.26C6.19 13.47 5 11.38 5 9a7 7 0 0 1 7-7z"/><line x1="9" y1="22" x2="15" y2="22"/></svg>
-                </span>
-                <div class="chat-welcome-text">
-                  <h3>Chào bạn! Tôi có thể giải thích thông số và gợi ý kiểm tra vườn cây.</h3>
-                  <p>Mỗi câu hỏi bạn gửi sẽ tự động đính kèm số đo cảm biến mới nhất và thời tiết Đà Nẵng. Chatbot chỉ tư vấn — không tự bật bơm, đóng mái che hay thay đổi ngưỡng điều khiển.</p>
+              <div class="chat-welcome-banner" id="chatWelcomeBanner">
+                <div class="chat-welcome-top">
+                  <span class="chat-welcome-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a7 7 0 0 1 7 7c0 2.38-1.19 4.47-3 5.74V17a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2v-2.26C6.19 13.47 5 11.38 5 9a7 7 0 0 1 7-7z"/><line x1="9" y1="22" x2="15" y2="22"/></svg>
+                  </span>
+                  <div class="chat-welcome-text">
+                    <h3>Chào bạn! Tôi có thể giải thích thông số và gợi ý kiểm tra vườn cây.</h3>
+                    <p>Mỗi câu hỏi sẽ tự động đính kèm số đo cảm biến mới nhất và thời tiết Đà Nẵng. Chatbot chỉ tư vấn — không tự bật bơm, đóng mái che hay thay đổi ngưỡng điều khiển.</p>
+                  </div>
+                </div>
+
+                <div class="chat-cap-grid">
+                  <div class="chat-cap-item">
+                    <strong>Đọc cảm biến trực tiếp</strong>
+                    <span>Tự gắn độ ẩm đất, nhiệt độ, mực nước vào câu hỏi</span>
+                  </div>
+                  <div class="chat-cap-item">
+                    <strong>Giải thích logic mạch</strong>
+                    <span>Ngưỡng tưới, đóng mái che, khóa an toàn & TTP223</span>
+                  </div>
+                  <div class="chat-cap-item">
+                    <strong>Gợi ý kiểm tra lá cây</strong>
+                    <span>Nêu khả năng & bước kiểm tra thận trọng</span>
+                  </div>
                 </div>
               </div>
 
-              <div class="chat-messages full" id="fullChatMessages" aria-live="polite"></div>
+              <div class="chat-messages-wrap">
+                <div class="chat-messages full" id="fullChatMessages" aria-live="polite"></div>
+                <button type="button" class="chat-scroll-bottom" id="fullScrollBottomBtn" aria-label="Cuộn xuống tin mới nhất">↓ Tin mới nhất</button>
+              </div>
 
               <form class="chat-form" id="fullChatForm">
                 <input type="text" class="chat-input" id="fullChatInput" maxlength="500" placeholder="Nhập câu hỏi về cây trồng, độ ẩm đất, nhiệt độ hoặc dấu hiệu trên lá..." autocomplete="off">
@@ -1979,6 +2285,8 @@
 
   <script>
     const DB_URL = "https://smart-iot-fcbfb-default-rtdb.asia-southeast1.firebasedatabase.app";
+    // ===== ĐỊA CHỈ CLOUDFLARE WORKER ĐÃ TÍCH HỢP SẴN =====
+    const CHATBOT_WORKER_URL = "https://vuon-thong-minh-chatbot.nguyentuanphat7912.workers.dev/";
     const OPEN_METEO_DN =
       "https://api.open-meteo.com/v1/forecast?latitude=16.0544&longitude=108.2022" +
       "&current=temperature_2m,relative_humidity_2m,precipitation,rain,weather_code,wind_speed_10m,is_day" +
@@ -2890,7 +3198,7 @@
     /* ================= HIỆU ỨNG LIQUID GLASS TRÊN PC ================= */
     function initLiquidGlass() {
       document.querySelectorAll('.liquid-glass').forEach(card => {
-        const isChart = card.classList.contains('chart-card');
+        const isChart = card.classList.contains('chart-card') || card.classList.contains('chat-card') || card.classList.contains('chat-side-card');
         card.addEventListener('pointermove', (e) => {
           if (e.pointerType !== 'mouse') return;
           const rect = card.getBoundingClientRect();
@@ -2939,18 +3247,17 @@
   </script>
 
   <script>
-    /* ================= MODULE CHATBOT & ĐIỀU HƯỚNG 4 MỤC (V3) ================= */
+    /* ================= MODULE CHATBOT & ĐIỀU HƯỚNG 4 MỤC (V5 - HIỆU ỨNG & RICH DOM AN TOÀN) ================= */
     (function () {
-      const WORKER_STORAGE_KEY = 'smartGardenChatWorkerUrl';
-      const DEFAULT_WORKER_URL = ''; // Có thể dán cố định URL Cloudflare Worker (https://...workers.dev) vào đây sau khi deploy
       const CHAT_COOLDOWN_MS = 3000;
-      const CHAT_TIMEOUT_MS = 15000;
+      const CHAT_TIMEOUT_MS = 30000;
       const MAX_HISTORY_SEND = 8;
       const MAX_PROMPT_LEN = 500;
 
       let chatMessages = [];
       let chatSending = false;
       let lastChatSendAt = 0;
+      let revealTimer = null;
 
       function formatNowTime() {
         return new Date().toLocaleTimeString('vi-VN', {
@@ -2960,17 +3267,17 @@
         });
       }
 
-      function getSavedWorkerUrl() {
-        try {
-          const saved = localStorage.getItem(WORKER_STORAGE_KEY);
-          if (saved && saved.trim()) return saved.trim();
-        } catch (e) {}
-        return DEFAULT_WORKER_URL;
+      function getConfiguredWorkerUrl() {
+        if (typeof CHATBOT_WORKER_URL === 'string') {
+          return CHATBOT_WORKER_URL.trim();
+        }
+        return '';
       }
 
       function isValidWorkerUrl(url) {
         if (!url || typeof url !== 'string') return false;
         const trimmed = url.trim();
+        if (!trimmed) return false;
         if (/^AIza[0-9A-Za-z_-]{10,}/.test(trimmed)) return false;
         try {
           const parsed = new URL(trimmed);
@@ -2982,13 +3289,6 @@
         } catch (e) {
           return false;
         }
-      }
-
-      function setConfigFeedback(text, kind) {
-        const el = document.getElementById('workerConfigFeedback');
-        if (!el) return;
-        el.textContent = text;
-        el.className = 'chat-config-feedback' + (kind ? ` ${kind}` : '');
       }
 
       function readRuntimeSnapshot() {
@@ -3033,17 +3333,17 @@
       }
 
       function updateChatStatusBadges(stateOverride) {
-        const workerUrl = getSavedWorkerUrl();
+        const workerUrl = getConfiguredWorkerUrl();
         const hasWorker = isValidWorkerUrl(workerUrl);
 
-        let text = 'Chưa gắn Worker';
+        let text = 'Chưa gắn link Worker';
         let cls = 'chat-pill';
 
         if (stateOverride === 'busy') {
           text = 'AI đang trả lời...';
           cls = 'chat-pill busy';
         } else if (hasWorker) {
-          text = 'Sẵn sàng (Worker)';
+          text = 'Sẵn sàng';
           cls = 'chat-pill ready';
         }
 
@@ -3053,6 +3353,18 @@
           el.className = cls;
           el.textContent = text;
         });
+
+        const turnBadge = document.getElementById('chatTurnBadge');
+        if (turnBadge) {
+          const userTurns = chatMessages.filter((m) => m.role === 'user').length;
+          turnBadge.textContent = `${userTurns} lượt hỏi`;
+        }
+
+        const welcomeBanner = document.getElementById('chatWelcomeBanner');
+        if (welcomeBanner) {
+          const hasConversation = chatMessages.some((m) => m.role === 'user' || m.role === 'assistant');
+          welcomeBanner.classList.toggle('is-compact', hasConversation);
+        }
       }
 
       function refreshChatContextBar() {
@@ -3109,6 +3421,66 @@
         }
       }
 
+      /* Hiển thị an toàn định dạng **in đậm** và danh sách gạch đầu dòng chỉ bằng DOM API (chỉ dùng DOM API thuần) */
+      function appendInlineFormattedText(parentEl, lineText) {
+        const parts = String(lineText || '').split(/(\*\*[^*]+\*\*)/g);
+        parts.forEach((part) => {
+          if (!part) return;
+          if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
+            const strong = document.createElement('strong');
+            strong.textContent = part.slice(2, -2);
+            parentEl.appendChild(strong);
+          } else {
+            parentEl.appendChild(document.createTextNode(part));
+          }
+        });
+      }
+
+      function renderSafeRichBubble(bubbleEl, rawText) {
+        bubbleEl.textContent = '';
+        const lines = String(rawText || '').split(/\r?\n/);
+        let currentList = null;
+
+        lines.forEach((line) => {
+          const trimmed = line.trim();
+          const bulletMatch = trimmed.match(/^(?:[-*•]|\d+[.)])\s+(.*)$/);
+
+          if (bulletMatch) {
+            if (!currentList) {
+              currentList = document.createElement('ul');
+              currentList.className = 'chat-rich-ul';
+              bubbleEl.appendChild(currentList);
+            }
+            const li = document.createElement('li');
+            li.className = 'chat-rich-li';
+
+            const dot = document.createElement('span');
+            dot.className = 'chat-rich-bullet';
+            dot.setAttribute('aria-hidden', 'true');
+
+            const span = document.createElement('span');
+            appendInlineFormattedText(span, bulletMatch[1]);
+
+            li.appendChild(dot);
+            li.appendChild(span);
+            currentList.appendChild(li);
+          } else {
+            currentList = null;
+            if (trimmed === '') {
+              return;
+            }
+            const p = document.createElement('p');
+            p.className = 'chat-rich-p';
+            appendInlineFormattedText(p, trimmed);
+            bubbleEl.appendChild(p);
+          }
+        });
+
+        if (!bubbleEl.hasChildNodes()) {
+          bubbleEl.textContent = String(rawText || '');
+        }
+      }
+
       function createMessageNode(msg) {
         const wrap = document.createElement('div');
         wrap.className = `chat-msg ${msg.role}`;
@@ -3126,7 +3498,13 @@
 
         const bubble = document.createElement('div');
         bubble.className = 'chat-bubble';
-        bubble.textContent = msg.text;
+        const shownText = typeof msg.displayText === 'string' ? msg.displayText : msg.text;
+
+        if (msg.role === 'assistant') {
+          renderSafeRichBubble(bubble, shownText);
+        } else {
+          bubble.textContent = shownText;
+        }
         row.appendChild(bubble);
 
         const metaRow = document.createElement('div');
@@ -3187,11 +3565,26 @@
         return wrap;
       }
 
+      function updateScrollButtonsVisibility() {
+        const pairs = [
+          { boxId: 'quickChatMessages', btnId: 'quickScrollBottomBtn' },
+          { boxId: 'fullChatMessages', btnId: 'fullScrollBottomBtn' }
+        ];
+        pairs.forEach(({ boxId, btnId }) => {
+          const box = document.getElementById(boxId);
+          const btn = document.getElementById(btnId);
+          if (!box || !btn) return;
+          const distFromBottom = box.scrollHeight - box.scrollTop - box.clientHeight;
+          btn.classList.toggle('show', distFromBottom > 48);
+        });
+      }
+
       function scrollChatBoxesToBottom() {
         ['quickChatMessages', 'fullChatMessages'].forEach((id) => {
           const box = document.getElementById(id);
           if (box) box.scrollTop = box.scrollHeight;
         });
+        updateScrollButtonsVisibility();
       }
 
       function renderAllChatBoxes() {
@@ -3211,16 +3604,53 @@
         scrollChatBoxesToBottom();
       }
 
-      function pushChatMessage(role, text) {
-        chatMessages.push({
-          role,
-          text: String(text || ''),
-          time: formatNowTime()
-        });
-        if (chatMessages.length > 40) {
-          chatMessages.shift();
+      function finishActiveReveal() {
+        if (revealTimer) {
+          clearInterval(revealTimer);
+          revealTimer = null;
         }
-        renderAllChatBoxes();
+        chatMessages.forEach((m) => {
+          if (typeof m.displayText === 'string') {
+            delete m.displayText;
+          }
+        });
+      }
+
+      function pushChatMessage(role, text, progressive) {
+        finishActiveReveal();
+        const fullText = String(text || '');
+        const msgObj = {
+          role,
+          text: fullText,
+          time: formatNowTime()
+        };
+
+        if (progressive && role === 'assistant' && fullText.length > 24) {
+          msgObj.displayText = '';
+          chatMessages.push(msgObj);
+          if (chatMessages.length > 40) chatMessages.shift();
+          updateChatStatusBadges();
+
+          let cursor = 0;
+          const step = Math.max(4, Math.ceil(fullText.length / 45));
+          renderAllChatBoxes();
+
+          revealTimer = setInterval(() => {
+            cursor += step;
+            if (cursor >= fullText.length) {
+              finishActiveReveal();
+              renderAllChatBoxes();
+              return;
+            }
+            msgObj.displayText = fullText.slice(0, cursor);
+            renderAllChatBoxes();
+          }, 18);
+        } else {
+          chatMessages.push(msgObj);
+          if (chatMessages.length > 40) chatMessages.shift();
+          updateChatStatusBadges();
+          renderAllChatBoxes();
+        }
       }
 
       function setChatInputsDisabled(disabled) {
@@ -3228,37 +3658,6 @@
           const btn = document.getElementById(id);
           if (btn) btn.disabled = disabled;
         });
-      }
-
-      async function testWorkerConnection() {
-        const inputEl = document.getElementById('workerUrlInput');
-        const candidateUrl = (inputEl && inputEl.value.trim()) || getSavedWorkerUrl();
-
-        if (!isValidWorkerUrl(candidateUrl)) {
-          setConfigFeedback('URL không hợp lệ. Cần bắt đầu bằng https:// (không dán API Key).', 'err');
-          return;
-        }
-
-        setConfigFeedback('Đang kiểm tra kết nối tới Worker...', '');
-        const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), 8000);
-
-        try {
-          const res = await fetch(candidateUrl, { method: 'GET', signal: controller.signal });
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
-          const data = await res.json();
-          if (data && data.ok) {
-            const modelInfo = data.model ? ` (Model: ${data.model})` : '';
-            setConfigFeedback(`Kết nối thành công! Worker sẵn sàng${modelInfo}.`, 'ok');
-          } else {
-            setConfigFeedback('Worker phản hồi nhưng không đúng định dạng kiểm tra.', 'err');
-          }
-        } catch (err) {
-          const msg = err && err.name === 'AbortError' ? 'Hết thời gian chờ (8s)' : (err && err.message ? err.message : 'Lỗi mạng / CORS');
-          setConfigFeedback(`Không kết nối được Worker: ${msg}`, 'err');
-        } finally {
-          clearTimeout(timer);
-        }
       }
 
       async function sendChatQuestion(rawText) {
@@ -3281,13 +3680,13 @@
           return;
         }
 
-        pushChatMessage('user', question);
+        pushChatMessage('user', question, false);
 
-        const workerUrl = getSavedWorkerUrl();
+        const workerUrl = getConfiguredWorkerUrl();
         if (!isValidWorkerUrl(workerUrl)) {
           pushChatMessage(
             'system',
-            'Chưa gắn địa chỉ Cloudflare Worker. Hãy mở tab Chatbot -> mục "Kết nối Cloudflare Worker", dán URL (https://...workers.dev) rồi bấm Lưu URL.'
+            'Chatbot chưa được gắn link Cloudflare Worker. Hãy kiểm tra biến CHATBOT_WORKER_URL trong file HTML.'
           );
           return;
         }
@@ -3340,13 +3739,13 @@
           }
 
           chatSending = false;
-          pushChatMessage('assistant', replyText);
+          pushChatMessage('assistant', replyText, true);
         } catch (err) {
           chatSending = false;
           if (err && err.name === 'AbortError') {
             pushChatMessage(
               'system',
-              'Hết thời gian chờ phản hồi từ Cloudflare Worker (15 giây). Vui lòng kiểm tra kết nối mạng và thử lại.'
+              'Hết thời gian chờ phản hồi từ Cloudflare Worker (30 giây). Vui lòng kiểm tra kết nối mạng và thử lại.'
             );
           } else {
             pushChatMessage(
@@ -3359,15 +3758,19 @@
           chatSending = false;
           setChatInputsDisabled(false);
           updateChatStatusBadges();
-          renderAllChatBoxes();
+          if (!revealTimer) {
+            renderAllChatBoxes();
+          }
         }
       }
 
       function resetChatConversation() {
+        finishActiveReveal();
         chatMessages = [];
         pushChatMessage(
           'system',
-          'Sẵn sàng hỗ trợ! Hãy chọn một câu hỏi gợi ý bên trái hoặc gõ câu hỏi của bạn bên dưới.'
+          'Sẵn sàng hỗ trợ! Hãy chọn một câu hỏi gợi ý hoặc gõ câu hỏi của bạn bên dưới.',
+          false
         );
       }
 
@@ -3423,7 +3826,9 @@
         const fullCount = document.getElementById('fullChatCount');
         if (fullInput && fullCount) {
           fullInput.addEventListener('input', () => {
-            fullCount.textContent = `${fullInput.value.length}/${MAX_PROMPT_LEN}`;
+            const len = fullInput.value.length;
+            fullCount.textContent = `${len}/${MAX_PROMPT_LEN}`;
+            fullCount.classList.toggle('near-limit', len >= 420);
           });
         }
         if (fullForm && fullInput) {
@@ -3431,7 +3836,10 @@
             e.preventDefault();
             const text = fullInput.value;
             fullInput.value = '';
-            if (fullCount) fullCount.textContent = `0/${MAX_PROMPT_LEN}`;
+            if (fullCount) {
+              fullCount.textContent = `0/${MAX_PROMPT_LEN}`;
+              fullCount.classList.remove('near-limit');
+            }
             sendChatQuestion(text);
           });
         }
@@ -3443,52 +3851,24 @@
           });
         });
 
-        const urlInput = document.getElementById('workerUrlInput');
-        if (urlInput) {
-          const saved = getSavedWorkerUrl();
-          urlInput.value = saved;
-          if (isValidWorkerUrl(saved)) {
-            setConfigFeedback('Đã lưu URL Worker trên trình duyệt này.', 'ok');
-          }
-        }
-
-        const saveUrlBtn = document.getElementById('btnSaveWorkerUrl');
-        if (saveUrlBtn && urlInput) {
-          saveUrlBtn.addEventListener('click', () => {
-            const val = urlInput.value.trim();
-            if (!isValidWorkerUrl(val)) {
-              setConfigFeedback('URL không hợp lệ! Chỉ nhập https://...workers.dev, không dán API Key.', 'err');
-              return;
-            }
-            try {
-              localStorage.setItem(WORKER_STORAGE_KEY, val);
-            } catch (e) {}
-            updateChatStatusBadges();
-            setConfigFeedback('Đã lưu URL Cloudflare Worker. Bấm "Kiểm tra kết nối" để thử ngay.', 'ok');
-          });
-        }
-
-        const testUrlBtn = document.getElementById('btnTestWorkerUrl');
-        if (testUrlBtn) {
-          testUrlBtn.addEventListener('click', testWorkerConnection);
-        }
-
-        const clearUrlBtn = document.getElementById('btnClearWorkerUrl');
-        if (clearUrlBtn && urlInput) {
-          clearUrlBtn.addEventListener('click', () => {
-            try {
-              localStorage.removeItem(WORKER_STORAGE_KEY);
-            } catch (e) {}
-            urlInput.value = '';
-            updateChatStatusBadges();
-            setConfigFeedback('Đã xóa địa chỉ Worker khỏi trình duyệt.', '');
-          });
-        }
-
         const clearChatBtn = document.getElementById('btnClearChat');
         if (clearChatBtn) {
           clearChatBtn.addEventListener('click', resetChatConversation);
         }
+
+        ['quickChatMessages', 'fullChatMessages'].forEach((id) => {
+          const box = document.getElementById(id);
+          if (box) {
+            box.addEventListener('scroll', updateScrollButtonsVisibility, { passive: true });
+          }
+        });
+
+        ['quickScrollBottomBtn', 'fullScrollBottomBtn'].forEach((id) => {
+          const btn = document.getElementById(id);
+          if (btn) {
+            btn.addEventListener('click', scrollChatBoxesToBottom);
+          }
+        });
       }
 
       function initChatbot() {
@@ -3513,234 +3893,3 @@
   </script>
 </body>
 </html>
- chatbot-worker Xuất/**
- * Cloudflare Worker làm cầu nối bảo mật giữa Website Vườn Thông Minh và Google Gemini API.
- *
- * CẤU HÌNH TRONG CLOUDFLARE WORKER (Settings -> Variables and Secrets):
- * 1. GEMINI_API_KEY (Secret - BẮT BUỘC): Dán API Key lấy từ Google AI Studio.
- * 2. GEMINI_MODEL   (Text Variable - Tùy chọn): Tên model khả dụng trên tài khoản của bạn
- *    (ví dụ: gemini-2.5-flash hoặc gemini-2.5-flash-lite — kiểm tra trong Google AI Studio).
- * 3. ALLOWED_ORIGIN (Text Variable - Khuyến nghị): Tên miền website của bạn, ví dụ:
- *    https://nguyentuanphat7912-cmd.github.io (nếu để trống sẽ dùng * để thử nghiệm).
- */
-
-const DEFAULT_MODEL = 'gemini-2.5-flash';
-const MAX_QUESTION_LEN = 500;
-const MAX_HISTORY_ITEMS = 8;
-const GEMINI_TIMEOUT_MS = 12000;
-
-const SYSTEM_INSTRUCTION = [
-  'Bạn là Trợ lý AI của hệ thống Vườn Thông Minh IoT (ESP32) dành cho dự án nghiên cứu học sinh.',
-  'Trả lời bằng tiếng Việt rõ ràng, ngắn gọn, dễ hiểu, có cấu trúc gạch đầu dòng khi cần.',
-  'NGUYÊN TẮC AN TOÀN BẮT BUỘC:',
-  '1. Chỉ đọc dữ liệu ngữ cảnh để giải thích và gợi ý kiểm tra thận trọng; KHÔNG tuyên bố đã bật/tắt bơm, đóng/mở mái che hoặc thay đổi ngưỡng điều khiển.',
-  '2. Nếu cảm biến báo chưa có dữ liệu hoặc thiết bị đang ngoại tuyến (dữ liệu cũ), phải nêu rõ điều đó thay vì đoán.',
-  '3. Với dấu hiệu bất thường trên lá, chỉ nêu quan sát, các khả năng thường gặp, bằng chứng từ số đo và gợi ý kiểm tra thực tế; KHÔNG khẳng định chắc chắn bệnh chỉ từ mô tả ngắn và KHÔNG kê đơn/liều lượng thuốc bảo vệ thực vật.',
-  '4. Các ngưỡng hiện tại của mạch ESP32: tưới tự động khi độ ẩm đất < 40% và mực nước > 15%; khóa chống cháy bơm tuyệt đối khi mực nước <= 15%; đóng mái che khi nhiệt độ > 35°C hoặc thời tiết cực đoan và mở lại khi < 34°C; có khóa chéo 400ms giữa bơm và servo.',
-  '5. Thao tác nút chạm TTP223 khi mất Wi-Fi: chạm 1 lần đổi trang OLED, chạm 2 lần bật/tắt bơm tay, nhấn giữ 2 giây đóng/mở mái che tay, chạm 3 lần về chế độ AUTO.'
-].join('\n');
-
-function buildCorsHeaders(request, env) {
-  const configuredOrigin = (env.ALLOWED_ORIGIN || '').trim();
-  const reqOrigin = request.headers.get('Origin') || '';
-  let allowOrigin = '*';
-
-  if (configuredOrigin) {
-    const allowedList = configuredOrigin.split(',').map((s) => s.trim()).filter(Boolean);
-    if (allowedList.includes(reqOrigin)) {
-      allowOrigin = reqOrigin;
-    } else {
-      allowOrigin = allowedList[0];
-    }
-  }
-
-  return {
-    'Access-Control-Allow-Origin': allowOrigin,
-    'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-    'Access-Control-Allow-Headers': 'Content-Type',
-    'Vary': 'Origin'
-  };
-}
-
-function jsonResponse(payload, status, corsHeaders) {
-  return new Response(JSON.stringify(payload), {
-    status,
-    headers: {
-      'Content-Type': 'application/json; charset=utf-8',
-      ...corsHeaders
-    }
-  });
-}
-
-function summarizeContext(ctx) {
-  if (!ctx || typeof ctx !== 'object') {
-    return 'Không có dữ liệu cảm biến đi kèm.';
-  }
-
-  const lines = [];
-  const onlineStr =
-    ctx.deviceOnline === true
-      ? 'Trực tuyến'
-      : ctx.deviceOnline === false
-        ? 'Ngoại tuyến (số đo là dữ liệu cũ)'
-        : 'Chưa rõ';
-  lines.push(`- Trạng thái ESP32: ${onlineStr}`);
-
-  if (ctx.sensors && ctx.sensors.available) {
-    lines.push(
-      `- Cảm biến: Độ ẩm đất = ${ctx.sensors.soil ?? 'chưa có'}%, Nhiệt độ = ${ctx.sensors.temp ?? 'chưa có'}°C, Độ ẩm KK = ${ctx.sensors.humidity ?? 'chưa có'}%, Mực nước = ${ctx.sensors.water ?? 'chưa có'}%`
-    );
-  } else {
-    lines.push('- Cảm biến: Chưa có dữ liệu từ ESP32.');
-  }
-
-  if (ctx.control) {
-    const modeStr = ctx.control.auto === true ? 'AUTO' : ctx.control.auto === false ? 'Thủ công' : 'Chưa rõ';
-    const pumpStr = ctx.control.pump === true ? 'Bật' : ctx.control.pump === false ? 'Tắt' : 'Chưa rõ';
-    const shadeStr = ctx.control.shade === true ? 'Đóng (180°)' : ctx.control.shade === false ? 'Mở (0°)' : 'Chưa rõ';
-    lines.push(`- Trạng thái điều khiển hiển thị trên Web: Chế độ=${modeStr}, Bơm=${pumpStr}, Mái che=${shadeStr}`);
-  }
-
-  if (ctx.weather) {
-    lines.push(
-      `- Thời tiết khu vực Đà Nẵng (tham khảo): ${ctx.weather.reason || 'Chưa rõ'} | Ngoài trời=${ctx.weather.temp ?? '--'}°C | Mưa=${ctx.weather.rain ?? '--'} mm | Gió=${ctx.weather.wind ?? '--'} km/h | Cực đoan=${ctx.weather.extreme ? 'Có' : 'Không'}`
-    );
-  }
-
-  return lines.join('\n');
-}
-
-export default {
-  async fetch(request, env) {
-    const corsHeaders = buildCorsHeaders(request, env);
-
-    // 1. Xử lý CORS preflight
-    if (request.method === 'OPTIONS') {
-      return new Response(null, { status: 204, headers: corsHeaders });
-    }
-
-    const modelId = (env.GEMINI_MODEL || DEFAULT_MODEL).trim();
-
-    // 2. Endpoint kiểm tra nhanh (GET) cho nút "Kiểm tra kết nối" trên website
-    if (request.method === 'GET') {
-      return jsonResponse(
-        {
-          ok: true,
-          service: 'smart-garden-chatbot',
-          model: modelId,
-          apiKeyConfigured: Boolean(env.GEMINI_API_KEY)
-        },
-        200,
-        corsHeaders
-      );
-    }
-
-    if (request.method !== 'POST') {
-      return jsonResponse({ ok: false, error: 'Chỉ hỗ trợ GET và POST.' }, 405, corsHeaders);
-    }
-
-    if (!env.GEMINI_API_KEY) {
-      return jsonResponse(
-        { ok: false, error: 'Chưa cấu hình GEMINI_API_KEY trong Cloudflare Worker Secrets.' },
-        500,
-        corsHeaders
-      );
-    }
-
-    let body;
-    try {
-      body = await request.json();
-    } catch (e) {
-      return jsonResponse({ ok: false, error: 'Dữ liệu gửi lên không phải JSON hợp lệ.' }, 400, corsHeaders);
-    }
-
-    const question = typeof body.question === 'string' ? body.question.trim() : '';
-    if (!question) {
-      return jsonResponse({ ok: false, error: 'Câu hỏi không được để trống.' }, 400, corsHeaders);
-    }
-    if (question.length > MAX_QUESTION_LEN) {
-      return jsonResponse({ ok: false, error: `Câu hỏi vượt quá ${MAX_QUESTION_LEN} ký tự.` }, 400, corsHeaders);
-    }
-
-    // Chuẩn hóa lịch sử hội thoại ngắn (tối đa 8 lượt gần nhất)
-    const contents = [];
-    if (Array.isArray(body.history)) {
-      const recent = body.history.slice(-MAX_HISTORY_ITEMS);
-      for (const item of recent) {
-        if (!item || typeof item.text !== 'string') continue;
-        const text = item.text.trim().slice(0, 800);
-        if (!text) continue;
-        const role = item.role === 'assistant' ? 'model' : 'user';
-        contents.push({ role, parts: [{ text }] });
-      }
-    }
-
-    // Đảm bảo câu hỏi hiện tại kèm ngữ cảnh luôn là lượt user cuối cùng
-    const contextBlock = summarizeContext(body.context);
-    const userPromptWithContext = `[NGỮ CẢNH HỆ THỐNG HIỆN TẠI]\n${contextBlock}\n\n[CÂU HỎI CỦA NGƯỜI DÙNG]\n${question}`;
-
-    if (contents.length > 0 && contents[contents.length - 1].role === 'user') {
-      contents[contents.length - 1] = { role: 'user', parts: [{ text: userPromptWithContext }] };
-    } else {
-      contents.push({ role: 'user', parts: [{ text: userPromptWithContext }] });
-    }
-
-    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelId)}:generateContent`;
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), GEMINI_TIMEOUT_MS);
-
-    try {
-      const geminiRes = await fetch(endpoint, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'x-goog-api-key': env.GEMINI_API_KEY
-        },
-        body: JSON.stringify({
-          systemInstruction: {
-            parts: [{ text: SYSTEM_INSTRUCTION }]
-          },
-          contents,
-          generationConfig: {
-            temperature: 0.4,
-            maxOutputTokens: 650
-          }
-        }),
-        signal: controller.signal
-      });
-
-      const geminiData = await geminiRes.json().catch(() => null);
-
-      if (!geminiRes.ok) {
-        const apiMsg =
-          geminiData && geminiData.error && geminiData.error.message
-            ? geminiData.error.message
-            : `Gemini API trả về HTTP ${geminiRes.status}`;
-        return jsonResponse({ ok: false, error: apiMsg }, 502, corsHeaders);
-      }
-
-      const parts = geminiData?.candidates?.[0]?.content?.parts;
-      const reply = Array.isArray(parts)
-        ? parts.map((p) => (typeof p.text === 'string' ? p.text : '')).join('').trim()
-        : '';
-
-      if (!reply) {
-        return jsonResponse(
-          { ok: false, error: 'Model không trả về nội dung văn bản.' },
-          502,
-          corsHeaders
-        );
-      }
-
-      return jsonResponse({ ok: true, reply, model: modelId }, 200, corsHeaders);
-    } catch (err) {
-      const msg =
-        err && err.name === 'AbortError'
-          ? 'Quá thời gian chờ phản hồi từ Gemini API.'
-          : 'Không thể kết nối tới Gemini API.';
-      return jsonResponse({ ok: false, error: msg }, 504, corsHeaders);
-    } finally {
-      clearTimeout(timeoutId);
-    }
-  }
-};
