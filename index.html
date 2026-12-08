@@ -1802,6 +1802,34 @@
       color: #fde68a;
     }
     .ctrl-lock-banner.hidden { display: none; }
+    .ctrl-error-banner {
+      display: none;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      margin-bottom: 6px;
+      border-radius: 11px;
+      background: rgba(251, 113, 133, 0.14);
+      border: 1px solid rgba(251, 113, 133, 0.45);
+      font-size: 11.2px;
+      line-height: 1.42;
+      color: #fecdd3;
+    }
+    .ctrl-error-banner.show { display: flex; }
+    .ctrl-error-close {
+      border: none;
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffe4e6;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      font-size: 13px;
+      line-height: 1;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .header-pill-btn.is-hidden { display: none !important; }
     .ctrl-lock-link {
       border: 1px solid rgba(251, 191, 36, 0.45);
       background: rgba(251, 191, 36, 0.2);
@@ -3078,7 +3106,10 @@
       <div id="loggedInPanel" style="display:none; flex-direction:column; gap:10px;">
         <div class="auth-field">
           <label for="newAdminPassInput">Đổi mật khẩu quản trị mới (tối thiểu 4 ký tự):</label>
-          <input type="password" class="auth-input" id="newAdminPassInput" placeholder="Nhập mật khẩu mới..." autocomplete="new-password">
+          <div class="auth-pass-wrap">
+            <input type="password" class="auth-input" id="newAdminPassInput" placeholder="Nhập mật khẩu mới..." autocomplete="new-password">
+            <button type="button" class="auth-pass-toggle" onclick="togglePassVisibility('newAdminPassInput', this)" aria-label="Hiện hoặc ẩn mật khẩu">Hiện</button>
+          </div>
         </div>
         <div class="auth-msg" id="changePassMsg"></div>
         <div class="auth-btn-row">
@@ -3131,8 +3162,13 @@
         <div class="header-actions">
           <div class="role-switcher" role="group" aria-label="Chế độ người dùng">
             <button type="button" id="btnRoleGuest" class="role-seg-btn active guest-role" onclick="switchToGuestRole()">Khách</button>
-            <button type="button" id="btnRoleAdmin" class="role-seg-btn admin-role" onclick="openAuthModal()">Admin</button>
+            <button type="button" id="btnRoleAdmin" class="role-seg-btn admin-role" onclick="switchToAdminRole()">Admin</button>
           </div>
+
+          <button type="button" class="header-pill-btn is-hidden" id="btnAccountSettings" onclick="openAccountModal()">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>
+            <span>Tài khoản</span>
+          </button>
 
           <button type="button" class="header-pill-btn" id="btnToggleDemo" onclick="toggleDemoMode()">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
@@ -3379,6 +3415,12 @@
               <div class="ctrl-lock-banner" id="ctrlLockBanner">
                 <span>🔒 Đang khóa nút bấm (Chế độ Khách)</span>
                 <button type="button" class="ctrl-lock-link" onclick="openAuthModal()">Đăng nhập</button>
+              </div>
+
+              <!-- Cảnh báo lỗi gửi lệnh Firebase (không bật popup đổi mật khẩu) -->
+              <div class="ctrl-error-banner" id="ctrlErrorBanner" role="alert">
+                <span id="ctrlErrorText"></span>
+                <button type="button" class="ctrl-error-close" onclick="hideCtrlError()" aria-label="Đóng cảnh báo">×</button>
               </div>
 
               <div class="ctrl-item" id="autoRow" role="switch" aria-checked="false" tabindex="0" onclick="toggleAuto()">
@@ -4367,9 +4409,22 @@
       return await sha256Hex(DEFAULT_ADMIN_PASS);
     }
 
+    function showCtrlError(msgText) {
+      const box = document.getElementById("ctrlErrorBanner");
+      const txt = document.getElementById("ctrlErrorText");
+      if (txt) txt.textContent = msgText;
+      if (box) box.classList.add("show");
+    }
+
+    function hideCtrlError() {
+      const box = document.getElementById("ctrlErrorBanner");
+      if (box) box.classList.remove("show");
+    }
+
     function updateAuthUI() {
       const guestBtn = document.getElementById("btnRoleGuest");
       const adminBtn = document.getElementById("btnRoleAdmin");
+      const accountBtn = document.getElementById("btnAccountSettings");
       const banner = document.getElementById("ctrlLockBanner");
 
       if (guestBtn && adminBtn) {
@@ -4377,7 +4432,10 @@
         guestBtn.textContent = "Khách";
 
         adminBtn.classList.toggle("active", isAuthenticated);
-        adminBtn.textContent = isAuthenticated ? "Admin" : "Admin";
+        adminBtn.textContent = "Admin";
+      }
+      if (accountBtn) {
+        accountBtn.classList.toggle("is-hidden", !isAuthenticated);
       }
       if (banner) {
         banner.classList.toggle("hidden", isAuthenticated);
@@ -4394,6 +4452,12 @@
       } else {
         updateAuthUI();
         closeAuthModal();
+      }
+    }
+
+    function switchToAdminRole() {
+      if (!isAuthenticated) {
+        openAuthModal();
       }
     }
 
@@ -4459,6 +4523,8 @@
     }
 
     function openAuthModal(noticeText, asGate = false) {
+      // Chỉ mở form đăng nhập khi CHƯA đăng nhập; tuyệt đối không tự bật bảng đổi mật khẩu
+      if (isAuthenticated) return;
       const modal = document.getElementById("authModal");
       if (!modal) return;
       if (authRevealTimer) {
@@ -4489,35 +4555,55 @@
       }
 
       const tabs = document.getElementById("authModeTabs");
+      const loggedPanel = document.getElementById("loggedInPanel");
+      if (tabs) tabs.style.display = "grid";
+      if (loggedPanel) loggedPanel.style.display = "none";
+      switchAuthMode("local");
+      document.getElementById("authModalTitle").textContent = asGate ? "Đăng nhập Quản trị Vườn" : "Bảo mật Điều khiển Vườn";
+      document.getElementById("authModalSub").textContent =
+        noticeText || "Đăng nhập để mở khóa điều khiển máy bơm, mái che và quản lý nhật ký.";
+      const msgEl = document.getElementById("localAuthMsg");
+      if (msgEl) {
+        msgEl.className = "auth-msg";
+        msgEl.textContent = asGate ? "" : (noticeText || "");
+      }
+      setTimeout(() => {
+        const inp = document.getElementById("adminPassInput");
+        if (inp && window.innerWidth >= 860) inp.focus();
+      }, 60);
+    }
+
+    function openAccountModal() {
+      // Chỉ mở bảng Đổi mật khẩu / Đăng xuất khi người dùng chủ động bấm nút riêng "Tài khoản"
+      if (!isAuthenticated) {
+        openAuthModal();
+        return;
+      }
+      const modal = document.getElementById("authModal");
+      if (!modal) return;
+      if (authRevealTimer) {
+        clearTimeout(authRevealTimer);
+        authRevealTimer = null;
+      }
+      modal.classList.remove("revealing", "gate-mode");
+      modal.classList.add("open");
+
+      const card = modal.querySelector(".auth-modal");
+      if (card) card.classList.remove("auth-success", "auth-shake");
+
+      const tabs = document.getElementById("authModeTabs");
       const localForm = document.getElementById("localLoginForm");
       const fbForm = document.getElementById("fbLoginForm");
       const loggedPanel = document.getElementById("loggedInPanel");
 
-      if (isAuthenticated) {
-        if (tabs) tabs.style.display = "none";
-        if (localForm) localForm.style.display = "none";
-        if (fbForm) fbForm.style.display = "none";
-        if (loggedPanel) loggedPanel.style.display = "flex";
-        document.getElementById("authModalTitle").textContent = "Tài khoản Quản trị đang mở";
-        document.getElementById("authModalSub").textContent = `Phiên đăng nhập: ${authUserLabel} • Có quyền điều khiển thiết bị.`;
-        document.getElementById("changePassMsg").textContent = "";
-      } else {
-        if (tabs) tabs.style.display = "grid";
-        if (loggedPanel) loggedPanel.style.display = "none";
-        switchAuthMode("local");
-        document.getElementById("authModalTitle").textContent = asGate ? "Đăng nhập Quản trị Vườn" : "Bảo mật Điều khiển Vườn";
-        document.getElementById("authModalSub").textContent =
-          noticeText || "Đăng nhập để mở khóa điều khiển máy bơm, mái che và quản lý nhật ký.";
-        const msgEl = document.getElementById("localAuthMsg");
-        if (msgEl) {
-          msgEl.className = "auth-msg";
-          msgEl.textContent = asGate ? "" : (noticeText || "");
-        }
-        setTimeout(() => {
-          const inp = document.getElementById("adminPassInput");
-          if (inp && window.innerWidth >= 860) inp.focus();
-        }, 60);
-      }
+      if (tabs) tabs.style.display = "none";
+      if (localForm) localForm.style.display = "none";
+      if (fbForm) fbForm.style.display = "none";
+      if (loggedPanel) loggedPanel.style.display = "flex";
+      document.getElementById("authModalTitle").textContent = "Tài khoản Quản trị đang mở";
+      document.getElementById("authModalSub").textContent = `Phiên đăng nhập: ${authUserLabel} • Có quyền điều khiển thiết bị.`;
+      const chMsg = document.getElementById("changePassMsg");
+      if (chMsg) { chMsg.className = "auth-msg"; chMsg.textContent = ""; }
     }
 
     function revealDashboardWithUnblur(isSuccessUnlock = true) {
@@ -4855,6 +4941,7 @@
           pendingServoRev = nextPatch.servoRev;
         }
 
+        hideCtrlError();
         renderControls();
         if (logEvent && logDetail) {
           pushFirebaseLog("WEB", logEvent, logDetail);
@@ -4863,13 +4950,16 @@
       } catch (e) {
         pendingPumpRev = null;
         pendingServoRev = null;
+        lastClickTime = 0;
         renderControls();
         if (e.message === "AUTH_EXPIRED") {
-          addHistory("Firebase từ chối quyền ghi (401/403) — cần đăng nhập Firebase Auth hợp lệ", "red", "WEB");
-          openAuthModal("Firebase yêu cầu xác thực token hợp lệ để ghi dữ liệu điều khiển.");
+          addHistory("Firebase từ chối quyền ghi /plant/control (401/403) — kiểm tra Firebase Rules", "red", "WEB");
+          showCtrlError('Firebase từ chối quyền ghi (401/403). Vào Firebase Console → Realtime Database → Rules, đổi mục control thành ".write": true nếu đang đăng nhập bằng mật khẩu vuon.');
         } else {
           addHistory(`Gửi lệnh thất bại (${e.message || "lỗi mạng"}) — kiểm tra kết nối mạng`, "red", "WEB");
+          showCtrlError(`Gửi lệnh thất bại (${e.message || "lỗi mạng"}). Vui lòng kiểm tra kết nối mạng.`);
         }
+        setTimeout(() => fetchData(), 350);
         return false;
       }
     }
