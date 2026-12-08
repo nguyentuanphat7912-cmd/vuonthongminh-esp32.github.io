@@ -684,22 +684,19 @@
 
       .dashboard-body {
         display: grid;
-        grid-template-columns: 330px 1fr;
-        grid-template-rows: auto auto auto;
-        grid-template-areas:
-          "control chat"
-          "history history"
-          "charts charts";
+        grid-template-columns: 340px 1fr;
+        grid-template-rows: auto;
+        grid-template-areas: "control chat";
         gap: 16px 20px;
         align-items: stretch;
       }
-      .block-control    { grid-area: control; display: flex; flex-direction: column; }
-      .block-quick-chat { grid-area: chat; display: flex; flex-direction: column; }
-      .block-charts     { grid-area: charts; }
+      .block-control    { grid-area: control; display: flex; flex-direction: column; align-self: start; }
+      .block-quick-chat { grid-area: chat; display: flex; flex-direction: column; min-height: 0; }
+      .block-charts     { width: 100%; }
       .block-history    { width: 100%; margin-top: 4px; }
       .block-history .history-list { max-height: 300px; }
-      .block-control .control-card { flex: 1; display: flex; flex-direction: column; justify-content: space-between; padding: 6px 8px; }
-      .block-quick-chat .chat-card { flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+      .block-control .control-card { flex: none; display: flex; flex-direction: column; justify-content: flex-start; gap: 2px; padding: 8px; }
+      .block-quick-chat .chat-card { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; }
       .block-history .history-card { flex: 1; display: flex; flex-direction: column; padding: 13px 15px; }
       .history-list { gap: 9px; font-size: 12.2px; }
       .history-list li:nth-child(n + 4) { display: flex; }
@@ -1610,7 +1607,7 @@
       .glass-dock-wrap { max-width: 540px; }
       .glass-dock { grid-template-columns: repeat(4, 1fr); }
       .dock-item { font-size: 13px; padding: 10px 14px; }
-      .block-quick-chat .chat-messages.compact { flex: 1; min-height: 130px; max-height: 230px; }
+      /* Chiều cao vùng tin nhắn nhanh tự khóa theo bảng điều khiển bên trái */
 
       .chat-workspace {
         display: grid;
@@ -1878,20 +1875,64 @@
     @media (min-width: 860px) {
       .history-list li:nth-child(n + 4) { display: flex; }
       .block-quick-chat .chat-messages-wrap {
-        flex: 1;
-        display: flex;
-        flex-direction: column;
+        flex: 1 1 auto;
+        position: relative;
         min-height: 110px;
       }
       .block-quick-chat .chat-messages.compact {
-        flex: 1;
-        min-height: 110px;
-        max-height: none;
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+        max-height: 100%;
+        overflow-y: auto;
+        overscroll-behavior: contain;
       }
     }
     .history-list li { display: flex !important; }
 
     /* ================= MODAL ĐĂNG NHẬP & TẠO TÀI KHOẢN ================= */
+    @keyframes authShake {
+      0%, 100% { transform: translateX(0); }
+      20%      { transform: translateX(-7px); }
+      40%      { transform: translateX(7px); }
+      60%      { transform: translateX(-5px); }
+      80%      { transform: translateX(5px); }
+    }
+
+    /* Hiệu ứng làm mờ giao diện web phía sau & từ từ hết mờ khi đăng nhập đúng */
+    body.auth-locked .scroll-viewport {
+      filter: blur(22px) saturate(1.12) brightness(0.68);
+      transform: scale(1.03);
+      pointer-events: none;
+      user-select: none;
+      will-change: filter, transform;
+    }
+    body.auth-locked .glass-dock-wrap {
+      opacity: 0;
+      filter: blur(12px);
+      transform: translate(-50%, 26px);
+      pointer-events: none;
+    }
+    body.auth-revealing .scroll-viewport {
+      filter: blur(0px) saturate(1) brightness(1);
+      transform: scale(1);
+      transition:
+        filter 1.05s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 1.05s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: filter, transform;
+    }
+    body.auth-revealing .glass-dock-wrap {
+      opacity: 1;
+      filter: blur(0px);
+      transform: translate(-50%, 0);
+      transition:
+        opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.18s,
+        filter 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.18s,
+        transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.18s;
+    }
+
     .auth-modal-backdrop {
       position: fixed;
       inset: 0;
@@ -1899,13 +1940,111 @@
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 16px;
-      background: rgba(3, 7, 12, 0.8);
+      padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
+      background: rgba(3, 7, 12, 0.72);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      animation: fadeSlideIn 0.22s ease;
+      opacity: 1;
+      transition:
+        opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+        backdrop-filter 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+        -webkit-backdrop-filter 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+        background 0.85s ease;
     }
     .auth-modal-backdrop.open { display: flex; }
+    .auth-modal-backdrop.gate-mode {
+      background:
+        radial-gradient(circle at 20% 18%, rgba(52, 211, 153, 0.18), transparent 48%),
+        radial-gradient(circle at 82% 80%, rgba(56, 189, 248, 0.14), transparent 48%),
+        rgba(5, 10, 15, 0.56);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+    }
+    .auth-modal-backdrop.revealing {
+      opacity: 0;
+      background: rgba(5, 10, 15, 0);
+      backdrop-filter: blur(0px);
+      -webkit-backdrop-filter: blur(0px);
+      pointer-events: none;
+    }
+    .auth-modal {
+      transition:
+        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.28s ease,
+        box-shadow 0.28s ease;
+    }
+    .auth-modal.auth-success {
+      border-color: rgba(52, 211, 153, 0.92);
+      box-shadow: 0 0 36px rgba(52, 211, 153, 0.36), 0 24px 60px rgba(0, 0, 0, 0.68), inset 0 1.5px 1px rgba(255, 255, 255, 0.38);
+      transform: scale(1.015);
+    }
+    .auth-modal.auth-shake {
+      animation: authShake 0.38s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+      border-color: rgba(251, 113, 133, 0.78);
+    }
+    .auth-modal-backdrop.revealing .auth-modal {
+      opacity: 0;
+      transform: scale(0.94) translateY(-18px);
+    }
+
+    /* Ô mật khẩu có nút Hiện/Ẩn dễ bấm trên điện thoại */
+    .auth-pass-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .auth-pass-wrap .auth-input {
+      padding-right: 62px;
+    }
+    .auth-pass-toggle {
+      position: absolute;
+      right: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.08);
+      color: #cbd5e1;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 9px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+    .auth-pass-toggle:hover {
+      background: rgba(52, 211, 153, 0.18);
+      color: #ffffff;
+    }
+    .auth-modal-backdrop.gate-mode .auth-close-x { display: none; }
+    .auth-brand-banner {
+      display: none;
+      align-items: center;
+      gap: 11px;
+      padding-bottom: 12px;
+      margin-bottom: 2px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .auth-modal-backdrop.gate-mode .auth-brand-banner { display: flex; }
+    .auth-brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      object-fit: cover;
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.25);
+      flex-shrink: 0;
+    }
+    .auth-brand-name {
+      font-size: 17px;
+      font-weight: 700;
+      color: #f8fafc;
+      line-height: 1.2;
+    }
+    .auth-brand-desc {
+      font-size: 11.5px;
+      color: #94a3b8;
+      margin-top: 2px;
+    }
 
     .auth-modal {
       width: 100%;
@@ -2043,16 +2182,847 @@
       border-top: 1px solid rgba(255, 255, 255, 0.08);
     }
 
+    /* ================= TỐI ƯU HÓA TRẢI NGHIỆM ĐIỆN THOẠI & KHÓA CUỘN ================= */
+    .act-pill-top { white-space: nowrap; }
+    .act-state-line { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .chat-messages, .history-list { overscroll-behavior: contain; }
+    .auth-modal { max-height: calc(100dvh - 28px); overflow-y: auto; }
+
+    @media (max-width: 859px) {
+      .scroll-viewport {
+        padding: max(14px, env(safe-area-inset-top)) 12px calc(104px + env(safe-area-inset-bottom));
+      }
+      .app { max-width: 520px; gap: 13px; }
+      .chat-messages.compact {
+        height: 185px;
+        min-height: 160px;
+        max-height: 185px;
+      }
+      /* Chống tự động phóng to trên iOS Safari khi bấm ô nhập chữ */
+      .chat-input, .auth-input { font-size: 16px; }
+
+      /* Tab Chatbot trên điện thoại: đẩy khung hội thoại lên đầu để nhắn tin ngay */
+      .chat-workspace { display: flex; flex-direction: column; gap: 14px; }
+      .chat-stage { order: -1; }
+      .chat-stage-header { padding: 13px 14px; }
+      .chat-stage-body { padding: 12px 12px 14px; gap: 10px; }
+      .chat-messages.full {
+        min-height: 240px;
+        height: clamp(250px, 46dvh, 420px);
+        max-height: 420px;
+      }
+      .chat-cap-grid { display: none; }
+      .chat-msg { max-width: 92%; }
+      .chat-bubble { font-size: 13.5px; padding: 9.5px 12.5px; }
+      .chat-send-btn { padding: 10px 14px; min-height: 40px; }
+
+      /* Thẻ điều khiển & lịch sử dễ bấm bằng ngón tay */
+      .ctrl-item { padding: 10px 10px; min-height: 50px; }
+      .log-filter-btn { padding: 5.5px 10px; font-size: 11px; }
+      .role-seg-btn { padding: 6.5px 11px; font-size: 11.5px; }
+      .status-badge { padding: 6.5px 11px; font-size: 11.5px; }
+      .history-list { max-height: 240px; }
+    }
+
+    @media (max-width: 540px) {
+      .header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 9px;
+      }
+      .header-actions {
+        justify-content: space-between;
+        width: 100%;
+      }
+      .weather-metrics {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+      }
+      .w-metric { padding: 9px 8px; }
+      .w-metric-val { font-size: 14.5px; }
+      .chat-head-actions {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .chat-chips { gap: 5px; }
+      .chat-chip-btn { font-size: 11.2px; padding: 6.5px 10px; }
+    }
+
+    @media (max-width: 390px) {
+      .actuator-live-bar { grid-template-columns: 1fr; }
+      .auth-btn-row { flex-direction: column; }
+      .auth-sec-btn { width: 100%; }
+    }
+
+    /* ================= V13: HERO HEALTH SCORE, HỒ SƠ CÂY TRỒNG, DEMO & BÁO CÁO ================= */
+    .hero-insight-card {
+      --glass-tint: rgba(52, 211, 153, 0.22);
+      padding: 16px 18px;
+      background: linear-gradient(142deg, rgba(16, 46, 42, 0.88) 0%, rgba(12, 20, 30, 0.92) 58%, rgba(8, 12, 18, 0.96) 100%);
+      border-color: rgba(52, 211, 153, 0.36);
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+    .hero-insight-card.is-warn {
+      --glass-tint: rgba(251, 191, 36, 0.22);
+      background: linear-gradient(142deg, rgba(72, 42, 14, 0.88) 0%, rgba(22, 18, 22, 0.93) 60%, rgba(10, 12, 16, 0.96) 100%);
+      border-color: rgba(251, 191, 36, 0.45);
+    }
+    .hero-insight-card.is-danger {
+      --glass-tint: rgba(251, 113, 133, 0.24);
+      background: linear-gradient(142deg, rgba(96, 20, 34, 0.9) 0%, rgba(28, 14, 22, 0.94) 60%, rgba(12, 10, 14, 0.97) 100%);
+      border-color: rgba(251, 113, 133, 0.55);
+    }
+
+    .hero-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .hero-score-wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+      flex: 1;
+    }
+    .health-ring-box {
+      position: relative;
+      width: 72px;
+      height: 72px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .health-ring-svg {
+      width: 72px;
+      height: 72px;
+      transform: rotate(-90deg);
+    }
+    .health-ring-bg {
+      fill: none;
+      stroke: rgba(255, 255, 255, 0.12);
+      stroke-width: 6.5;
+    }
+    .health-ring-fg {
+      fill: none;
+      stroke: #34d399;
+      stroke-width: 6.5;
+      stroke-linecap: round;
+      stroke-dasharray: 188.5;
+      stroke-dashoffset: 188.5;
+      transition: stroke-dashoffset 0.7s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.35s ease;
+      filter: drop-shadow(0 0 6px rgba(52, 211, 153, 0.5));
+    }
+    .health-ring-val {
+      position: absolute;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1;
+    }
+    .health-ring-num {
+      font-size: 20px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: #ffffff;
+    }
+    .health-ring-unit {
+      font-size: 9px;
+      color: #94a3b8;
+      margin-top: 2px;
+      font-weight: 600;
+    }
+    .hero-info {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+    .hero-title-line {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .hero-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+    .health-grade-badge {
+      font-size: 10.8px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(52, 211, 153, 0.18);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      color: #6ee7b7;
+      white-space: nowrap;
+    }
+    .health-grade-badge.warn {
+      background: rgba(251, 191, 36, 0.18);
+      border-color: rgba(251, 191, 36, 0.48);
+      color: #fde68a;
+    }
+    .health-grade-badge.danger {
+      background: rgba(251, 113, 133, 0.22);
+      border-color: rgba(251, 113, 133, 0.55);
+      color: #fecdd3;
+    }
+    .hero-summary {
+      font-size: 12.2px;
+      color: #cbd5e1;
+      line-height: 1.45;
+    }
+
+    .hero-tools-col {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .crop-select-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 11.5px;
+      color: #cbd5e1;
+    }
+    .crop-select {
+      background: transparent;
+      border: none;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      outline: none;
+      cursor: pointer;
+    }
+    .crop-select option {
+      background: #0f172a;
+      color: #f8fafc;
+    }
+
+    .hero-action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.08);
+      color: #f1f5f9;
+      font-family: inherit;
+      font-size: 11.8px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 12px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.16s ease, box-shadow 0.2s ease;
+    }
+    .hero-action-btn:hover {
+      background: rgba(52, 211, 153, 0.18);
+      border-color: rgba(52, 211, 153, 0.48);
+      transform: translateY(-1px);
+    }
+    .hero-action-btn:active { transform: scale(0.96); }
+    .hero-action-btn.is-active {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.3), rgba(251, 191, 36, 0.15));
+      border-color: rgba(251, 191, 36, 0.65);
+      color: #fef3c7;
+      box-shadow: 0 0 16px rgba(251, 191, 36, 0.22);
+    }
+    .hero-action-btn.primary {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.34), rgba(56, 189, 248, 0.18));
+      border-color: rgba(52, 211, 153, 0.55);
+      color: #d1fae5;
+    }
+
+    /* Dải kịch bản mô phỏng phục vụ trình bày & chụp ảnh báo cáo */
+    .demo-panel {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      padding: 11px 12px;
+      border-radius: 14px;
+      background: rgba(8, 13, 22, 0.62);
+      border: 1px dashed rgba(251, 191, 36, 0.48);
+      animation: fadeSlideIn 0.22s ease;
+    }
+    .demo-panel.open { display: flex; }
+    .demo-panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 11.5px;
+      color: #fde68a;
+      font-weight: 600;
+    }
+    .demo-scenarios {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .demo-chip {
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.06);
+      color: #e2e8f0;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .demo-chip:hover {
+      background: rgba(251, 191, 36, 0.16);
+      border-color: rgba(251, 191, 36, 0.48);
+      color: #ffffff;
+    }
+    .demo-chip.active {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.34), rgba(251, 191, 36, 0.16));
+      border-color: rgba(251, 191, 36, 0.68);
+      color: #fef3c7;
+    }
+
+    .status-badge.demo {
+      background: linear-gradient(135deg, rgba(92, 52, 12, 0.92), rgba(28, 18, 10, 0.95));
+      border-color: rgba(251, 191, 36, 0.65);
+      color: #fde68a;
+    }
+
+    /* Vạch ngưỡng trên thanh tiến trình thẻ cảm biến */
+    .progress { position: relative; }
+    .progress-tick {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: rgba(255, 255, 255, 0.72);
+      box-shadow: 0 0 6px rgba(255, 255, 255, 0.7);
+      pointer-events: none;
+      z-index: 2;
+      transition: left 0.35s ease;
+    }
+    .card-foot-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+      font-size: 10.5px;
+      color: #94a3b8;
+      font-variant-numeric: tabular-nums;
+    }
+    .card-foot-meta strong {
+      color: #e2e8f0;
+      font-weight: 600;
+    }
+
+    /* Nút thử lại thời tiết khi lỗi mạng */
+    .weather-retry-btn {
+      display: none;
+      margin-left: 6px;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      background: rgba(56, 189, 248, 0.16);
+      color: #bae6fd;
+      font-family: inherit;
+      font-size: 10.8px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .weather-retry-btn.show { display: inline-flex; }
+
+    /* Thanh xuất báo cáo trong Tab Thống kê */
+    .stats-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .stats-toolbar .range-bar {
+      flex: 1;
+      min-width: 220px;
+    }
+    .report-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Accessibility Focus Ring */
+    button:focus-visible, select:focus-visible, a:focus-visible, .ctrl-item:focus-visible {
+      outline: 2px solid #34d399;
+      outline-offset: 2px;
+    }
+
+    /* Tiêu đề chuyên dụng khi In / Xuất PDF Báo cáo */
+    .print-report-header {
+      display: none;
+    }
+
+    @media (min-width: 860px) {
+      .stats-grid { grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    }
+    @media (max-width: 540px) {
+      .hero-insight-card { padding: 14px; }
+      .health-ring-box, .health-ring-svg { width: 64px; height: 64px; }
+      .health-ring-num { font-size: 18px; }
+      .hero-tools-col { width: 100%; justify-content: space-between; }
+      .crop-select-wrap { flex: 1; justify-content: space-between; }
+      .stats-toolbar { flex-direction: column; align-items: stretch; }
+      .report-actions { justify-content: space-between; }
+      .report-actions .hero-action-btn { flex: 1; justify-content: center; }
+    }
+
+    /* ================= ĐỊNH DẠNG IN / XUẤT BÁO CÁO PDF SẠCH ĐẸP ================= */
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        box-shadow: none !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+      }
+      html, body, .scroll-viewport {
+        position: static !important;
+        height: auto !important;
+        overflow: visible !important;
+        background: #ffffff !important;
+        color: #0f172a !important;
+        padding: 0 !important;
+      }
+      .bg-fixed, .glass-dock-wrap, .weather-toast, .auth-modal-backdrop,
+      .header-actions, .demo-panel, .report-actions, .hero-tools-col,
+      .block-control, .block-quick-chat, .range-bar, .log-filter-group,
+      .history-head-bar button, #viewChat {
+        display: none !important;
+      }
+      .app { max-width: 100% !important; gap: 12px !important; }
+      .tab-view { display: flex !important; }
+      .print-report-header {
+        display: flex !important;
+        justify-content: space-between;
+        align-items: flex-end;
+        border-bottom: 2px solid #0f172a;
+        padding-bottom: 10px;
+        margin-bottom: 6px;
+      }
+      .print-report-header h2 { font-size: 20px; color: #0f172a; margin-bottom: 3px; }
+      .print-report-header p { font-size: 12px; color: #475569; }
+      .header { display: none !important; }
+      .section-title {
+        background: #e2e8f0 !important;
+        color: #0f172a !important;
+        border: 1px solid #cbd5e1 !important;
+        margin-bottom: 2px !important;
+      }
+      .card {
+        background: #f8fafc !important;
+        border: 1px solid #cbd5e1 !important;
+        color: #0f172a !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .card-value, .stat-main, .hero-title, .weather-city, .w-metric-val,
+      .summary-title, .health-ring-num, .chart-title, .policy-line {
+        color: #0f172a !important;
+        -webkit-text-fill-color: #0f172a !important;
+      }
+      .card-label, .hero-summary, .weather-desc, .w-metric-label, .summary-text,
+      .stat-minmax, .stat-minmax strong, .history-list, .footer, .card-foot-meta,
+      .card-foot-meta strong, .mini-chip, .mini-chip b {
+        color: #334155 !important;
+      }
+      .sensor-grid { grid-template-columns: repeat(4, 1fr) !important; gap: 10px !important; }
+      .stats-grid { grid-template-columns: repeat(4, 1fr) !important; gap: 10px !important; }
+      .charts-stack { grid-template-columns: repeat(3, 1fr) !important; gap: 10px !important; }
+      .chart-box { height: 150px !important; }
+      .stats-chart-box { height: 220px !important; }
+      .history-list { max-height: none !important; overflow: visible !important; }
+    }
+
+    /* ================= V16: TỐI ƯU SÂU CHO ĐIỆN THOẠI & HIỆU NĂNG CUỘN ================= */
+    @media (hover: none), (max-width: 859px) {
+      .card {
+        backdrop-filter: blur(10px) saturate(145%);
+        -webkit-backdrop-filter: blur(10px) saturate(145%);
+        transform: none !important;
+        will-change: auto;
+      }
+      .card::before, .card::after { display: none; }
+      .chat-aura { display: none; }
+    }
+
+    @media (max-width: 859px) {
+      .scroll-viewport {
+        padding: max(12px, env(safe-area-inset-top)) 11px calc(98px + env(safe-area-inset-bottom));
+      }
+      .app { max-width: 540px; gap: 12px; }
+      .dashboard-body, .section-block, .tab-view { gap: 12px; }
+
+      /* Chống tự động zoom trên iOS khi bấm input hoặc select */
+      .chat-input, .auth-input, .crop-select { font-size: 16px; }
+
+      /* Màn hình đăng nhập tối ưu cảm ứng */
+      .auth-modal {
+        padding: 18px 16px 16px;
+        border-radius: 22px;
+      }
+      .auth-submit-btn, .auth-sec-btn {
+        min-height: 44px;
+        font-size: 13.5px;
+      }
+      .auth-mode-tab {
+        min-height: 38px;
+        font-size: 12px;
+      }
+
+      /* 4 thẻ cảm biến 2x2 đồng đều chiều cao & chống tràn chữ */
+      .sensor-grid { gap: 10px; }
+      .sensor-grid .card {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 13px 12px;
+        border-radius: 18px;
+      }
+      .sensor-grid .card-label { font-size: 12px; gap: 6px; }
+      .sensor-grid .icon-box { width: 25px; height: 25px; border-radius: 8px; }
+      .sensor-grid .card-value { font-size: 26px; margin: 11px 0 9px; }
+      .sensor-grid .water-row { margin: 11px 0 9px; gap: 4px; flex-wrap: nowrap; }
+      .sensor-grid .water-tag { font-size: 10px; padding: 2.5px 6.5px; }
+      .card-foot-meta {
+        font-size: 10px;
+        margin-top: 7px;
+        gap: 4px;
+        white-space: nowrap;
+      }
+      .card-foot-meta span { overflow: hidden; text-overflow: ellipsis; }
+
+      /* Dải kịch bản mô phỏng & chip gợi ý chat vuốt ngang mượt */
+      .demo-scenarios,
+      .block-quick-chat .chat-chips {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-bottom: 2px;
+      }
+      .demo-scenarios::-webkit-scrollbar,
+      .block-quick-chat .chat-chips::-webkit-scrollbar { display: none; }
+      .demo-chip,
+      .block-quick-chat .chat-chip-btn {
+        flex-shrink: 0;
+        white-space: nowrap;
+      }
+
+      /* Thẻ điều khiển thân thiện ngón tay cái */
+      .ctrl-item { padding: 11px 10px; min-height: 54px; }
+      .ctrl-item:active { transform: scale(0.985); }
+      .toggle { width: 48px; height: 27px; }
+      .toggle::after { width: 21px; height: 21px; top: 2px; left: 2.5px; }
+      .toggle.on-auto::after, .toggle.on-pump::after, .toggle.on-shade::after, .toggle.on-test::after {
+        transform: translateX(20px);
+      }
+
+      /* Biểu đồ trực tiếp gọn hơn trên màn hình dọc */
+      .chart-box { height: 145px; }
+
+      /* Tab Thống kê: lưới KPI 2x2 gọn gàng thay vì 4 thẻ xếp dọc quá dài */
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+      .stat-card { padding: 12px; border-radius: 18px; }
+      .stat-card .card-label { font-size: 11.5px; }
+      .stat-row { margin-top: 8px; flex-direction: column; align-items: flex-start; gap: 4px; }
+      .stat-main { font-size: 22px; }
+      .stat-minmax { text-align: left; font-size: 10.8px; line-height: 1.35; }
+      .stats-chart-box { height: 225px; }
+
+      /* Thanh điều hướng nổi Liquid Glass chuẩn điện thoại */
+      .glass-dock-wrap {
+        width: calc(100% - 20px);
+        max-width: 420px;
+        bottom: max(10px, env(safe-area-inset-bottom));
+      }
+      .glass-dock { padding: 5px; border-radius: 26px; }
+      .dock-indicator { top: 5px; bottom: 5px; left: 5px; border-radius: 21px; }
+      .dock-item {
+        min-height: 52px;
+        padding: 7px 4px;
+        gap: 3px;
+        font-size: 10.8px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      /* Bố cục 2 hàng gọn cho cụm nút Hồ sơ cây + Mô phỏng + In PDF */
+      .hero-top-row { gap: 11px; }
+      .hero-tools-col {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        width: 100%;
+      }
+      .crop-select-wrap {
+        grid-column: span 2;
+        width: 100%;
+        justify-content: space-between;
+        min-height: 42px;
+        padding: 6px 12px;
+      }
+      .hero-tools-col .hero-action-btn {
+        width: 100%;
+        justify-content: center;
+        min-height: 42px;
+        padding: 8px 10px;
+        font-size: 11.5px;
+      }
+
+      /* Thao tác xuất báo cáo trong Tab Thống kê dạng lưới 2 cột + nút AI full hàng */
+      .report-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        width: 100%;
+      }
+      .report-actions .hero-action-btn {
+        width: 100%;
+        justify-content: center;
+        min-height: 40px;
+      }
+      .report-actions .hero-action-btn:last-child {
+        grid-column: span 2;
+      }
+
+      /* Nút đóng mái che khẩn cấp rộng full dễ bấm */
+      .weather-action { flex-direction: column; align-items: stretch; }
+      .btn-close-roof { width: 100%; min-height: 42px; text-align: center; }
+
+      /* Toast cảnh báo gọn gàng trong màn hình điện thoại */
+      .weather-toast {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        padding: 11px 13px;
+      }
+      .toast-actions { justify-content: flex-end; }
+      .toast-actions .btn-close-roof { width: auto; min-height: 36px; flex: 1; }
+    }
+
+    @media (max-width: 420px) {
+      .brand-logo { width: 38px; height: 38px; border-radius: 11px; }
+      .header h1 { font-size: 18.5px; }
+      .header p { font-size: 11.2px; }
+      .chat-count-badge { display: none; }
+      .chat-safety-note span:last-child { display: none; }
+    }
+
+    /* Giữ thanh trạng thái Bơm / Servo 2 cột tới tận 350px cho gọn màn hình */
+    @media (max-width: 390px) {
+      .actuator-live-bar { grid-template-columns: 1fr 1fr; gap: 6px; padding: 6px; }
+      .act-pill { padding: 6px 7px; }
+      .act-state-line { font-size: 10.8px; }
+    }
+    @media (max-width: 349px) {
+      .actuator-live-bar { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      body.auth-locked .scroll-viewport,
+      body.auth-revealing .scroll-viewport,
+      body.auth-revealing .glass-dock-wrap,
+      .auth-modal-backdrop,
+      .auth-modal {
+        transition-duration: 0.15s !important;
+        animation: none !important;
+      }
+    }
+
+    /* ================= V17: NÚT MÔ PHỎNG & IN PDF NGANG HÀNG KHÁCH / ADMIN ================= */
+    .header-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5.5px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 6.5px 12px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(22, 29, 38, 0.92), rgba(10, 14, 20, 0.96));
+      backdrop-filter: blur(16px) saturate(160%);
+      -webkit-backdrop-filter: blur(16px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #e2e8f0;
+      white-space: nowrap;
+      flex-shrink: 0;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .header-pill-btn:hover {
+      transform: translateY(-1px);
+      border-color: rgba(52, 211, 153, 0.5);
+      color: #ffffff;
+    }
+    .header-pill-btn:active { transform: scale(0.95); }
+    .header-pill-btn.primary {
+      background: linear-gradient(135deg, rgba(14, 48, 38, 0.93), rgba(8, 20, 18, 0.96));
+      border-color: rgba(52, 211, 153, 0.5);
+      color: #6ee7b7;
+    }
+    .header-pill-btn.primary:hover {
+      border-color: rgba(110, 231, 183, 0.78);
+      box-shadow: 0 8px 20px rgba(16, 185, 129, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+    }
+    .header-pill-btn.is-active {
+      background: linear-gradient(135deg, rgba(96, 54, 12, 0.94), rgba(32, 18, 8, 0.97));
+      border-color: rgba(251, 191, 36, 0.68);
+      color: #fde68a;
+      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    }
+
+    .header-demo-panel {
+      background: linear-gradient(145deg, rgba(24, 30, 40, 0.92), rgba(10, 14, 20, 0.96));
+      border: 1px dashed rgba(251, 191, 36, 0.55);
+      border-radius: 18px;
+      padding: 11px 14px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+
+    @media (min-width: 860px) {
+      .header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .header .brand-wrap {
+        order: 1;
+        margin-right: auto;
+      }
+      .header .header-actions {
+        order: 2;
+        display: flex;
+        align-items: center;
+        flex-wrap: nowrap;
+        gap: 8px;
+      }
+      .header .status-badge {
+        order: 3;
+      }
+      .header-pill-btn {
+        font-size: 12px;
+        padding: 7.5px 13px;
+      }
+    }
+
+    @media (max-width: 859px) {
+      .header {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        gap: 10px 8px;
+      }
+      .header .brand-wrap {
+        grid-column: 1;
+        grid-row: 1;
+      }
+      .header .status-badge {
+        grid-column: 2;
+        grid-row: 1;
+        justify-self: end;
+      }
+      .header .header-actions {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: nowrap;
+        gap: 6px;
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-bottom: 2px;
+      }
+      .header .header-actions::-webkit-scrollbar { display: none; }
+      .header .role-switcher {
+        flex-shrink: 0;
+      }
+      .header .role-seg-btn {
+        padding: 6px 10px;
+        font-size: 11.2px;
+      }
+      .header-pill-btn {
+        flex: 1 0 auto;
+        min-height: 36px;
+        padding: 6px 10px;
+        font-size: 11.2px;
+        gap: 5px;
+      }
+      .hero-tools-col {
+        display: flex;
+        width: 100%;
+      }
+      .crop-select-wrap {
+        width: 100%;
+        justify-content: space-between;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .header .role-seg-btn {
+        padding: 5.5px 8.5px;
+        font-size: 10.8px;
+      }
+      .header-pill-btn {
+        padding: 6px 8.5px;
+        font-size: 10.8px;
+        gap: 4px;
+      }
+      .header-pill-btn svg {
+        width: 12px;
+        height: 12px;
+      }
+    }
+
   </style>
 </head>
-<body>
+<body class="auth-locked">
   <!-- MODAL BẢO MẬT & ĐĂNG NHẬP QUẢN TRỊ -->
-  <div class="auth-modal-backdrop" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+  <div class="auth-modal-backdrop open gate-mode" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
     <div class="auth-modal">
+      <div class="auth-brand-banner">
+        <img src="img/Gemini_Generated_Image_xygaw4xygaw4xyga.png" alt="Logo Vườn Thông Minh" class="auth-brand-logo" onerror="this.style.display='none'">
+        <div>
+          <div class="auth-brand-name">Vườn Thông Minh IoT</div>
+          <div class="auth-brand-desc">Đăng nhập hệ thống giám sát &amp; điều khiển</div>
+        </div>
+      </div>
       <div class="auth-modal-head">
         <div>
-          <div class="auth-modal-title" id="authModalTitle">Bảo mật Điều khiển Vườn</div>
-          <div class="auth-modal-sub" id="authModalSub">Đăng nhập để mở khóa điều khiển máy bơm, mái che và quản lý nhật ký.</div>
+          <div class="auth-modal-title" id="authModalTitle">Đăng nhập Quản trị Vườn</div>
+          <div class="auth-modal-sub" id="authModalSub">Nhập mật khẩu Admin để mở khóa điều khiển hoặc chọn Xem chỉ đọc (Khách).</div>
         </div>
         <button type="button" class="auth-close-x" onclick="closeAuthModal()" aria-label="Đóng">×</button>
       </div>
@@ -2066,7 +3036,10 @@
       <form id="localLoginForm" style="display:flex; flex-direction:column; gap:10px;">
         <div class="auth-field">
           <label for="adminPassInput">Mật khẩu quản trị:</label>
-          <input type="password" class="auth-input" id="adminPassInput" placeholder="Nhập mật khẩu quản trị..." autocomplete="current-password">
+          <div class="auth-pass-wrap">
+            <input type="password" class="auth-input" id="adminPassInput" placeholder="Nhập mật khẩu quản trị..." autocomplete="current-password">
+            <button type="button" class="auth-pass-toggle" onclick="togglePassVisibility('adminPassInput', this)" aria-label="Hiện hoặc ẩn mật khẩu">Hiện</button>
+          </div>
         </div>
         <div class="auth-msg" id="localAuthMsg"></div>
         <div class="auth-btn-row">
@@ -2074,7 +3047,7 @@
           <button type="button" class="auth-sec-btn" onclick="continueAsGuest()">Xem chỉ đọc</button>
         </div>
         <p class="auth-hint">
-          Mật khẩu mặc định ban đầu: <b>vuon2026</b> (băm SHA-256 trên trình duyệt, tự khóa sau 30 phút không thao tác). Sau khi đăng nhập có thể đổi mật khẩu mới ngay.
+          Mật khẩu mặc định ban đầu: <b>vuon</b> (băm SHA-256 trên trình duyệt, tự khóa sau 30 phút không thao tác). Sau khi đăng nhập có thể đổi mật khẩu mới ngay.
         </p>
       </form>
 
@@ -2086,7 +3059,10 @@
         </div>
         <div class="auth-field">
           <label for="fbPassInput">Mật khẩu Firebase Auth:</label>
-          <input type="password" class="auth-input" id="fbPassInput" placeholder="Nhập mật khẩu tài khoản Firebase..." autocomplete="current-password">
+          <div class="auth-pass-wrap">
+            <input type="password" class="auth-input" id="fbPassInput" placeholder="Nhập mật khẩu tài khoản Firebase..." autocomplete="current-password">
+            <button type="button" class="auth-pass-toggle" onclick="togglePassVisibility('fbPassInput', this)" aria-label="Hiện hoặc ẩn mật khẩu">Hiện</button>
+          </div>
         </div>
         <div class="auth-msg" id="fbAuthMsg"></div>
         <div class="auth-btn-row">
@@ -2101,7 +3077,7 @@
       <!-- Form 3: Đổi mật khẩu hoặc Đăng xuất khi đã mở khóa -->
       <div id="loggedInPanel" style="display:none; flex-direction:column; gap:10px;">
         <div class="auth-field">
-          <label for="newAdminPassInput">Đổi mật khẩu quản trị mới (tối thiểu 6 ký tự):</label>
+          <label for="newAdminPassInput">Đổi mật khẩu quản trị mới (tối thiểu 4 ký tự):</label>
           <input type="password" class="auth-input" id="newAdminPassInput" placeholder="Nhập mật khẩu mới..." autocomplete="new-password">
         </div>
         <div class="auth-msg" id="changePassMsg"></div>
@@ -2129,6 +3105,15 @@
 
   <div class="scroll-viewport" id="scrollViewport">
     <div class="app">
+      <!-- TIÊU ĐỀ KHI IN / XUẤT BÁO CÁO PDF -->
+      <div class="print-report-header">
+        <div>
+          <h2>BÁO CÁO GIÁM SÁT & THỐNG KÊ VƯỜN THÔNG MINH IoT</h2>
+          <p id="printMetaProfile">Hồ sơ cây trồng: Rau ăn lá (Mặc định) • Khu vực: Đà Nẵng</p>
+        </div>
+        <p id="printMetaTime">Ngày xuất: --</p>
+      </div>
+
       <div class="header">
         <div class="brand-wrap">
           <img src="img/Gemini_Generated_Image_xygaw4xygaw4xyga.png" alt="Logo Vườn Thông Minh" class="brand-logo" onerror="this.style.display='none'">
@@ -2137,20 +3122,84 @@
             <p>Hệ thống giám sát & chăm sóc cây ESP32</p>
           </div>
         </div>
+
+        <div id="connStatus" class="status-badge">
+          <span class="status-dot"></span>
+          <span id="connText">Đang kiểm tra</span>
+        </div>
+
         <div class="header-actions">
           <div class="role-switcher" role="group" aria-label="Chế độ người dùng">
             <button type="button" id="btnRoleGuest" class="role-seg-btn active guest-role" onclick="switchToGuestRole()">Khách</button>
             <button type="button" id="btnRoleAdmin" class="role-seg-btn admin-role" onclick="openAuthModal()">Admin</button>
           </div>
-          <div id="connStatus" class="status-badge">
-            <span class="status-dot"></span>
-            <span id="connText">Đang kiểm tra</span>
-          </div>
+
+          <button type="button" class="header-pill-btn" id="btnToggleDemo" onclick="toggleDemoMode()">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            <span id="btnToggleDemoLabel">Mô phỏng báo cáo</span>
+          </button>
+
+          <button type="button" class="header-pill-btn primary" id="btnHeaderPrint" onclick="exportPrintReport()">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            <span>In PDF</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- BẢNG KỊCH BẢN MÔ PHỎNG BÁO CÁO (MỞ NGAY DƯỚI THANH HEADER TRÊN MỌI TAB) -->
+      <div class="demo-panel header-demo-panel" id="demoPanel">
+        <div class="demo-panel-head">
+          <span>Chế độ Mô phỏng dữ liệu trực quan (không ghi đè dữ liệu thật trên Firebase)</span>
+          <button type="button" class="log-filter-btn" onclick="toggleDemoMode()">Thoát mô phỏng</button>
+        </div>
+        <div class="demo-scenarios">
+          <button type="button" class="demo-chip active" data-demo="ideal" onclick="applyDemoScenario('ideal', this)">Nắng đẹp lý tưởng</button>
+          <button type="button" class="demo-chip" data-demo="dry" onclick="applyDemoScenario('dry', this)">Đất khô cần tưới</button>
+          <button type="button" class="demo-chip" data-demo="hotuv" onclick="applyDemoScenario('hotuv', this)">Nắng nóng &amp; UV cao</button>
+          <button type="button" class="demo-chip" data-demo="storm" onclick="applyDemoScenario('storm', this)">Mưa bão Đà Nẵng</button>
+          <button type="button" class="demo-chip" data-demo="lowwater" onclick="applyDemoScenario('lowwater', this)">Cạn nước khóa bơm</button>
         </div>
       </div>
 
       <!-- ================= MỤC 1: THÔNG SỐ TRỰC TIẾP ================= -->
       <section id="viewLive" class="tab-view active">
+        <!-- THẺ TỔNG QUAN SỨC KHỎE VƯỜN + HỒ SƠ CÂY + MÔ PHỎNG BÁO CÁO -->
+        <div class="card hero-insight-card liquid-glass" id="heroInsightCard">
+          <div class="hero-top-row">
+            <div class="hero-score-wrap">
+              <div class="health-ring-box" aria-label="Điểm sức khỏe vườn cây">
+                <svg class="health-ring-svg" viewBox="0 0 72 72">
+                  <circle class="health-ring-bg" cx="36" cy="36" r="30"></circle>
+                  <circle class="health-ring-fg" id="healthRingFg" cx="36" cy="36" r="30"></circle>
+                </svg>
+                <div class="health-ring-val">
+                  <span class="health-ring-num" id="healthScoreNum">--</span>
+                  <span class="health-ring-unit">/ 100</span>
+                </div>
+              </div>
+              <div class="hero-info">
+                <div class="hero-title-line">
+                  <span class="hero-title">Chỉ số sức khỏe vườn</span>
+                  <span class="health-grade-badge" id="healthGradeBadge">Đang phân tích</span>
+                </div>
+                <p class="hero-summary" id="healthSummaryText">Đang tổng hợp độ ẩm đất, nhiệt độ, mực nước và thời tiết Đà Nẵng...</p>
+              </div>
+            </div>
+
+            <div class="hero-tools-col">
+              <label class="crop-select-wrap" for="cropProfileSelect">
+                <span>Hồ sơ cây:</span>
+                <select id="cropProfileSelect" class="crop-select" onchange="changeCropProfile(this.value)">
+                  <option value="leafy">Rau ăn lá (Chuẩn)</option>
+                  <option value="rose">Hoa hồng / Cây cảnh</option>
+                  <option value="succulent">Sen đá / Xương rồng</option>
+                  <option value="tomato">Cà chua / Dưa lưới</option>
+                </select>
+              </label>
+            </div>
+          </div>
+        </div>
+
         <div class="section-title">Thông số hiện tại</div>
         <div class="sensor-grid">
           <div class="card card-soil liquid-glass" id="soilCard">
@@ -2164,7 +3213,8 @@
               <span class="pin-note">D34</span>
             </div>
             <div class="card-value is-loading" id="soil">--%</div>
-            <div class="progress"><div class="progress-bar bg-soil" id="soilBar"></div></div>
+            <div class="progress"><div class="progress-bar bg-soil" id="soilBar"></div><span class="progress-tick" id="soilTick" style="left:40%"></span></div>
+            <div class="card-foot-meta"><span id="soilTargetNote">Ngưỡng tưới: &lt;40%</span><strong id="soilStatusTag">--</strong></div>
           </div>
 
           <div class="card card-temp liquid-glass" id="tempCard">
@@ -2178,7 +3228,8 @@
               <span class="pin-note">DHT11</span>
             </div>
             <div class="card-value is-loading" id="temp">--°C</div>
-            <div class="progress"><div class="progress-bar bg-temp" id="tempBar"></div></div>
+            <div class="progress"><div class="progress-bar bg-temp" id="tempBar"></div><span class="progress-tick" id="tempTick" style="left:70%"></span></div>
+            <div class="card-foot-meta"><span id="tempTargetNote">Đóng mái: &gt;35°C</span><strong id="tempStatusTag">--</strong></div>
           </div>
 
           <div class="card card-humid liquid-glass" id="humidCard">
@@ -2193,6 +3244,7 @@
             </div>
             <div class="card-value is-loading" id="humidity">--%</div>
             <div class="progress"><div class="progress-bar bg-humid" id="humidityBar"></div></div>
+            <div class="card-foot-meta"><span>Lý tưởng: 55–80%</span><strong id="humidStatusTag">--</strong></div>
           </div>
 
           <div class="card card-water liquid-glass" id="waterCard">
@@ -2209,7 +3261,8 @@
               <div class="card-value is-loading" id="water">--%</div>
               <span class="water-tag" id="waterNote">Đang đọc</span>
             </div>
-            <div class="progress"><div class="progress-bar bg-water" id="waterBar"></div></div>
+            <div class="progress"><div class="progress-bar bg-water" id="waterBar"></div><span class="progress-tick" id="waterTick" style="left:15%"></span></div>
+            <div class="card-foot-meta"><span>Khóa bơm: ≤15%</span><strong id="waterLevelTag">An toàn</strong></div>
           </div>
         </div>
 
@@ -2225,7 +3278,7 @@
               </span>
               <div>
                 <div class="weather-city">Đà Nẵng, Việt Nam</div>
-                <div class="weather-desc" id="wDesc">Đang tải dữ liệu thời tiết...</div>
+                <div class="weather-desc"><span id="wDesc">Đang tải dữ liệu thời tiết...</span><button type="button" class="weather-retry-btn" id="btnWeatherRetry" onclick="fetchDirectDaNangWeather()">Thử lại</button></div>
               </div>
             </div>
             <span class="weather-badge" id="wStatusTag">Đang cập nhật</span>
@@ -2328,7 +3381,7 @@
                 <button type="button" class="ctrl-lock-link" onclick="openAuthModal()">Đăng nhập</button>
               </div>
 
-              <div class="ctrl-item" id="autoRow" onclick="toggleAuto()">
+              <div class="ctrl-item" id="autoRow" role="switch" aria-checked="false" tabindex="0" onclick="toggleAuto()">
                 <div>
                   <div class="ctrl-title">Chế độ tự động</div>
                   <div class="ctrl-sub" id="autoSub">Tự tưới & đóng mái che khi mưa bão / UV cao / nóng >35°C</div>
@@ -2336,7 +3389,7 @@
                 <button id="btnAuto" class="toggle on-auto" type="button" aria-label="Bật tắt tự động"></button>
               </div>
 
-              <div class="ctrl-item" id="pumpRow" onclick="togglePump()">
+              <div class="ctrl-item" id="pumpRow" role="switch" aria-checked="false" tabindex="0" onclick="togglePump()">
                 <div>
                   <div class="ctrl-title">
                     <span>Máy bơm (Relay D26)</span>
@@ -2348,7 +3401,7 @@
                 <button id="btnPump" class="toggle" type="button" aria-label="Bật tắt máy bơm"></button>
               </div>
 
-              <div class="ctrl-item" id="shadeRow" onclick="toggleShade()">
+              <div class="ctrl-item" id="shadeRow" role="switch" aria-checked="false" tabindex="0" onclick="toggleShade()">
                 <div>
                   <div class="ctrl-title">
                     <span>Mái che (Servo D19)</span>
@@ -2360,7 +3413,7 @@
                 <button id="btnShade" class="toggle" type="button" aria-label="Đóng mở mái che"></button>
               </div>
 
-              <div class="ctrl-item" id="servoTestRow" onclick="toggleServoTest()">
+              <div class="ctrl-item" id="servoTestRow" role="switch" aria-checked="false" tabindex="0" onclick="toggleServoTest()">
                 <div>
                   <div class="ctrl-title">
                     <span>Thử nghiệm Servo (D19)</span>
@@ -2479,10 +3532,26 @@
 
       <!-- ================= MỤC 2: THỐNG KÊ & TÓM TẮT ================= -->
       <section id="viewStats" class="tab-view">
-        <div class="range-bar">
-          <button class="range-btn active" type="button" data-range="1" onclick="selectStatsRange(1, this)">1 Ngày</button>
-          <button class="range-btn" type="button" data-range="7" onclick="selectStatsRange(7, this)">1 Tuần</button>
-          <button class="range-btn" type="button" data-range="30" onclick="selectStatsRange(30, this)">1 Tháng</button>
+        <div class="stats-toolbar">
+          <div class="range-bar">
+            <button class="range-btn active" type="button" data-range="1" onclick="selectStatsRange(1, this)">1 Ngày</button>
+            <button class="range-btn" type="button" data-range="7" onclick="selectStatsRange(7, this)">1 Tuần</button>
+            <button class="range-btn" type="button" data-range="30" onclick="selectStatsRange(30, this)">1 Tháng</button>
+          </div>
+          <div class="report-actions">
+            <button type="button" class="hero-action-btn" onclick="exportStatsCSV()">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>Xuất CSV (Excel)</span>
+            </button>
+            <button type="button" class="hero-action-btn primary" onclick="exportPrintReport()">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+              <span>In / PDF báo cáo</span>
+            </button>
+            <button type="button" class="hero-action-btn" onclick="askAIAboutStats()">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              <span>Nhờ AI nhận xét</span>
+            </button>
+          </div>
         </div>
 
         <div class="card summary-box liquid-glass">
@@ -2524,6 +3593,17 @@
             <div class="stat-row">
               <div class="stat-main" id="statSoilAvg">--%</div>
               <div class="stat-minmax">Cao: <strong id="statSoilMax">--</strong><br>Thấp: <strong id="statSoilMin">--</strong></div>
+            </div>
+          </div>
+
+          <div class="card card-water stat-card liquid-glass">
+            <div class="card-head">
+              <div class="card-label"><span class="chart-dot water"></span><span>Tỷ lệ đạt chuẩn</span></div>
+              <span class="pin-note">KPI</span>
+            </div>
+            <div class="stat-row">
+              <div class="stat-main" id="statOptimalRate">--%</div>
+              <div class="stat-minmax">Đất khô: <strong id="statDrySamples">0</strong><br>Quá nóng: <strong id="statHotSamples">0</strong></div>
             </div>
           </div>
         </div>
@@ -2821,18 +3901,31 @@
       "&hourly=precipitation_probability,precipitation,uv_index,weather_code" +
       "&forecast_hours=2&timezone=Asia%2FHo_Chi_Minh";
 
-    const TEMP_LOW        = 18.0;
-    const TEMP_HIGH       = 35.0;
-    const WATER_LOW       = 15;
-    const SOIL_LOW        = 40;
+    const CROP_PROFILES = {
+      leafy:     { name: "Rau ăn lá (Chuẩn)",   soilLow: 40, soilIdealMin: 45, soilIdealMax: 75, tempLow: 18.0, tempHigh: 35.0 },
+      rose:      { name: "Hoa hồng / Cây cảnh", soilLow: 35, soilIdealMin: 40, soilIdealMax: 65, tempLow: 16.0, tempHigh: 33.0 },
+      succulent: { name: "Sen đá / Xương rồng", soilLow: 20, soilIdealMin: 22, soilIdealMax: 45, tempLow: 15.0, tempHigh: 36.0 },
+      tomato:    { name: "Cà chua / Dưa lưới",  soilLow: 45, soilIdealMin: 50, soilIdealMax: 80, tempLow: 18.0, tempHigh: 34.0 }
+    };
+    const CROP_PROFILE_KEY = "smartGardenCropProfile_v1";
+
+    let currentCropKey  = "leafy";
+    let TEMP_LOW        = 18.0;
+    let TEMP_HIGH       = 35.0;
+    const WATER_LOW     = 15;
+    let SOIL_LOW        = 40;
     const OFFLINE_TIMEOUT = 10000;
     const CLICK_HOLD_MS   = 4000;
 
+    let isDemoMode       = false;
+    let activeDemoKey    = "ideal";
+    let lastStatsRecords = [];
+
     // ===== CẤU HÌNH BẢO MẬT & FIREBASE AUTH =====
     const FIREBASE_WEB_API_KEY = "";
-    const DEFAULT_ADMIN_PASS   = "vuon2026";
+    const DEFAULT_ADMIN_PASS   = "vuon";
     const AUTH_SESSION_KEY     = "smartGardenAdminSession_v1";
-    const AUTH_PASS_HASH_KEY   = "smartGardenAdminPassHash_v1";
+    const AUTH_PASS_HASH_KEY   = "smartGardenAdminPassHash_v2";
     const SESSION_TTL_MS       = 30 * 60 * 1000; // Tự động khóa sau 30 phút
 
     let isAuthenticated = false;
@@ -2891,7 +3984,7 @@
     };
     let lastExtremeNotified = false;
     let lastWeatherIconKey = '';
-    let latestSensors = { soil: 50, temp: 25, water: 50 };
+    let latestSensors = { soil: 50, temp: 25, humidity: 65, water: 50 };
 
     const MAX_POINTS = 20;
     const chartStore = { labels: [], water: [], soil: [], temp: [] };
@@ -2949,27 +4042,15 @@
     /* ================= DI CHUYỂN VIÊN THUỐC KÍNH TRƯỢT ĐỘNG ================= */
     function updateDockIndicator(targetEl) {
       const indicator = document.getElementById('dockIndicator');
+      const dock = document.getElementById('glassDock');
       const activeEl = targetEl || document.querySelector('.dock-item.active');
-      if (!indicator || !activeEl) return;
+      if (!indicator || !activeEl || !dock) return;
+      const padLeft = parseFloat(getComputedStyle(dock).paddingLeft) || 6;
       indicator.style.width = `${activeEl.offsetWidth}px`;
-      indicator.style.transform = `translate3d(${activeEl.offsetLeft - 6}px, 0, 0)`;
+      indicator.style.transform = `translate3d(${activeEl.offsetLeft - padLeft}px, 0, 0)`;
     }
 
-    function switchTab(tab) {
-      const isLive = tab === 'live';
-      const navLive = document.getElementById('navLive');
-      const navStats = document.getElementById('navStats');
-
-      document.getElementById('viewLive').classList.toggle('active', isLive);
-      document.getElementById('viewStats').classList.toggle('active', !isLive);
-      navLive.classList.toggle('active', isLive);
-      navStats.classList.toggle('active', !isLive);
-
-      updateDockIndicator(isLive ? navLive : navStats);
-      document.getElementById('scrollViewport').scrollTo({ top: 0, behavior: 'smooth' });
-
-      if (!isLive) loadFirebaseHistory(currentStatsDays);
-    }
+    /* switchTab được định nghĩa duy nhất ở module điều hướng bên dưới */
 
     function selectStatsRange(days, btn) {
       currentStatsDays = days;
@@ -2978,11 +4059,12 @@
       loadFirebaseHistory(days);
     }
 
-    function setConnectionBadge(online, text, footerText) {
+    function setConnectionBadge(online, text, footerText, isDemo = false) {
       const badge = document.getElementById('connStatus');
       const badgeText = document.getElementById('connText');
-      badge.classList.toggle('online', online);
-      badge.classList.toggle('offline', !online);
+      badge.classList.toggle('online', Boolean(online) && !isDemo);
+      badge.classList.toggle('offline', !online && !isDemo);
+      badge.classList.toggle('demo', Boolean(isDemo));
       badgeText.innerText = text;
       if (footerText) {
         document.getElementById('lastUpdate').innerText = footerText;
@@ -3188,6 +4270,7 @@
       }
 
       updateAlerts(latestSensors.soil, latestSensors.temp, latestSensors.water);
+      updateHealthScoreUI();
     }
 
     function showWeatherToast(reasonText) {
@@ -3211,12 +4294,69 @@
       return "";
     }
 
+    function sha256FallbackHex(ascii) {
+      function rightRotate(v, amt) { return ((v >>> amt) | (v << (32 - amt))) >>> 0; }
+      const bytes = Array.from(new TextEncoder().encode(String(ascii)));
+      const bitLen = bytes.length * 8;
+      bytes.push(0x80);
+      while ((bytes.length % 64) !== 56) bytes.push(0);
+      for (let i = 7; i >= 0; i--) {
+        bytes.push(i < 4 ? ((bitLen >>> (i * 8)) & 0xff) : 0);
+      }
+      const words = [];
+      for (let i = 0; i < bytes.length; i += 4) {
+        words.push(((bytes[i] << 24) | (bytes[i + 1] << 16) | (bytes[i + 2] << 8) | bytes[i + 3]) >>> 0);
+      }
+      const H = [
+        0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a,
+        0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19
+      ];
+      const K = [
+        0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+        0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+        0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+        0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+        0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+        0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+        0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+        0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+      ];
+      const w = new Array(64);
+      for (let j = 0; j < words.length; j += 16) {
+        for (let i = 0; i < 16; i++) w[i] = words[j + i];
+        for (let i = 16; i < 64; i++) {
+          const s0 = (rightRotate(w[i - 15], 7) ^ rightRotate(w[i - 15], 18) ^ (w[i - 15] >>> 3)) >>> 0;
+          const s1 = (rightRotate(w[i - 2], 17) ^ rightRotate(w[i - 2], 19) ^ (w[i - 2] >>> 10)) >>> 0;
+          w[i] = (w[i - 16] + s0 + w[i - 7] + s1) >>> 0;
+        }
+        let [a, b, c, d, e, f, g, h] = H;
+        for (let i = 0; i < 64; i++) {
+          const S1 = (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25)) >>> 0;
+          const ch = ((e & f) ^ ((~e) & g)) >>> 0;
+          const temp1 = (h + S1 + ch + K[i] + w[i]) >>> 0;
+          const S0 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22)) >>> 0;
+          const maj = ((a & b) ^ (a & c) ^ (b & c)) >>> 0;
+          const temp2 = (S0 + maj) >>> 0;
+          h = g; g = f; f = e; e = (d + temp1) >>> 0;
+          d = c; c = b; b = a; a = (temp1 + temp2) >>> 0;
+        }
+        H[0] = (H[0] + a) >>> 0; H[1] = (H[1] + b) >>> 0;
+        H[2] = (H[2] + c) >>> 0; H[3] = (H[3] + d) >>> 0;
+        H[4] = (H[4] + e) >>> 0; H[5] = (H[5] + f) >>> 0;
+        H[6] = (H[6] + g) >>> 0; H[7] = (H[7] + h) >>> 0;
+      }
+      return H.map((v) => ((v >>> 0).toString(16).padStart(8, "0"))).join("");
+    }
+
     async function sha256Hex(text) {
-      const data = new TextEncoder().encode(String(text));
-      const hashBuf = await crypto.subtle.digest("SHA-256", data);
-      return Array.from(new Uint8Array(hashBuf))
-        .map((b) => b.toString(16).padStart(2, "0"))
-        .join("");
+      if (window.crypto && window.crypto.subtle && typeof window.crypto.subtle.digest === "function") {
+        const data = new TextEncoder().encode(String(text));
+        const hashBuf = await window.crypto.subtle.digest("SHA-256", data);
+        return Array.from(new Uint8Array(hashBuf))
+          .map((b) => b.toString(16).padStart(2, "0"))
+          .join("");
+      }
+      return sha256FallbackHex(text);
     }
 
     async function getStoredAdminHash() {
@@ -3250,7 +4390,7 @@
 
     function switchToGuestRole() {
       if (isAuthenticated) {
-        logoutAdmin();
+        logoutAdmin(false);
       } else {
         updateAuthUI();
         closeAuthModal();
@@ -3299,10 +4439,54 @@
       return false;
     }
 
-    function openAuthModal(noticeText) {
+    let authRevealTimer = null;
+
+    function togglePassVisibility(inputId, btnEl) {
+      const inp = document.getElementById(inputId);
+      if (!inp || !btnEl) return;
+      const isHidden = inp.type === "password";
+      inp.type = isHidden ? "text" : "password";
+      btnEl.textContent = isHidden ? "Ẩn" : "Hiện";
+    }
+
+    function shakeAuthCard() {
+      const card = document.querySelector("#authModal .auth-modal");
+      if (!card) return;
+      card.classList.remove("auth-shake");
+      void card.offsetWidth;
+      card.classList.add("auth-shake");
+      setTimeout(() => card.classList.remove("auth-shake"), 420);
+    }
+
+    function openAuthModal(noticeText, asGate = false) {
       const modal = document.getElementById("authModal");
       if (!modal) return;
+      if (authRevealTimer) {
+        clearTimeout(authRevealTimer);
+        authRevealTimer = null;
+      }
+      modal.classList.remove("revealing");
+      modal.classList.toggle("gate-mode", Boolean(asGate));
       modal.classList.add("open");
+
+      const card = modal.querySelector(".auth-modal");
+      if (card) card.classList.remove("auth-success", "auth-shake");
+
+      const submitBtn = document.getElementById("btnLocalLoginSubmit");
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Mở khóa điều khiển";
+      }
+      const fbBtn = document.getElementById("btnFbLoginSubmit");
+      if (fbBtn) {
+        fbBtn.disabled = false;
+        fbBtn.textContent = "Đăng nhập Firebase";
+      }
+
+      if (asGate) {
+        document.body.classList.remove("auth-revealing");
+        document.body.classList.add("auth-locked");
+      }
 
       const tabs = document.getElementById("authModeTabs");
       const localForm = document.getElementById("localLoginForm");
@@ -3321,29 +4505,89 @@
         if (tabs) tabs.style.display = "grid";
         if (loggedPanel) loggedPanel.style.display = "none";
         switchAuthMode("local");
-        document.getElementById("authModalTitle").textContent = "Bảo mật Điều khiển Vườn";
+        document.getElementById("authModalTitle").textContent = asGate ? "Đăng nhập Quản trị Vườn" : "Bảo mật Điều khiển Vườn";
         document.getElementById("authModalSub").textContent =
           noticeText || "Đăng nhập để mở khóa điều khiển máy bơm, mái che và quản lý nhật ký.";
         const msgEl = document.getElementById("localAuthMsg");
         if (msgEl) {
           msgEl.className = "auth-msg";
-          msgEl.textContent = noticeText || "";
+          msgEl.textContent = asGate ? "" : (noticeText || "");
         }
         setTimeout(() => {
           const inp = document.getElementById("adminPassInput");
-          if (inp) inp.focus();
+          if (inp && window.innerWidth >= 860) inp.focus();
         }, 60);
       }
     }
 
-    function closeAuthModal() {
+    function revealDashboardWithUnblur(isSuccessUnlock = true) {
       const modal = document.getElementById("authModal");
-      if (modal) modal.classList.remove("open");
+      if (!modal) return;
+      const card = modal.querySelector(".auth-modal");
+
+      if (authRevealTimer) {
+        clearTimeout(authRevealTimer);
+        authRevealTimer = null;
+      }
+
+      if (isSuccessUnlock && card) {
+        card.classList.add("auth-success");
+      }
+
+      const startDelay = isSuccessUnlock ? 220 : 40;
+      const cleanupDelay = isSuccessUnlock ? 1080 : 880;
+
+      authRevealTimer = setTimeout(() => {
+        modal.classList.add("revealing");
+        document.body.classList.remove("auth-locked");
+        document.body.classList.add("auth-revealing");
+        requestAnimationFrame(() => updateDockIndicator());
+
+        authRevealTimer = setTimeout(() => {
+          modal.classList.remove("open", "gate-mode", "revealing");
+          if (card) card.classList.remove("auth-success", "auth-shake");
+          document.body.classList.remove("auth-revealing");
+          const submitBtn = document.getElementById("btnLocalLoginSubmit");
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = "Mở khóa điều khiển";
+          }
+          const fbBtn = document.getElementById("btnFbLoginSubmit");
+          if (fbBtn) {
+            fbBtn.disabled = false;
+            fbBtn.textContent = "Đăng nhập Firebase";
+          }
+          updateDockIndicator();
+          authRevealTimer = null;
+        }, cleanupDelay);
+      }, startDelay);
+    }
+
+    function closeAuthModal(immediate = false) {
+      const modal = document.getElementById("authModal");
+      if (authRevealTimer) {
+        clearTimeout(authRevealTimer);
+        authRevealTimer = null;
+      }
+      document.body.classList.remove("auth-locked", "auth-revealing");
+      if (modal) {
+        modal.classList.remove("open", "gate-mode", "revealing");
+        const card = modal.querySelector(".auth-modal");
+        if (card) card.classList.remove("auth-success", "auth-shake");
+      }
+      if (!immediate) {
+        requestAnimationFrame(() => updateDockIndicator());
+      }
     }
 
     function continueAsGuest() {
-      closeAuthModal();
       updateAuthUI();
+      const modal = document.getElementById("authModal");
+      if (modal && modal.classList.contains("gate-mode")) {
+        revealDashboardWithUnblur(false);
+      } else {
+        closeAuthModal();
+      }
     }
 
     function switchAuthMode(mode) {
@@ -3354,24 +4598,28 @@
       document.getElementById("fbLoginForm").style.display = isLocal ? "none" : "flex";
     }
 
-    function logoutAdmin() {
+    function logoutAdmin(showLoginGate = true) {
       isAuthenticated = false;
       authMethod = "guest";
       firebaseIdToken = "";
       authUserLabel = "Khách";
       try { sessionStorage.removeItem(AUTH_SESSION_KEY); } catch (e) {}
       updateAuthUI();
-      closeAuthModal();
       addHistory("Đã đăng xuất — chuyển về chế độ Khách chỉ xem", "orange", "WEB");
+      if (showLoginGate) {
+        openAuthModal("Đã đăng xuất. Nhập mật khẩu Admin để đăng nhập lại hoặc chọn Xem chỉ đọc.", true);
+      } else {
+        closeAuthModal();
+      }
     }
 
     async function saveNewAdminPassword() {
       const inp = document.getElementById("newAdminPassInput");
       const msg = document.getElementById("changePassMsg");
       const val = inp ? inp.value.trim() : "";
-      if (val.length < 6) {
+      if (val.length < 4) {
         msg.className = "auth-msg err";
-        msg.textContent = "Mật khẩu mới phải có ít nhất 6 ký tự.";
+        msg.textContent = "Mật khẩu mới phải có ít nhất 4 ký tự.";
         return;
       }
       const newHash = await sha256Hex(val);
@@ -3413,12 +4661,21 @@
             authMethod = "local";
             authUserLabel = "Admin";
             inp.value = "";
+            inp.blur();
+            const submitBtn = document.getElementById("btnLocalLoginSubmit");
+            if (submitBtn) {
+              submitBtn.disabled = true;
+              submitBtn.textContent = "✓ Đang mở giao diện...";
+            }
+            msg.className = "auth-msg ok";
+            msg.textContent = "Mật khẩu chính xác! Đang mở khóa hệ thống...";
             saveAuthSession();
             updateAuthUI();
-            closeAuthModal();
             addHistory("Đăng nhập quản trị thành công", "green", "WEB");
+            revealDashboardWithUnblur(true);
           } else {
             loginAttempts++;
+            shakeAuthCard();
             if (loginAttempts >= 5) {
               loginLockUntil = Date.now() + 60000;
               loginAttempts = 0;
@@ -3428,6 +4685,7 @@
               msg.className = "auth-msg err";
               msg.textContent = `Mật khẩu không đúng (lần ${loginAttempts}/5).`;
             }
+            if (inp) { inp.select(); inp.focus(); }
           }
         });
       }
@@ -3468,12 +4726,21 @@
             authMethod = "firebase";
             firebaseIdToken = data.idToken;
             authUserLabel = email.split("@")[0];
-            document.getElementById("fbPassInput").value = "";
+            const fbPassEl = document.getElementById("fbPassInput");
+            if (fbPassEl) { fbPassEl.value = ""; fbPassEl.blur(); }
+            const fbBtn = document.getElementById("btnFbLoginSubmit");
+            if (fbBtn) {
+              fbBtn.disabled = true;
+              fbBtn.textContent = "✓ Đang mở giao diện...";
+            }
+            msg.className = "auth-msg ok";
+            msg.textContent = "Đăng nhập Firebase thành công! Đang mở giao diện...";
             saveAuthSession();
             updateAuthUI();
-            closeAuthModal();
             addHistory(`Đăng nhập Firebase (${authUserLabel})`, "green", "WEB");
+            revealDashboardWithUnblur(true);
           } catch (err) {
+            shakeAuthCard();
             msg.className = "auth-msg err";
             msg.textContent = `Lỗi Firebase Auth: ${err.message}`;
           }
@@ -3521,6 +4788,24 @@
 
     /* ===== GỬI LỆNH CHỐNG XUNG ĐỘT ĐA NGƯỜI DÙNG (READ-BEFORE-WRITE + REVISION) ===== */
     async function sendConflictSafeControl(buildNextFn, logEvent, logDetail) {
+      if (isDemoMode) {
+        const nextPatch = buildNextFn({
+          remoteCtrl: {},
+          latestPumpRev: pumpRev,
+          latestServoRev: servoRev,
+          latestPumpVal: pumpState,
+          latestServoVal: servoState
+        });
+        if (nextPatch.pumpRev !== undefined) { pumpRev = nextPatch.pumpRev; hwPumpAckRev = pumpRev; }
+        if (nextPatch.servoRev !== undefined) { servoRev = nextPatch.servoRev; hwServoAckRev = servoRev; }
+        hwPumpRunning = Boolean(pumpState);
+        hwServoRunning = Boolean(isServoTest);
+        hwServoAngle = servoState ? 180 : 0;
+        renderControls();
+        updateHealthScoreUI();
+        return true;
+      }
+
       if (Date.now() < cmdBusyUntil) {
         addHistory("Đang xử lý lệnh trước đó, vui lòng chờ 1 giây...", "orange", "WEB");
         return false;
@@ -3529,7 +4814,6 @@
       lastClickTime = Date.now();
 
       try {
-        // 1. Đọc phiên bản lệnh mới nhất trên Firebase để tránh ghi đè lệnh của người dùng khác
         const snapRes = await fetch(`${DB_URL}/plant/control.json?t=${Date.now()}`, { cache: "no-store" });
         const remoteCtrl = snapRes.ok ? (await snapRes.json()) || {} : {};
 
@@ -3555,6 +4839,9 @@
           body: JSON.stringify(nextPatch)
         });
 
+        if (patchRes.status === 401 || patchRes.status === 403) {
+          throw new Error("AUTH_EXPIRED");
+        }
         if (!patchRes.ok) {
           throw new Error(`HTTP ${patchRes.status}`);
         }
@@ -3577,7 +4864,12 @@
         pendingPumpRev = null;
         pendingServoRev = null;
         renderControls();
-        addHistory(`Gửi lệnh thất bại (${e.message || "lỗi mạng"}) — kiểm tra đăng nhập/Rules`, "red", "WEB");
+        if (e.message === "AUTH_EXPIRED") {
+          addHistory("Firebase từ chối quyền ghi (401/403) — cần đăng nhập Firebase Auth hợp lệ", "red", "WEB");
+          openAuthModal("Firebase yêu cầu xác thực token hợp lệ để ghi dữ liệu điều khiển.");
+        } else {
+          addHistory(`Gửi lệnh thất bại (${e.message || "lỗi mạng"}) — kiểm tra kết nối mạng`, "red", "WEB");
+        }
         return false;
       }
     }
@@ -3605,12 +4897,15 @@
     }
 
     async function fetchDirectDaNangWeather() {
+      if (isDemoMode) return;
+      const retryBtn = document.getElementById('btnWeatherRetry');
       try {
         const res = await fetch(OPEN_METEO_DN);
-        if (!res.ok) return;
+        if (!res.ok) throw new Error('HTTP ' + res.status);
         const json = await res.json();
-        if (!json || !json.current) return;
+        if (!json || !json.current) throw new Error('Dữ liệu trống');
 
+        if (retryBtn) retryBtn.classList.remove('show');
         const cur = json.current;
         const hr  = json.hourly || {};
         const probArr = Array.isArray(hr.precipitation_probability) ? hr.precipitation_probability : [];
@@ -3633,7 +4928,13 @@
           rainNext: precArr.length > 1 ? Number(precArr[1]) : 0,
           codeNext: codeArr.length > 1 ? Number(codeArr[1]) : 0
         });
-      } catch (e) {}
+      } catch (e) {
+        const desc = document.getElementById('wDesc');
+        const tag = document.getElementById('wStatusTag');
+        if (desc) desc.innerText = 'Không thể tải thời tiết Open-Meteo (kiểm tra mạng)';
+        if (tag) { tag.className = 'weather-badge danger'; tag.innerText = 'Lỗi tải'; }
+        if (retryBtn) retryBtn.classList.add('show');
+      }
     }
 
     /* ================= BIỂU ĐỒ TRỰC TIẾP ================= */
@@ -3703,6 +5004,7 @@
 
     function initCharts() {
       loadChartSession();
+      if (typeof Chart === 'undefined') return;
       waterChart = createAreaChart(
         'waterChart', '#38bdf8', 'rgba(56, 189, 248, 0.36)', 'rgba(56, 189, 248, 0.0)', '%', 0, 100,
         { value: WATER_LOW, label: `Ngưỡng ${WATER_LOW}%`, color: 'rgba(251, 113, 133, 0.85)', textColor: '#fda4af' }
@@ -3761,9 +5063,9 @@
       }
       saveChartSession();
 
-      waterChart.data.labels = [...chartStore.labels]; waterChart.data.datasets[0].data = [...chartStore.water]; waterChart.update('none');
-      soilChart.data.labels  = [...chartStore.labels]; soilChart.data.datasets[0].data  = [...chartStore.soil];  soilChart.update('none');
-      tempChart.data.labels  = [...chartStore.labels]; tempChart.data.datasets[0].data  = [...chartStore.temp];  tempChart.update('none');
+      if (waterChart) { waterChart.data.labels = [...chartStore.labels]; waterChart.data.datasets[0].data = [...chartStore.water]; waterChart.update('none'); }
+      if (soilChart)  { soilChart.data.labels  = [...chartStore.labels]; soilChart.data.datasets[0].data  = [...chartStore.soil];  soilChart.update('none'); }
+      if (tempChart)  { tempChart.data.labels  = [...chartStore.labels]; tempChart.data.datasets[0].data  = [...chartStore.temp];  tempChart.update('none'); }
 
       document.getElementById('chartWaterVal').innerText = water + '%';
       document.getElementById('chartSoilVal').innerText  = soil + '%';
@@ -3771,51 +5073,86 @@
     }
 
     /* ================= TẢI & TÓM TẮT LỊCH SỬ FIREBASE ================= */
+    function buildDemoHistoryRecords(days) {
+      const records = [];
+      const byDay = {};
+      const now = new Date();
+      const pad = n => String(n).padStart(2, '0');
+      const pointsPerDay = days === 1 ? 16 : 6;
+
+      for (let d = days - 1; d >= 0; d--) {
+        const dt = new Date(now.getFullYear(), now.getMonth(), now.getDate() - d);
+        const dateKey = `${dt.getFullYear()}-${pad(dt.getMonth() + 1)}-${pad(dt.getDate())}`;
+        byDay[dateKey] = [];
+        for (let i = 0; i < pointsPerDay; i++) {
+          const hour = Math.min(23, Math.round((23 / Math.max(1, pointsPerDay - 1)) * i));
+          const timeKey = `${pad(hour)}:00`;
+          const wave = Math.sin((i / pointsPerDay) * Math.PI);
+          const dayShift = ((d % 3) - 1) * 1.4;
+          const t = Number((26.2 + wave * 7.8 + dayShift).toFixed(1));
+          const h = Math.round(78 - wave * 16 - dayShift);
+          const s = Math.max(28, Math.min(82, Math.round(62 - wave * 18 + (i > pointsPerDay * 0.65 ? 14 : 0) - dayShift)));
+          const rec = { dateKey, timeKey, t, h, s };
+          records.push(rec);
+          byDay[dateKey].push(rec);
+        }
+      }
+      return { records, byDay };
+    }
+
     async function loadFirebaseHistory(days) {
       const titleMap = { 1: 'Tóm tắt 1 ngày qua', 7: 'Tóm tắt 1 tuần qua', 30: 'Tóm tắt 1 tháng qua' };
-      document.getElementById('summaryTitle').innerText = titleMap[days] || 'Tóm tắt dữ liệu';
+      document.getElementById('summaryTitle').innerText = (titleMap[days] || 'Tóm tắt dữ liệu') + (isDemoMode ? ' (Mô phỏng)' : '');
       document.getElementById('summaryCount').innerText = 'Đang tải...';
 
       try {
-        const res = await fetch(`${DB_URL}/plant/history.json`);
-        const raw = await res.json();
+        let records = [];
+        let byDay = {};
 
-        const now = new Date();
-        const cutoff = new Date(now.getFullYear(), now.getMonth(), now.getDate() - (days - 1));
+        if (isDemoMode) {
+          const demoHist = buildDemoHistoryRecords(days);
+          records = demoHist.records;
+          byDay = demoHist.byDay;
+        } else {
+          const res = await fetch(`${DB_URL}/plant/history.json`);
+          const raw = await res.json();
 
-        const records = [];
-        const byDay = {};
+          const now = new Date();
+          const cutoff = new Date(now.getFullYear(), now.getMonth(), now.getDate() - (days - 1));
 
-        if (raw && typeof raw === 'object') {
-          Object.keys(raw).sort().forEach(dateKey => {
-            const parts = dateKey.split('-');
-            if (parts.length !== 3) return;
-            const dObj = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
-            if (dObj < cutoff) return;
+          if (raw && typeof raw === 'object') {
+            Object.keys(raw).sort().forEach(dateKey => {
+              const parts = dateKey.split('-');
+              if (parts.length !== 3) return;
+              const dObj = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+              if (dObj < cutoff) return;
 
-            const times = raw[dateKey];
-            if (!times || typeof times !== 'object') return;
-            Object.keys(times).sort().forEach(timeKey => {
-              const item = times[timeKey];
-              if (!item) return;
-              const t = Number(item.t), h = Number(item.h), s = Number(item.s);
-              if (Number.isNaN(t) || Number.isNaN(h) || Number.isNaN(s)) return;
-              records.push({ dateKey, timeKey: timeKey.replace('-', ':'), t, h, s });
-              if (!byDay[dateKey]) byDay[dateKey] = [];
-              byDay[dateKey].push({ t, h, s });
+              const times = raw[dateKey];
+              if (!times || typeof times !== 'object') return;
+              Object.keys(times).sort().forEach(timeKey => {
+                const item = times[timeKey];
+                if (!item) return;
+                const t = Number(item.t), h = Number(item.h), s = Number(item.s);
+                if (Number.isNaN(t) || Number.isNaN(h) || Number.isNaN(s)) return;
+                records.push({ dateKey, timeKey: timeKey.replace('-', ':'), t, h, s });
+                if (!byDay[dateKey]) byDay[dateKey] = [];
+                byDay[dateKey].push({ t, h, s });
+              });
             });
-          });
+          }
         }
+
+        lastStatsRecords = records;
 
         if (records.length === 0) {
           document.getElementById('summaryCount').innerText = '0 bản ghi';
           document.getElementById('summaryText').innerText =
-            'Chưa có dữ liệu lưu trong /plant/history cho khoảng thời gian này. Khi ESP32 chạy sẽ tự lưu định kỳ mỗi 30 phút và hiển thị tóm tắt tại đây.';
-          ['statTempAvg','statTempMax','statTempMin','statHumidAvg','statHumidMax','statHumidMin','statSoilAvg','statSoilMax','statSoilMin']
-            .forEach(id => document.getElementById(id).innerText = '--');
-          historyChart.data.labels = [];
-          historyChart.data.datasets.forEach(ds => ds.data = []);
-          historyChart.update();
+            'Chưa có dữ liệu lưu trong /plant/history cho khoảng thời gian này. Bạn có thể bật "Mô phỏng báo cáo" trên thanh tiêu đề để xem trước giao diện thống kê & xuất thử CSV/PDF.';
+          ['statTempAvg','statTempMax','statTempMin','statHumidAvg','statHumidMax','statHumidMin','statSoilAvg','statSoilMax','statSoilMin','statOptimalRate']
+            .forEach(id => { const el = document.getElementById(id); if (el) el.innerText = '--'; });
+          if (document.getElementById('statDrySamples')) document.getElementById('statDrySamples').innerText = '0';
+          if (document.getElementById('statHotSamples')) document.getElementById('statHotSamples').innerText = '0';
+          if (historyChart) { historyChart.data.labels = []; historyChart.data.datasets.forEach(ds => ds.data = []); historyChart.update(); }
           return;
         }
 
@@ -3825,8 +5162,10 @@
         const hAvg = avg(humids), hMax = Math.max(...humids), hMin = Math.min(...humids);
         const sAvg = avg(soils), sMax = Math.max(...soils), sMin = Math.min(...soils);
 
-        const dryCount = records.filter(r => r.s < SOIL_LOW).length;
-        const hotCount = records.filter(r => r.t > TEMP_HIGH).length;
+        const drySamples = records.filter(r => r.s < SOIL_LOW).length;
+        const hotSamples = records.filter(r => r.t > TEMP_HIGH).length;
+        const optimalSamples = records.filter(r => r.s >= SOIL_LOW && r.t <= TEMP_HIGH && r.t >= TEMP_LOW).length;
+        const optimalRate = Math.round((optimalSamples / records.length) * 100);
 
         document.getElementById('summaryCount').innerText = `${records.length} mẫu đo`;
         document.getElementById('statTempAvg').innerText  = `${tAvg.toFixed(1)}°C`;
@@ -3838,13 +5177,17 @@
         document.getElementById('statSoilAvg').innerText  = `${Math.round(sAvg)}%`;
         document.getElementById('statSoilMax').innerText  = `${Math.round(sMax)}%`;
         document.getElementById('statSoilMin').innerText  = `${Math.round(sMin)}%`;
+        document.getElementById('statOptimalRate').innerText = `${optimalRate}%`;
+        document.getElementById('statDrySamples').innerText  = `${drySamples} mẫu`;
+        document.getElementById('statHotSamples').innerText  = `${hotSamples} mẫu`;
 
-        let statusNote = 'Môi trường ổn định, cây sinh trưởng tốt.';
-        if (dryCount > 0 || hotCount > 0) {
-          statusNote = `Ghi nhận ${dryCount} lần đất khô (<${SOIL_LOW}%) và ${hotCount} lần nhiệt độ cao (>${TEMP_HIGH}°C).`;
+        const profileName = CROP_PROFILES[currentCropKey].name;
+        let statusNote = `Tỷ lệ đạt chuẩn theo hồ sơ "${profileName}" đạt ${optimalRate}%, môi trường ổn định.`;
+        if (drySamples > 0 || hotSamples > 0) {
+          statusNote = `Ghi nhận ${drySamples} mẫu đo có đất khô (<${SOIL_LOW}%) và ${hotSamples} mẫu đo nhiệt độ cao (>${TEMP_HIGH}°C); tỷ lệ đạt chuẩn đạt ${optimalRate}%.`;
         }
         document.getElementById('summaryText').innerText =
-          `Trong ${days} ngày qua, nhiệt độ trung bình đạt ${tAvg.toFixed(1)}°C (${tMin.toFixed(1)}°C – ${tMax.toFixed(1)}°C), độ ẩm không khí ${Math.round(hAvg)}% và độ ẩm đất ${Math.round(sAvg)}%. ${statusNote}`;
+          `Trong ${days} ngày qua (${records.length} mẫu đo), nhiệt độ trung bình đạt ${tAvg.toFixed(1)}°C (${tMin.toFixed(1)}°C – ${tMax.toFixed(1)}°C), độ ẩm không khí ${Math.round(hAvg)}% và độ ẩm đất ${Math.round(sAvg)}%. ${statusNote}`;
 
         let labels = [], tSeries = [], hSeries = [], sSeries = [];
         if (days === 1) {
@@ -3852,7 +5195,7 @@
           tSeries = records.map(r => Number(r.t.toFixed(1)));
           hSeries = records.map(r => Math.round(r.h));
           sSeries = records.map(r => Math.round(r.s));
-          document.getElementById('historyChartSub').innerText = 'Chi tiết theo giờ';
+          document.getElementById('historyChartSub').innerText = isDemoMode ? 'Chi tiết theo giờ (Mô phỏng)' : 'Chi tiết theo giờ';
         } else {
           Object.keys(byDay).sort().forEach(d => {
             const arr = byDay[d];
@@ -3861,14 +5204,10 @@
             hSeries.push(Math.round(avg(arr.map(x => x.h))));
             sSeries.push(Math.round(avg(arr.map(x => x.s))));
           });
-          document.getElementById('historyChartSub').innerText = 'Trung bình mỗi ngày';
+          document.getElementById('historyChartSub').innerText = isDemoMode ? 'Trung bình mỗi ngày (Mô phỏng)' : 'Trung bình mỗi ngày';
         }
 
-        historyChart.data.labels = labels;
-        historyChart.data.datasets[0].data = tSeries;
-        historyChart.data.datasets[1].data = hSeries;
-        historyChart.data.datasets[2].data = sSeries;
-        historyChart.update();
+        if (historyChart) { historyChart.data.labels = labels; historyChart.data.datasets[0].data = tSeries; historyChart.data.datasets[1].data = hSeries; historyChart.data.datasets[2].data = sSeries; historyChart.update(); }
       } catch (err) {
         document.getElementById('summaryCount').innerText = 'Lỗi tải';
         document.getElementById('summaryText').innerText = 'Không thể tải dữ liệu lịch sử từ Firebase lúc này.';
@@ -4011,14 +5350,108 @@
       }
     }
 
-    async function fetchData() {
-      try {
-        const res = await fetch(`${DB_URL}/plant.json?t=${Date.now()}`, { cache: "no-store" });
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        const data = await res.json();
+    let pollCycleCount = 0;
 
-        if (!data || !data.sensors) {
-          setConnectionBadge(false, "Ngoại tuyến", "Chưa có dữ liệu từ ESP32");
+    function applySensorsToUI(soil, temp, humidity, water, hasNewTick) {
+      latestSensors = { soil, temp, humidity, water };
+      document.querySelectorAll(".card-value.is-loading").forEach((el) => el.classList.remove("is-loading"));
+
+      const soilCard = document.getElementById("soilCard");
+      const soilBar = document.getElementById("soilBar");
+      const soilIcon = document.getElementById("soilIcon");
+      const soilTag = document.getElementById("soilStatusTag");
+      document.getElementById("soil").innerText = soil + "%";
+      soilBar.style.width = Math.min(100, Math.max(0, soil)) + "%";
+      if (soil < SOIL_LOW) {
+        soilCard.classList.add("is-warn"); soilBar.className = "progress-bar bg-warn"; soilIcon.className = "icon-box ic-warn";
+        if (soilTag) soilTag.innerText = "Cần tưới";
+      } else {
+        soilCard.classList.remove("is-warn"); soilBar.className = "progress-bar bg-soil"; soilIcon.className = "icon-box ic-soil";
+        if (soilTag) soilTag.innerText = soil > 80 ? "Ẩm cao" : "Ổn định";
+      }
+
+      const tempCard = document.getElementById("tempCard");
+      const tempBar = document.getElementById("tempBar");
+      const tempIcon = document.getElementById("tempIcon");
+      const tempTag = document.getElementById("tempStatusTag");
+      document.getElementById("temp").innerText = temp.toFixed(1) + "°C";
+      tempBar.style.width = Math.min(100, Math.max(0, (temp / 50) * 100)) + "%";
+      tempCard.classList.remove("is-hot", "is-cold");
+      if (temp > TEMP_HIGH) {
+        tempCard.classList.add("is-hot"); tempBar.className = "progress-bar bg-warn"; tempIcon.className = "icon-box ic-warn";
+        if (tempTag) tempTag.innerText = "Quá nóng";
+      } else if (temp > 0 && temp < TEMP_LOW) {
+        tempCard.classList.add("is-cold"); tempBar.className = "progress-bar bg-cold"; tempIcon.className = "icon-box ic-cold";
+        if (tempTag) tempTag.innerText = "Hơi lạnh";
+      } else {
+        tempBar.className = "progress-bar bg-temp"; tempIcon.className = "icon-box ic-temp";
+        if (tempTag) tempTag.innerText = "Mát mẻ";
+      }
+
+      document.getElementById("humidity").innerText = humidity + "%";
+      document.getElementById("humidityBar").style.width = Math.min(100, Math.max(0, humidity)) + "%";
+      const humidTag = document.getElementById("humidStatusTag");
+      if (humidTag) humidTag.innerText = humidity < 50 ? "Hơi khô" : (humidity > 85 ? "Ẩm cao" : "Tối ưu");
+
+      document.getElementById("water").innerText = water + "%";
+      const waterCard = document.getElementById("waterCard");
+      const waterBar = document.getElementById("waterBar");
+      const waterNote = document.getElementById("waterNote");
+      const waterIcon = document.getElementById("waterIcon");
+      const waterLvlTag = document.getElementById("waterLevelTag");
+      waterBar.style.width = Math.min(100, Math.max(0, water)) + "%";
+      if (water <= WATER_LOW) {
+        waterCard.classList.add("is-warn"); waterBar.className = "progress-bar bg-warn"; waterNote.className = "water-tag warn"; waterNote.innerText = "Sắp cạn"; waterIcon.className = "icon-box ic-warn";
+        if (waterLvlTag) waterLvlTag.innerText = "Khóa bơm";
+      } else {
+        waterCard.classList.remove("is-warn"); waterBar.className = "progress-bar bg-water"; waterNote.className = "water-tag"; waterNote.innerText = "Đủ nước"; waterIcon.className = "icon-box ic-water";
+        if (waterLvlTag) waterLvlTag.innerText = water >= 60 ? "Dồi dào" : "An toàn";
+      }
+
+      if (hasNewTick || chartStore.labels.length === 0) {
+        pushChartPoint(water, soil, temp);
+      } else {
+        document.getElementById("chartWaterVal").innerText = water + "%";
+        document.getElementById("chartSoilVal").innerText  = soil + "%";
+        document.getElementById("chartTempVal").innerText  = temp.toFixed(1) + "°C";
+      }
+
+      updateHealthScoreUI();
+    }
+
+    async function fetchData() {
+      if (isDemoMode) return;
+      try {
+        pollCycleCount++;
+        const ts = Date.now();
+        const fetchLogsNow = (pollCycleCount === 1 || pollCycleCount % 3 === 0);
+
+        const reqs = [
+          fetch(`${DB_URL}/plant/sensors.json?t=${ts}`, { cache: "no-store" }),
+          fetch(`${DB_URL}/plant/control.json?t=${ts}`, { cache: "no-store" }),
+          fetch(`${DB_URL}/plant/weather.json?t=${ts}`, { cache: "no-store" })
+        ];
+        if (fetchLogsNow) {
+          reqs.push(fetch(`${DB_URL}/plant/logs.json?orderBy=%22$key%22&limitToLast=3`, { cache: "no-store" }));
+        }
+
+        const responses = await Promise.all(reqs);
+        if (!responses[0].ok) throw new Error("HTTP " + responses[0].status);
+
+        const [sensorsRaw, ctrlRaw, weatherRaw, logsRaw] = await Promise.all(
+          responses.map(r => (r && r.ok ? r.json().catch(() => null) : null))
+        );
+
+        const data = {
+          sensors: sensorsRaw,
+          control: ctrlRaw || {},
+          weather: weatherRaw || null,
+          logs: fetchLogsNow ? logsRaw : null
+        };
+
+        if (!data.sensors) {
+          setConnectionBadge(false, "Ngoại tuyến", "Chưa có dữ liệu từ cảm biến");
+          updateHealthScoreUI();
           return;
         }
 
@@ -4069,47 +5502,7 @@
         const temp = Number(sensors.temp) || 0;
         const humidity = Math.round(Number(sensors.humidity) || 0);
         const water = Number(sensors.water) || 0;
-        latestSensors = { soil, temp, water };
-
-        document.querySelectorAll(".card-value.is-loading").forEach((el) => el.classList.remove("is-loading"));
-
-        const soilCard = document.getElementById("soilCard");
-        const soilBar = document.getElementById("soilBar");
-        const soilIcon = document.getElementById("soilIcon");
-        document.getElementById("soil").innerText = soil + "%";
-        soilBar.style.width = Math.min(100, Math.max(0, soil)) + "%";
-        if (soil < SOIL_LOW) { soilCard.classList.add("is-warn"); soilBar.className = "progress-bar bg-warn"; soilIcon.className = "icon-box ic-warn"; }
-        else { soilCard.classList.remove("is-warn"); soilBar.className = "progress-bar bg-soil"; soilIcon.className = "icon-box ic-soil"; }
-
-        const tempCard = document.getElementById("tempCard");
-        const tempBar = document.getElementById("tempBar");
-        const tempIcon = document.getElementById("tempIcon");
-        document.getElementById("temp").innerText = temp.toFixed(1) + "°C";
-        tempBar.style.width = Math.min(100, Math.max(0, (temp / 50) * 100)) + "%";
-        tempCard.classList.remove("is-hot", "is-cold");
-        if (temp > TEMP_HIGH) { tempCard.classList.add("is-hot"); tempBar.className = "progress-bar bg-warn"; tempIcon.className = "icon-box ic-warn"; }
-        else if (temp > 0 && temp < TEMP_LOW) { tempCard.classList.add("is-cold"); tempBar.className = "progress-bar bg-cold"; tempIcon.className = "icon-box ic-cold"; }
-        else { tempBar.className = "progress-bar bg-temp"; tempIcon.className = "icon-box ic-temp"; }
-
-        document.getElementById("humidity").innerText = humidity + "%";
-        document.getElementById("humidityBar").style.width = Math.min(100, Math.max(0, humidity)) + "%";
-
-        document.getElementById("water").innerText = water + "%";
-        const waterCard = document.getElementById("waterCard");
-        const waterBar = document.getElementById("waterBar");
-        const waterNote = document.getElementById("waterNote");
-        const waterIcon = document.getElementById("waterIcon");
-        waterBar.style.width = Math.min(100, Math.max(0, water)) + "%";
-        if (water <= WATER_LOW) { waterCard.classList.add("is-warn"); waterBar.className = "progress-bar bg-warn"; waterNote.className = "water-tag warn"; waterNote.innerText = "Sắp cạn"; waterIcon.className = "icon-box ic-warn"; }
-        else { waterCard.classList.remove("is-warn"); waterBar.className = "progress-bar bg-water"; waterNote.className = "water-tag"; waterNote.innerText = "Đủ nước"; waterIcon.className = "icon-box ic-water"; }
-
-        if (hasNewTick || chartStore.labels.length === 0) {
-          pushChartPoint(water, soil, temp);
-        } else {
-          document.getElementById("chartWaterVal").innerText = water + "%";
-          document.getElementById("chartSoilVal").innerText  = soil + "%";
-          document.getElementById("chartTempVal").innerText  = temp.toFixed(1) + "°C";
-        }
+        applySensorsToUI(soil, temp, humidity, water, hasNewTick);
 
         // ===== ĐỒNG BỘ 2 BIẾN TRẠNG THÁI BƠM & SERVO (LỆNH + THỰC TẾ TỪ ESP32) =====
         if (ctrl.pumpRev !== undefined)  pumpRev  = Number(ctrl.pumpRev)  || pumpRev;
@@ -4254,6 +5647,8 @@
         ? "Servo D19 đang quay qua lại (0° ↔ 180°)..."
         : "Quay qua quay lại (0° ↔ 180°) để test";
       document.getElementById("servoTestRow").classList.toggle("test-running", isServoTest);
+      const ariaMap = { autoRow: isAuto, pumpRow: pumpState, shadeRow: servoState, servoTestRow: isServoTest };
+      Object.keys(ariaMap).forEach(id => { const el = document.getElementById(id); if (el) el.setAttribute("aria-checked", String(Boolean(ariaMap[id]))); });
     }
 
     async function toggleAuto() {
@@ -4325,12 +5720,14 @@
     async function toggleServoTest() {
       if (!requireAdminAuth()) return;
       isServoTest = !isServoTest;
+      if (isServoTest) isAuto = false;
       const nextVal = isServoTest;
       renderControls();
-      const msg = nextVal ? "Bật thử nghiệm quay Servo D19" : "Dừng thử nghiệm Servo D19";
+      const msg = nextVal ? "Bật thử nghiệm quay Servo D19 (tắt AUTO)" : "Dừng thử nghiệm Servo D19";
       addHistory(msg, nextVal ? "purple" : "orange", "WEB");
       await sendConflictSafeControl(
         ({ latestServoRev }) => ({
+          auto: isAuto,
           servoTest: nextVal,
           servoRev: latestServoRev + 1
         }),
@@ -4374,13 +5771,387 @@
       });
     }
 
+
+    /* ================= V13: ĐIỂM SỨC KHỎE VƯỜN, HỒ SƠ CÂY, MÔ PHỎNG & XUẤT BÁO CÁO ================= */
+    function computeGardenHealth() {
+      const p = CROP_PROFILES[currentCropKey] || CROP_PROFILES.leafy;
+      const { soil, temp, humidity, water } = latestSensors;
+      let score = 100;
+      const issues = [];
+
+      if (soil < p.soilLow) {
+        score -= Math.min(35, Math.round((p.soilLow - soil) * 1.4) + 12);
+        issues.push(`đất khô (${soil}%)`);
+      } else if (soil > p.soilIdealMax + 10) {
+        score -= 12;
+        issues.push(`đất hơi úng (${soil}%)`);
+      }
+
+      if (temp > p.tempHigh) {
+        score -= Math.min(28, Math.round((temp - p.tempHigh) * 4) + 12);
+        issues.push(`nhiệt độ cao (${temp.toFixed(1)}°C)`);
+      } else if (temp > 0 && temp < p.tempLow) {
+        score -= 14;
+        issues.push(`nhiệt độ thấp (${temp.toFixed(1)}°C)`);
+      }
+
+      if (water <= WATER_LOW) {
+        score -= 25;
+        issues.push(`bình nước cạn (${water}%)`);
+      } else if (water < 30) {
+        score -= 8;
+        issues.push(`mực nước thấp (${water}%)`);
+      }
+
+      if (humidity < 40 || humidity > 90) {
+        score -= 6;
+      }
+      if (latestWeather && latestWeather.extreme && !servoState) {
+        score -= 15;
+        issues.push(`thời tiết cực đoan chưa đóng mái`);
+      }
+
+      score = Math.max(0, Math.min(100, Math.round(score)));
+
+      let grade = "Lý tưởng";
+      let level = "ok";
+      let summary = `Các thông số phù hợp tốt với hồ sơ ${p.name}. Hệ thống sẵn sàng vận hành ổn định.`;
+      if (score < 60) {
+        grade = "Cảnh báo";
+        level = "danger";
+        summary = `Cần kiểm tra ngay: ${issues.join(", ")}.`;
+      } else if (score < 82) {
+        grade = "Cần chú ý";
+        level = "warn";
+        summary = issues.length > 0
+          ? `Lưu ý theo dõi: ${issues.join(", ")}.`
+          : `Môi trường ở mức khá, tiếp tục theo dõi định kỳ.`;
+      }
+
+      return { score, grade, level, summary };
+    }
+
+    function updateHealthScoreUI() {
+      const res = computeGardenHealth();
+      const card = document.getElementById("heroInsightCard");
+      const ring = document.getElementById("healthRingFg");
+      const numEl = document.getElementById("healthScoreNum");
+      const badgeEl = document.getElementById("healthGradeBadge");
+      const sumEl = document.getElementById("healthSummaryText");
+      if (!card || !ring || !numEl || !badgeEl || !sumEl) return;
+
+      const circumference = 2 * Math.PI * 30; // ~188.5
+      const offset = circumference * (1 - res.score / 100);
+      ring.style.strokeDasharray = circumference.toFixed(1);
+      ring.style.strokeDashoffset = offset.toFixed(1);
+
+      card.classList.remove("is-warn", "is-danger");
+      badgeEl.classList.remove("warn", "danger");
+
+      if (res.level === "danger") {
+        card.classList.add("is-danger");
+        badgeEl.classList.add("danger");
+        ring.style.stroke = "#fb7185";
+      } else if (res.level === "warn") {
+        card.classList.add("is-warn");
+        badgeEl.classList.add("warn");
+        ring.style.stroke = "#fbbf24";
+      } else {
+        ring.style.stroke = "#34d399";
+      }
+
+      numEl.innerText = String(res.score);
+      badgeEl.innerText = res.grade;
+      sumEl.innerText = res.summary;
+    }
+
+    function applyCropProfile(key, persist = true) {
+      const p = CROP_PROFILES[key] || CROP_PROFILES.leafy;
+      currentCropKey = CROP_PROFILES[key] ? key : "leafy";
+      SOIL_LOW  = p.soilLow;
+      TEMP_LOW  = p.tempLow;
+      TEMP_HIGH = p.tempHigh;
+
+      if (persist) {
+        try { localStorage.setItem(CROP_PROFILE_KEY, currentCropKey); } catch (e) {}
+      }
+
+      const sel = document.getElementById("cropProfileSelect");
+      if (sel) sel.value = currentCropKey;
+
+      const soilTick = document.getElementById("soilTick");
+      const tempTick = document.getElementById("tempTick");
+      const soilNote = document.getElementById("soilTargetNote");
+      const tempNote = document.getElementById("tempTargetNote");
+      if (soilTick) soilTick.style.left = `${SOIL_LOW}%`;
+      if (tempTick) tempTick.style.left = `${Math.min(96, (TEMP_HIGH / 50) * 100)}%`;
+      if (soilNote) soilNote.innerText = `Ngưỡng tưới: <${SOIL_LOW}%`;
+      if (tempNote) tempNote.innerText = `Đóng mái: >${TEMP_HIGH}°C`;
+
+      if (soilChart) {
+        soilChart.options.plugins.thresholdLine.value = SOIL_LOW;
+        soilChart.options.plugins.thresholdLine.label = `Ngưỡng ${SOIL_LOW}%`;
+        soilChart.update("none");
+      }
+      if (tempChart) {
+        tempChart.options.plugins.thresholdLine.value = TEMP_HIGH;
+        tempChart.options.plugins.thresholdLine.label = `Ngưỡng ${TEMP_HIGH}°C`;
+        tempChart.update("none");
+      }
+
+      const printProf = document.getElementById("printMetaProfile");
+      if (printProf) printProf.innerText = `Hồ sơ cây trồng: ${p.name} (Đất <${SOIL_LOW}%, Nhiệt >${TEMP_HIGH}°C) • Khu vực: Đà Nẵng`;
+
+      if (firstFetchDone || isDemoMode) {
+        applySensorsToUI(latestSensors.soil, latestSensors.temp, latestSensors.humidity, latestSensors.water, false);
+        updateAlerts(latestSensors.soil, latestSensors.temp, latestSensors.water);
+      }
+    }
+
+    function changeCropProfile(key) {
+      applyCropProfile(key, true);
+      addHistory(`Đã chuyển hồ sơ cây trồng: ${CROP_PROFILES[currentCropKey].name}`, "blue", "WEB");
+      if (document.getElementById("viewStats").classList.contains("active")) {
+        loadFirebaseHistory(currentStatsDays);
+      }
+    }
+
+    /* ================= CHẾ ĐỘ MÔ PHỎNG DỮ LIỆU CHO BÁO CÁO ================= */
+    const DEMO_SCENARIOS = {
+      ideal: {
+        label: "Nắng đẹp lý tưởng",
+        soil: 64, temp: 28.4, humidity: 68, water: 86,
+        auto: true, pump: false, shade: false,
+        weather: { temp: 29.2, humidity: 66, rain: 0, wind: 11.4, code: 1, uv: 4.8, rainProbNext: 15, rainNext: 0, codeNext: 1, isDay: true },
+        series: {
+          soil:  [58, 60, 61, 63, 65, 64, 63, 64, 65, 64],
+          temp:  [27.1, 27.4, 27.8, 28.0, 28.3, 28.5, 28.6, 28.5, 28.4, 28.4],
+          water: [88, 88, 87, 87, 87, 86, 86, 86, 86, 86]
+        },
+        log: "Mô phỏng kịch bản nắng đẹp — tất cả thông số đạt ngưỡng lý tưởng"
+      },
+      dry: {
+        label: "Đất khô cần tưới",
+        soil: 29, temp: 31.8, humidity: 54, water: 72,
+        auto: true, pump: true, shade: false,
+        weather: { temp: 32.5, humidity: 52, rain: 0, wind: 14.2, code: 0, uv: 6.4, rainProbNext: 10, rainNext: 0, codeNext: 0, isDay: true },
+        series: {
+          soil:  [44, 42, 40, 38, 36, 34, 32, 31, 30, 29],
+          temp:  [29.5, 30.0, 30.4, 30.8, 31.0, 31.2, 31.5, 31.6, 31.7, 31.8],
+          water: [78, 78, 77, 77, 76, 75, 74, 73, 73, 72]
+        },
+        log: "Độ ẩm đất giảm xuống 29% (<40%) — Hệ thống kích hoạt bơm tưới tự động"
+      },
+      hotuv: {
+        label: "Nắng nóng & UV cao",
+        soil: 48, temp: 37.2, humidity: 46, water: 65,
+        auto: true, pump: false, shade: true,
+        weather: { temp: 37.6, humidity: 44, rain: 0, wind: 16.0, code: 0, uv: 9.8, rainProbNext: 5, rainNext: 0, codeNext: 0, isDay: true },
+        series: {
+          soil:  [55, 54, 53, 52, 51, 50, 50, 49, 48, 48],
+          temp:  [33.2, 34.0, 34.8, 35.4, 35.9, 36.3, 36.7, 36.9, 37.1, 37.2],
+          water: [66, 66, 66, 66, 65, 65, 65, 65, 65, 65]
+        },
+        log: "Nhiệt độ 37.2°C và tia UV 9.8 — Tự động đóng mái che (180°) bảo vệ cây"
+      },
+      storm: {
+        label: "Mưa bão Đà Nẵng",
+        soil: 79, temp: 24.5, humidity: 91, water: 94,
+        auto: true, pump: false, shade: true,
+        weather: { temp: 24.8, humidity: 92, rain: 14.6, wind: 48.5, code: 95, uv: 1.2, rainProbNext: 95, rainNext: 18.0, codeNext: 95, isDay: true },
+        series: {
+          soil:  [68, 70, 72, 74, 75, 76, 77, 78, 79, 79],
+          temp:  [27.0, 26.6, 26.1, 25.8, 25.5, 25.2, 25.0, 24.8, 24.6, 24.5],
+          water: [90, 91, 91, 92, 92, 93, 93, 94, 94, 94]
+        },
+        log: "Cảnh báo giông bão Đà Nẵng (gió 48.5 km/h, mưa 14.6 mm/h) — Đóng mái che bảo vệ"
+      },
+      lowwater: {
+        label: "Cạn nước khóa bơm",
+        soil: 31, temp: 30.5, humidity: 58, water: 11,
+        auto: true, pump: false, shade: false,
+        weather: { temp: 31.0, humidity: 56, rain: 0, wind: 12.0, code: 2, uv: 5.5, rainProbNext: 20, rainNext: 0, codeNext: 2, isDay: true },
+        series: {
+          soil:  [39, 38, 37, 36, 35, 34, 33, 32, 31, 31],
+          temp:  [29.2, 29.5, 29.7, 29.9, 30.0, 30.2, 30.3, 30.4, 30.5, 30.5],
+          water: [24, 22, 20, 18, 16, 15, 14, 13, 12, 11]
+        },
+        log: "Bình chứa cạn (11% ≤ 15%) — Kích hoạt khóa an toàn chống cháy bơm"
+      }
+    };
+
+    function toggleDemoMode() {
+      isDemoMode = !isDemoMode;
+      const btn = document.getElementById("btnToggleDemo");
+      const label = document.getElementById("btnToggleDemoLabel");
+      const panel = document.getElementById("demoPanel");
+
+      if (btn) btn.classList.toggle("is-active", isDemoMode);
+      if (label) label.innerText = isDemoMode ? "Đang mô phỏng" : "Mô phỏng báo cáo";
+      if (panel) panel.classList.toggle("open", isDemoMode);
+
+      if (isDemoMode) {
+        firstFetchDone = true;
+        deviceOnline = true;
+        applyDemoScenario(activeDemoKey);
+      } else {
+        deviceOnline = null;
+        firstFetchDone = false;
+        pollCycleCount = 0;
+        setConnectionBadge(false, "Đang đồng bộ", "Đang kết nối lại dữ liệu trực tiếp...");
+        fetchDirectDaNangWeather();
+        fetchData();
+        if (document.getElementById("viewStats").classList.contains("active")) {
+          loadFirebaseHistory(currentStatsDays);
+        }
+      }
+    }
+
+    function applyDemoScenario(key, btnEl) {
+      const sc = DEMO_SCENARIOS[key] || DEMO_SCENARIOS.ideal;
+      activeDemoKey = DEMO_SCENARIOS[key] ? key : "ideal";
+
+      document.querySelectorAll(".demo-chip").forEach(c => {
+        c.classList.toggle("active", c.getAttribute("data-demo") === activeDemoKey);
+      });
+
+      const now = Date.now();
+      chartStore.labels = sc.series.soil.map((_, idx) => {
+        const t = new Date(now - (sc.series.soil.length - 1 - idx) * 60000);
+        return t.toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" });
+      });
+      chartStore.soil  = [...sc.series.soil];
+      chartStore.temp  = [...sc.series.temp];
+      chartStore.water = [...sc.series.water];
+
+      if (waterChart) { waterChart.data.labels = [...chartStore.labels]; waterChart.data.datasets[0].data = [...chartStore.water]; waterChart.update("none"); }
+      if (soilChart)  { soilChart.data.labels  = [...chartStore.labels]; soilChart.data.datasets[0].data  = [...chartStore.soil];  soilChart.update("none"); }
+      if (tempChart)  { tempChart.data.labels  = [...chartStore.labels]; tempChart.data.datasets[0].data  = [...chartStore.temp];  tempChart.update("none"); }
+
+      isAuto = sc.auto;
+      pumpState = sc.pump;
+      servoState = sc.shade;
+      isServoTest = false;
+      hwPumpRunning = sc.pump;
+      hwServoRunning = false;
+      hwServoAngle = sc.shade ? 180 : 0;
+      pumpRev = sc.pump ? 4 : 3;
+      servoRev = sc.shade ? 5 : 2;
+      pendingPumpRev = null;
+      pendingServoRev = null;
+
+      deviceOnline = true;
+      setConnectionBadge(true, `Mô phỏng • ${sc.label}`, `Chế độ mô phỏng báo cáo (${new Date().toLocaleTimeString("vi-VN")})`, true);
+      applySensorsToUI(sc.soil, sc.temp, sc.humidity, sc.water, false);
+      renderControls();
+      updateWeatherUI(sc.weather);
+      addHistory(sc.log, key === "storm" || key === "lowwater" ? "red" : (key === "dry" ? "green" : "blue"), "DEMO");
+
+      if (document.getElementById("viewStats").classList.contains("active")) {
+        loadFirebaseHistory(currentStatsDays);
+      }
+    }
+
+    /* ================= XUẤT BÁO CÁO CSV & IN PDF ================= */
+    function exportStatsCSV() {
+      if (!lastStatsRecords || lastStatsRecords.length === 0) {
+        addHistory("Chưa có dữ liệu lịch sử để xuất CSV (bật Mô phỏng để thử)", "orange", "WEB");
+        alert("Chưa có mẫu đo lịch sử trong khoảng thời gian này để xuất CSV. Bạn có thể bật 'Mô phỏng báo cáo' trên thanh tiêu đề để xuất thử file Excel.");
+        return;
+      }
+
+      const header = ["Ngay", "Gio", "Nhiet_do_C", "Do_am_KK_%", "Do_am_dat_%", "Danh_gia"];
+      const rows = lastStatsRecords.map(r => {
+        const status = (r.s < SOIL_LOW) ? "Dat kho" : (r.t > TEMP_HIGH ? "Qua nong" : "Dat chuan");
+        return [r.dateKey, r.timeKey, r.t.toFixed(1), Math.round(r.h), Math.round(r.s), status].join(",");
+      });
+
+      const csvContent = "\uFEFF" + [header.join(","), ...rows].join("\r\n");
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `vuon-thong-minh-thong-ke-${currentStatsDays}ngay.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      addHistory(`Đã xuất báo cáo CSV (${lastStatsRecords.length} mẫu đo)`, "green", "WEB");
+    }
+
+    function exportPrintReport() {
+      const timeEl = document.getElementById("printMetaTime");
+      if (timeEl) {
+        const modeTag = isDemoMode ? " (Dữ liệu mô phỏng)" : " (Dữ liệu trực tiếp)";
+        timeEl.innerText = `Ngày xuất: ${new Date().toLocaleString("vi-VN")}${modeTag}`;
+      }
+      if (lastStatsRecords.length === 0) {
+        loadFirebaseHistory(currentStatsDays).then(() => setTimeout(() => window.print(), 320));
+      } else {
+        window.print();
+      }
+    }
+
+    function askAIAboutStats() {
+      const sumText = document.getElementById("summaryText")?.innerText || "";
+      const profileName = CROP_PROFILES[currentCropKey].name;
+      const prompt = `Hãy nhận xét ngắn gọn tình hình vườn trồng "${profileName}" dựa trên thống kê ${currentStatsDays} ngày qua: ${sumText}`.slice(0, 490);
+      switchTab("chat");
+      setTimeout(() => {
+        const inp = document.getElementById("fullChatInput");
+        const form = document.getElementById("fullChatForm");
+        if (inp && form) {
+          inp.value = prompt;
+          form.dispatchEvent(new Event("submit", { cancelable: true }));
+        }
+      }, 150);
+    }
+
+    function initAccessibilityHelpers() {
+      // Đóng Modal Đăng nhập bằng phím Esc hoặc bấm ra vùng nền tối
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          const modal = document.getElementById("authModal");
+          if (modal && modal.classList.contains("open") && !modal.classList.contains("gate-mode")) {
+            closeAuthModal();
+          }
+        }
+      });
+      const authModal = document.getElementById("authModal");
+      if (authModal) {
+        authModal.addEventListener("click", (e) => {
+          if (e.target === authModal && !authModal.classList.contains("gate-mode")) {
+            closeAuthModal();
+          }
+        });
+      }
+      // Hỗ trợ bật/tắt công tắc bằng phím Enter hoặc Space
+      document.querySelectorAll(".ctrl-item[role='switch']").forEach((row) => {
+        row.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            row.click();
+          }
+        });
+      });
+    }
+
     restoreAuthSession();
     bindAuthForms();
-    if (!isAuthenticated) {
-      setTimeout(() => openAuthModal(), 120);
+    if (isAuthenticated) {
+      closeAuthModal(true);
+    } else {
+      openAuthModal("Nhập mật khẩu Admin để mở khóa điều khiển hoặc chọn Xem chỉ đọc (Khách).", true);
     }
+    initAccessibilityHelpers();
     initLiquidGlass();
     initCharts();
+    try {
+      const savedCrop = localStorage.getItem(CROP_PROFILE_KEY);
+      applyCropProfile(savedCrop || "leafy", false);
+    } catch (e) {
+      applyCropProfile("leafy", false);
+    }
     fetchDirectDaNangWeather();
     fetchData();
     setInterval(fetchData, 2000);
@@ -4388,6 +6159,7 @@
 
     window.addEventListener('load', () => updateDockIndicator());
     window.addEventListener('resize', () => updateDockIndicator());
+    window.addEventListener('orientationchange', () => setTimeout(() => updateDockIndicator(), 160));
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(() => updateDockIndicator());
     }
@@ -4446,12 +6218,19 @@
         const sensorsObj = typeof latestSensors !== 'undefined' && latestSensors ? latestSensors : null;
         const weatherObj = typeof latestWeather !== 'undefined' && latestWeather ? latestWeather : null;
 
-        const humidityEl = document.getElementById('humidity');
-        const humidityText = humidityEl ? humidityEl.textContent.trim() : '';
-        const parsedHumidity = /^\d+%$/.test(humidityText) ? Number(humidityText.replace('%', '')) : null;
+        const parsedHumidity =
+          hasFetch && sensorsObj && Number.isFinite(sensorsObj.humidity)
+            ? sensorsObj.humidity
+            : null;
+        const activeCrop =
+          typeof CROP_PROFILES !== 'undefined' && typeof currentCropKey !== 'undefined'
+            ? CROP_PROFILES[currentCropKey]
+            : null;
 
         return {
           capturedAt: new Date().toISOString(),
+          demoMode: typeof isDemoMode !== 'undefined' ? Boolean(isDemoMode) : false,
+          cropProfile: activeCrop ? activeCrop.name : null,
           deviceOnline: online,
           lastSeen: seen,
           sensors: {
@@ -4459,13 +6238,13 @@
             stale: online === false,
             soil: hasFetch && sensorsObj ? sensorsObj.soil : null,
             temp: hasFetch && sensorsObj ? sensorsObj.temp : null,
-            humidity: hasFetch ? parsedHumidity : null,
+            humidity: parsedHumidity,
             water: hasFetch && sensorsObj ? sensorsObj.water : null
           },
           control: {
             auto: typeof isAuto !== 'undefined' ? Boolean(isAuto) : null,
-            pump: typeof isPump !== 'undefined' ? Boolean(isPump) : null,
-            shade: typeof isShade !== 'undefined' ? Boolean(isShade) : null
+            pump: typeof hwPumpRunning !== 'undefined' ? Boolean(hwPumpRunning) : (typeof pumpState !== 'undefined' ? Boolean(pumpState) : null),
+            shade: typeof servoState !== 'undefined' ? Boolean(servoState) : null
           },
           weather: weatherObj
             ? {
