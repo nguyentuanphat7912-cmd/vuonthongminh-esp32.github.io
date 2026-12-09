@@ -3034,6 +3034,167 @@
       }
     }
 
+    /* ================= V20: THẺ CẢM BIẾN MƯA (D32) & 3 NÚT CHẠM (D25, D27, D33) ================= */
+    .card-rain {
+      --glass-tint: rgba(56, 189, 248, 0.16);
+      background: linear-gradient(145deg, rgba(16, 48, 76, 0.8) 0%, rgba(12, 21, 34, 0.89) 65%, rgba(8, 12, 18, 0.93) 100%);
+      border-color: rgba(56, 189, 248, 0.3);
+    }
+    .card-rain.is-wet {
+      --glass-tint: rgba(251, 191, 36, 0.22);
+      background: linear-gradient(145deg, rgba(78, 46, 14, 0.86) 0%, rgba(28, 18, 16, 0.92) 65%, rgba(12, 10, 14, 0.95) 100%);
+      border-color: rgba(251, 191, 36, 0.52);
+      box-shadow: 0 14px 32px rgba(217, 119, 6, 0.24), inset 0 1.5px 1px rgba(254, 243, 199, 0.3);
+    }
+    .ic-rain {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(2, 132, 199, 0.1));
+      color: var(--blue);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+    .bg-rain {
+      background: linear-gradient(90deg, #0284c7 0%, #38bdf8 60%, #bae6fd 100%);
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.4);
+    }
+
+    @media (min-width: 860px) {
+      .sensor-grid { grid-template-columns: repeat(5, 1fr); gap: 14px; }
+      .sensor-grid .card { padding: 16px 16px; }
+      .sensor-grid .card-value { font-size: 31px; margin: 14px 0 12px; }
+      .sensor-grid .water-row { margin: 14px 0 12px; }
+      .sensor-grid .water-row .card-value { margin: 0; }
+    }
+    @media (max-width: 859px) {
+      .sensor-grid .card-rain { grid-column: span 2; }
+    }
+    @media print {
+      .sensor-grid { grid-template-columns: repeat(5, 1fr) !important; gap: 8px !important; }
+    }
+
+    /* ================= V21: KHÓA CHIỀU CAO NHẬT KÝ CHỐNG PHÌNH TO & TẠO TÀI KHOẢN FIREBASE ================= */
+    .block-history .history-card {
+      padding: 12px 14px;
+      flex: none;
+    }
+    .history-head-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+      padding-bottom: 7px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .history-head-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .log-count-pill {
+      font-size: 10px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      padding: 2.5px 7.5px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: #bae6fd;
+      white-space: nowrap;
+    }
+    .block-history .history-list,
+    .history-list {
+      height: 176px !important;
+      min-height: 176px !important;
+      max-height: 176px !important;
+      overflow-y: auto !important;
+      overflow-x: hidden !important;
+      gap: 6px !important;
+      padding-right: 4px;
+      overscroll-behavior: contain;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(148, 163, 184, 0.38) transparent;
+    }
+    .history-list::-webkit-scrollbar { width: 5px; }
+    .history-list::-webkit-scrollbar-track { background: transparent; }
+    .history-list::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.35);
+      border-radius: 999px;
+    }
+    .history-list li {
+      display: flex !important;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 5px 7px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      font-size: 11.8px;
+      line-height: 1.35;
+      flex-shrink: 0;
+    }
+    .history-msg {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      min-width: 0;
+      flex: 1;
+    }
+    .history-msg .log-dot {
+      margin-top: 5px;
+    }
+    .history-msg-text {
+      min-width: 0;
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      word-break: break-word;
+    }
+    .history-time {
+      font-size: 10.5px;
+      margin-top: 1px;
+      color: #94a3b8;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    @media (max-width: 859px) {
+      .block-history .history-list,
+      .history-list {
+        height: 162px !important;
+        min-height: 162px !important;
+        max-height: 162px !important;
+      }
+    }
+    @media print {
+      .block-history .history-list,
+      .history-list {
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        overflow: visible !important;
+      }
+    }
+    .auth-mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+    }
+    .auth-account-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 11px;
+      border-radius: 11px;
+      background: rgba(52, 211, 153, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.32);
+      color: #a7f3d0;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
   </style>
 </head>
 <body class="auth-locked">
@@ -3055,17 +3216,22 @@
         <button type="button" class="auth-close-x" onclick="closeAuthModal()" aria-label="Đóng">×</button>
       </div>
 
-      <div class="auth-mode-tabs" id="authModeTabs" style="grid-template-columns: 1fr 1fr;">
-        <button type="button" class="auth-mode-tab active" id="tabLocalPass" onclick="switchAuthMode('local')">Mật khẩu Quản trị</button>
-        <button type="button" class="auth-mode-tab" id="tabFirebaseAuth" onclick="switchAuthMode('firebase')">Firebase Email/Pass</button>
+      <div class="auth-mode-tabs" id="authModeTabs">
+        <button type="button" class="auth-mode-tab active" id="tabLocalPass" onclick="switchAuthMode('local')">Đăng nhập</button>
+        <button type="button" class="auth-mode-tab" id="tabRegister" onclick="switchAuthMode('register')">Tạo tài khoản</button>
+        <button type="button" class="auth-mode-tab" id="tabFirebaseAuth" onclick="switchAuthMode('firebase')">Firebase Email</button>
       </div>
 
-      <!-- Form 1: Mật khẩu Quản trị (SHA-256) -->
+      <!-- Form 1: Đăng nhập bằng Tên tài khoản (Firebase /plant/users) hoặc Admin mặc định -->
       <form id="localLoginForm" style="display:flex; flex-direction:column; gap:10px;">
         <div class="auth-field">
-          <label for="adminPassInput">Mật khẩu quản trị:</label>
+          <label for="loginUsernameInput">Tên tài khoản (để trống nếu dùng Admin mặc định):</label>
+          <input type="text" class="auth-input" id="loginUsernameInput" maxlength="24" placeholder="VD: tuanphat hoặc admin" autocomplete="username">
+        </div>
+        <div class="auth-field">
+          <label for="adminPassInput">Mật khẩu:</label>
           <div class="auth-pass-wrap">
-            <input type="password" class="auth-input" id="adminPassInput" placeholder="Nhập mật khẩu quản trị..." autocomplete="current-password">
+            <input type="password" class="auth-input" id="adminPassInput" placeholder="Nhập mật khẩu..." autocomplete="current-password">
             <button type="button" class="auth-pass-toggle" onclick="togglePassVisibility('adminPassInput', this)" aria-label="Hiện hoặc ẩn mật khẩu">Hiện</button>
           </div>
         </div>
@@ -3075,11 +3241,41 @@
           <button type="button" class="auth-sec-btn" onclick="continueAsGuest()">Xem chỉ đọc</button>
         </div>
         <p class="auth-hint">
-          Mật khẩu mặc định ban đầu: <b>vuon</b> (băm SHA-256 trên trình duyệt, tự khóa sau 30 phút không thao tác). Sau khi đăng nhập có thể đổi mật khẩu mới ngay.
+          Đăng nhập bằng tài khoản đã tạo trên Firebase (<b>/plant/users</b>) hoặc để trống tên với mật khẩu mặc định <b>vuon</b>.
         </p>
       </form>
 
-      <!-- Form 2: Firebase Authentication (Email + Password) -->
+      <!-- Form 2: Tạo tài khoản mới (Tên + Mật khẩu SHA-256 lưu lên Firebase /plant/users) -->
+      <form id="registerForm" style="display:none; flex-direction:column; gap:10px;">
+        <div class="auth-field">
+          <label for="regUsernameInput">Tên tài khoản mới (3–24 ký tự, chữ/số/_):</label>
+          <input type="text" class="auth-input" id="regUsernameInput" maxlength="24" placeholder="VD: tuanphat, quangvu..." autocomplete="username">
+        </div>
+        <div class="auth-field">
+          <label for="regPassInput">Mật khẩu (tối thiểu 4 ký tự):</label>
+          <div class="auth-pass-wrap">
+            <input type="password" class="auth-input" id="regPassInput" placeholder="Nhập mật khẩu mới..." autocomplete="new-password">
+            <button type="button" class="auth-pass-toggle" onclick="togglePassVisibility('regPassInput', this)" aria-label="Hiện hoặc ẩn mật khẩu">Hiện</button>
+          </div>
+        </div>
+        <div class="auth-field">
+          <label for="regPassConfirmInput">Nhập lại mật khẩu:</label>
+          <div class="auth-pass-wrap">
+            <input type="password" class="auth-input" id="regPassConfirmInput" placeholder="Xác nhận lại mật khẩu..." autocomplete="new-password">
+            <button type="button" class="auth-pass-toggle" onclick="togglePassVisibility('regPassConfirmInput', this)" aria-label="Hiện hoặc ẩn mật khẩu">Hiện</button>
+          </div>
+        </div>
+        <div class="auth-msg" id="registerAuthMsg"></div>
+        <div class="auth-btn-row">
+          <button type="submit" class="auth-submit-btn" id="btnRegisterSubmit">Tạo tài khoản &amp; lưu Firebase</button>
+          <button type="button" class="auth-sec-btn" onclick="continueAsGuest()">Xem chỉ đọc</button>
+        </div>
+        <p class="auth-hint">
+          Mật khẩu được mã hóa <b>SHA-256</b> trước khi lưu vào <b>Firebase (/plant/users)</b>, dùng đăng nhập được trên cả máy tính và điện thoại.
+        </p>
+      </form>
+
+      <!-- Form 3: Firebase Authentication (Email + Password) -->
       <form id="fbLoginForm" style="display:none; flex-direction:column; gap:10px;">
         <div class="auth-field">
           <label for="fbEmailInput">Email quản trị Firebase:</label>
@@ -3102,10 +3298,11 @@
         </p>
       </form>
 
-      <!-- Form 3: Đổi mật khẩu hoặc Đăng xuất khi đã mở khóa -->
+      <!-- Panel 4: Quản lý tài khoản (Đổi mật khẩu hoặc Đăng xuất khi đã mở khóa) -->
       <div id="loggedInPanel" style="display:none; flex-direction:column; gap:10px;">
+        <div class="auth-account-badge" id="accountInfoBadge">Đang đăng nhập: Admin</div>
         <div class="auth-field">
-          <label for="newAdminPassInput">Đổi mật khẩu quản trị mới (tối thiểu 4 ký tự):</label>
+          <label for="newAdminPassInput">Đổi mật khẩu mới (tối thiểu 4 ký tự):</label>
           <div class="auth-pass-wrap">
             <input type="password" class="auth-input" id="newAdminPassInput" placeholder="Nhập mật khẩu mới..." autocomplete="new-password">
             <button type="button" class="auth-pass-toggle" onclick="togglePassVisibility('newAdminPassInput', this)" aria-label="Hiện hoặc ẩn mật khẩu">Hiện</button>
@@ -3167,7 +3364,7 @@
 
           <button type="button" class="header-pill-btn is-hidden" id="btnAccountSettings" onclick="openAccountModal()">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>
-            <span>Tài khoản</span>
+            <span id="btnAccountLabel">Tài khoản</span>
           </button>
 
           <button type="button" class="header-pill-btn" id="btnToggleDemo" onclick="toggleDemoMode()">
@@ -3299,6 +3496,21 @@
             </div>
             <div class="progress"><div class="progress-bar bg-water" id="waterBar"></div><span class="progress-tick" id="waterTick" style="left:15%"></span></div>
             <div class="card-foot-meta"><span>Khóa bơm: ≤15%</span><strong id="waterLevelTag">An toàn</strong></div>
+          </div>
+    
+          <div class="card card-rain liquid-glass" id="rainCard">
+            <div class="card-head">
+              <div class="card-label">
+                <span class="icon-box ic-rain" id="rainIcon">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M8 19v2"/><path d="M8 13v2"/><path d="M16 19v2"/><path d="M16 13v2"/><path d="M12 21v2"/><path d="M12 15v2"/></svg>
+                </span>
+                <span>Cảm biến mưa</span>
+              </div>
+              <span class="pin-note">D32</span>
+            </div>
+            <div class="card-value is-loading" id="rainSensor">--%</div>
+            <div class="progress"><div class="progress-bar bg-rain" id="rainBar"></div><span class="progress-tick" id="rainTick" style="left:60%"></span></div>
+            <div class="card-foot-meta"><span>Đóng mái: ≥60%</span><strong id="rainStatusTag">--</strong></div>
           </div>
         </div>
 
@@ -3558,7 +3770,10 @@
                   <button type="button" class="log-filter-btn" data-logfilter="ESP32" onclick="setLogFilter('ESP32', this)">ESP32</button>
                   <button type="button" class="log-filter-btn" data-logfilter="WEB" onclick="setLogFilter('WEB', this)">Web</button>
                 </div>
-                <button type="button" class="log-filter-btn" onclick="clearFirebaseLogs()" title="Xóa nhật ký cũ trên Firebase (yêu cầu đăng nhập)">Xóa log</button>
+                <div class="history-head-right">
+                  <span class="log-count-pill" id="logCountBadge" title="Tự động giữ tối đa 25 mục mới nhất trên Firebase">0/25</span>
+                  <button type="button" class="log-filter-btn" onclick="clearFirebaseLogs()" title="Xóa toàn bộ nhật ký trên Firebase (yêu cầu đăng nhập)">Xóa log</button>
+                </div>
               </div>
               <ul class="history-list" id="historyList">
                 <li>
@@ -3763,12 +3978,12 @@
                   <svg class="chat-prompt-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
                 </button>
 
-                <button type="button" class="chat-prompt-item chat-chip-btn" data-prompt="Khi mất Wi-Fi thì điều khiển trực tiếp tại mạch bằng cảm biến chạm TTP223 như thế nào?">
+                <button type="button" class="chat-prompt-item chat-chip-btn" data-prompt="Giải thích chức năng của 3 nút cảm biến chạm D25 (Bơm), D27 (Mái che), D33 (AUTO) và cảm biến mưa D32.">
                   <span class="chat-prompt-left">
                     <span class="chat-prompt-badge" aria-hidden="true">
                       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 11V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v0"/><path d="M14 10V4a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>
                     </span>
-                    <span>Hướng dẫn dùng cảm biến chạm TTP223</span>
+                    <span>Hướng dẫn 3 nút chạm D25, D27, D33 & mưa D32</span>
                   </span>
                   <svg class="chat-prompt-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
                 </button>
@@ -3851,7 +4066,7 @@
                   </div>
                   <div class="chat-cap-item">
                     <strong>Giải thích logic mạch</strong>
-                    <span>Ngưỡng tưới, đóng mái che, khóa an toàn & TTP223</span>
+                    <span>Mưa D32, 3 nút chạm D25/D27/D33 & khóa an toàn</span>
                   </div>
                   <div class="chat-cap-item">
                     <strong>Gợi ý kiểm tra lá cây</strong>
@@ -3955,6 +4170,7 @@
     let TEMP_LOW        = 18.0;
     let TEMP_HIGH       = 35.0;
     const WATER_LOW     = 15;
+    const RAIN_HIGH     = 60;
     let SOIL_LOW        = 40;
     const OFFLINE_TIMEOUT = 10000;
     const CLICK_HOLD_MS   = 4000;
@@ -3970,9 +4186,16 @@
     const AUTH_PASS_HASH_KEY   = "smartGardenAdminPassHash_v2";
     const SESSION_TTL_MS       = 30 * 60 * 1000; // Tự động khóa sau 30 phút
 
+    const MAX_FIREBASE_LOGS = 25;   // Tự động giữ tối đa 25 nhật ký mới nhất trên Firebase
+    const MAX_UI_LOGS       = 25;   // Giới hạn hiển thị trong khung cuộn cố định
+    let lastLogPruneAt      = 0;
+    let lastPushedLogSig    = "";
+    let lastPushedLogAt     = 0;
+
     let isAuthenticated = false;
-    let authMethod      = "guest"; // "guest" | "local" | "firebase"
+    let authMethod      = "guest"; // "guest" | "local" | "fb_user" | "firebase"
     let firebaseIdToken = "";
+    let authUserKey     = "";
     let authUserLabel   = "Khách";
     let loginAttempts   = 0;
     let loginLockUntil  = 0;
@@ -4026,7 +4249,7 @@
     };
     let lastExtremeNotified = false;
     let lastWeatherIconKey = '';
-    let latestSensors = { soil: 50, temp: 25, humidity: 65, water: 50 };
+    let latestSensors = { soil: 50, temp: 25, humidity: 65, water: 50, rain: 0 };
 
     const MAX_POINTS = 20;
     const chartStore = { labels: [], water: [], soil: [], temp: [] };
@@ -4421,10 +4644,18 @@
       if (box) box.classList.remove("show");
     }
 
+    function normalizeUserKey(rawName) {
+      return String(rawName || "")
+        .trim()
+        .toLowerCase()
+        .replace(/[^a-z0-9_-]/g, "");
+    }
+
     function updateAuthUI() {
       const guestBtn = document.getElementById("btnRoleGuest");
       const adminBtn = document.getElementById("btnRoleAdmin");
       const accountBtn = document.getElementById("btnAccountSettings");
+      const accountLbl = document.getElementById("btnAccountLabel");
       const banner = document.getElementById("ctrlLockBanner");
 
       if (guestBtn && adminBtn) {
@@ -4436,6 +4667,12 @@
       }
       if (accountBtn) {
         accountBtn.classList.toggle("is-hidden", !isAuthenticated);
+      }
+      if (accountLbl) {
+        const shortName = authUserLabel && authUserLabel !== "Admin" && authUserLabel !== "Khách"
+          ? (authUserLabel.length > 11 ? authUserLabel.slice(0, 10) + "…" : authUserLabel)
+          : "Tài khoản";
+        accountLbl.textContent = shortName;
       }
       if (banner) {
         banner.classList.toggle("hidden", isAuthenticated);
@@ -4469,6 +4706,7 @@
             isAuthenticated,
             authMethod,
             firebaseIdToken,
+            authUserKey,
             authUserLabel,
             expiresAt: Date.now() + SESSION_TTL_MS
           })
@@ -4485,6 +4723,7 @@
             isAuthenticated = true;
             authMethod = s.authMethod || "local";
             firebaseIdToken = s.firebaseIdToken || "";
+            authUserKey = s.authUserKey || "";
             authUserLabel = s.authUserLabel || "Admin";
           } else {
             sessionStorage.removeItem(AUTH_SESSION_KEY);
@@ -4522,6 +4761,24 @@
       setTimeout(() => card.classList.remove("auth-shake"), 420);
     }
 
+    function resetAuthButtons() {
+      const submitBtn = document.getElementById("btnLocalLoginSubmit");
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Mở khóa điều khiển";
+      }
+      const regBtn = document.getElementById("btnRegisterSubmit");
+      if (regBtn) {
+        regBtn.disabled = false;
+        regBtn.textContent = "Tạo tài khoản & lưu Firebase";
+      }
+      const fbBtn = document.getElementById("btnFbLoginSubmit");
+      if (fbBtn) {
+        fbBtn.disabled = false;
+        fbBtn.textContent = "Đăng nhập Firebase";
+      }
+    }
+
     function openAuthModal(noticeText, asGate = false) {
       // Chỉ mở form đăng nhập khi CHƯA đăng nhập; tuyệt đối không tự bật bảng đổi mật khẩu
       if (isAuthenticated) return;
@@ -4538,16 +4795,7 @@
       const card = modal.querySelector(".auth-modal");
       if (card) card.classList.remove("auth-success", "auth-shake");
 
-      const submitBtn = document.getElementById("btnLocalLoginSubmit");
-      if (submitBtn) {
-        submitBtn.disabled = false;
-        submitBtn.textContent = "Mở khóa điều khiển";
-      }
-      const fbBtn = document.getElementById("btnFbLoginSubmit");
-      if (fbBtn) {
-        fbBtn.disabled = false;
-        fbBtn.textContent = "Đăng nhập Firebase";
-      }
+      resetAuthButtons();
 
       if (asGate) {
         document.body.classList.remove("auth-revealing");
@@ -4561,12 +4809,14 @@
       switchAuthMode("local");
       document.getElementById("authModalTitle").textContent = asGate ? "Đăng nhập Quản trị Vườn" : "Bảo mật Điều khiển Vườn";
       document.getElementById("authModalSub").textContent =
-        noticeText || "Đăng nhập để mở khóa điều khiển máy bơm, mái che và quản lý nhật ký.";
+        noticeText || "Đăng nhập bằng tài khoản Firebase, tạo tài khoản mới hoặc chọn Xem chỉ đọc (Khách).";
       const msgEl = document.getElementById("localAuthMsg");
       if (msgEl) {
         msgEl.className = "auth-msg";
         msgEl.textContent = asGate ? "" : (noticeText || "");
       }
+      const regMsg = document.getElementById("registerAuthMsg");
+      if (regMsg) { regMsg.className = "auth-msg"; regMsg.textContent = ""; }
       setTimeout(() => {
         const inp = document.getElementById("adminPassInput");
         if (inp && window.innerWidth >= 860) inp.focus();
@@ -4593,15 +4843,24 @@
 
       const tabs = document.getElementById("authModeTabs");
       const localForm = document.getElementById("localLoginForm");
+      const regForm = document.getElementById("registerForm");
       const fbForm = document.getElementById("fbLoginForm");
       const loggedPanel = document.getElementById("loggedInPanel");
 
       if (tabs) tabs.style.display = "none";
       if (localForm) localForm.style.display = "none";
+      if (regForm) regForm.style.display = "none";
       if (fbForm) fbForm.style.display = "none";
       if (loggedPanel) loggedPanel.style.display = "flex";
-      document.getElementById("authModalTitle").textContent = "Tài khoản Quản trị đang mở";
-      document.getElementById("authModalSub").textContent = `Phiên đăng nhập: ${authUserLabel} • Có quyền điều khiển thiết bị.`;
+      document.getElementById("authModalTitle").textContent = "Quản lý Tài khoản";
+      document.getElementById("authModalSub").textContent = "Đổi mật khẩu tài khoản hiện tại hoặc đăng xuất về chế độ Khách.";
+      const accBadge = document.getElementById("accountInfoBadge");
+      if (accBadge) {
+        const modeDesc = authMethod === "fb_user"
+          ? "Tài khoản Firebase (/plant/users)"
+          : (authMethod === "firebase" ? "Firebase Email Auth" : "Quản trị mặc định (cục bộ)");
+        accBadge.textContent = `Tài khoản: ${authUserLabel} • ${modeDesc}`;
+      }
       const chMsg = document.getElementById("changePassMsg");
       if (chMsg) { chMsg.className = "auth-msg"; chMsg.textContent = ""; }
     }
@@ -4633,16 +4892,7 @@
           modal.classList.remove("open", "gate-mode", "revealing");
           if (card) card.classList.remove("auth-success", "auth-shake");
           document.body.classList.remove("auth-revealing");
-          const submitBtn = document.getElementById("btnLocalLoginSubmit");
-          if (submitBtn) {
-            submitBtn.disabled = false;
-            submitBtn.textContent = "Mở khóa điều khiển";
-          }
-          const fbBtn = document.getElementById("btnFbLoginSubmit");
-          if (fbBtn) {
-            fbBtn.disabled = false;
-            fbBtn.textContent = "Đăng nhập Firebase";
-          }
+          resetAuthButtons();
           updateDockIndicator();
           authRevealTimer = null;
         }, cleanupDelay);
@@ -4678,22 +4928,34 @@
 
     function switchAuthMode(mode) {
       const isLocal = mode === "local";
-      document.getElementById("tabLocalPass").classList.toggle("active", isLocal);
-      document.getElementById("tabFirebaseAuth").classList.toggle("active", !isLocal);
-      document.getElementById("localLoginForm").style.display = isLocal ? "flex" : "none";
-      document.getElementById("fbLoginForm").style.display = isLocal ? "none" : "flex";
+      const isReg   = mode === "register";
+      const isFb    = mode === "firebase";
+      const tLocal = document.getElementById("tabLocalPass");
+      const tReg   = document.getElementById("tabRegister");
+      const tFb    = document.getElementById("tabFirebaseAuth");
+      if (tLocal) tLocal.classList.toggle("active", isLocal);
+      if (tReg)   tReg.classList.toggle("active", isReg);
+      if (tFb)    tFb.classList.toggle("active", isFb);
+
+      const fLocal = document.getElementById("localLoginForm");
+      const fReg   = document.getElementById("registerForm");
+      const fFb    = document.getElementById("fbLoginForm");
+      if (fLocal) fLocal.style.display = isLocal ? "flex" : "none";
+      if (fReg)   fReg.style.display   = isReg   ? "flex" : "none";
+      if (fFb)    fFb.style.display    = isFb    ? "flex" : "none";
     }
 
     function logoutAdmin(showLoginGate = true) {
       isAuthenticated = false;
       authMethod = "guest";
       firebaseIdToken = "";
+      authUserKey = "";
       authUserLabel = "Khách";
       try { sessionStorage.removeItem(AUTH_SESSION_KEY); } catch (e) {}
       updateAuthUI();
       addHistory("Đã đăng xuất — chuyển về chế độ Khách chỉ xem", "orange", "WEB");
       if (showLoginGate) {
-        openAuthModal("Đã đăng xuất. Nhập mật khẩu Admin để đăng nhập lại hoặc chọn Xem chỉ đọc.", true);
+        openAuthModal("Đã đăng xuất. Đăng nhập lại hoặc chọn Xem chỉ đọc.", true);
       } else {
         closeAuthModal();
       }
@@ -4708,12 +4970,36 @@
         msg.textContent = "Mật khẩu mới phải có ít nhất 4 ký tự.";
         return;
       }
+      if (authMethod === "fb_user" && authUserKey) {
+        msg.className = "auth-msg";
+        msg.textContent = "Đang cập nhật mật khẩu lên Firebase...";
+        try {
+          const newHash = await sha256Hex(`${authUserKey}:${val}`);
+          const res = await fetch(`${DB_URL}/plant/users/${encodeURIComponent(authUserKey)}.json`, {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ passHash: newHash, updatedAt: Date.now() })
+          });
+          if (res.status === 401 || res.status === 403) {
+            throw new Error('Firebase chặn quyền ghi /plant/users (cần đặt ".write": true cho users)');
+          }
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          inp.value = "";
+          msg.className = "auth-msg ok";
+          msg.textContent = `Đã lưu mật khẩu mới cho "${authUserLabel}" lên Firebase!`;
+        } catch (err) {
+          msg.className = "auth-msg err";
+          msg.textContent = `Không thể cập nhật Firebase: ${err.message}`;
+        }
+        return;
+      }
+
       const newHash = await sha256Hex(val);
       try {
         localStorage.setItem(AUTH_PASS_HASH_KEY, newHash);
         inp.value = "";
         msg.className = "auth-msg ok";
-        msg.textContent = "Đã lưu mật khẩu quản trị mới thành công!";
+        msg.textContent = "Đã lưu mật khẩu quản trị cục bộ mới thành công!";
       } catch (e) {
         msg.className = "auth-msg err";
         msg.textContent = "Không thể lưu vào trình duyệt.";
@@ -4726,40 +5012,114 @@
         localForm.addEventListener("submit", async (e) => {
           e.preventDefault();
           const msg = document.getElementById("localAuthMsg");
-          const inp = document.getElementById("adminPassInput");
+          const userInp = document.getElementById("loginUsernameInput");
+          const passInp = document.getElementById("adminPassInput");
+          const submitBtn = document.getElementById("btnLocalLoginSubmit");
+
           if (Date.now() < loginLockUntil) {
             const sec = Math.ceil((loginLockUntil - Date.now()) / 1000);
             msg.className = "auth-msg err";
             msg.textContent = `Nhập sai quá nhiều lần. Vui lòng thử lại sau ${sec} giây.`;
             return;
           }
-          const rawPass = inp ? inp.value : "";
+
+          const rawUser = userInp ? userInp.value.trim() : "";
+          const rawPass = passInp ? passInp.value : "";
           if (!rawPass) {
             msg.className = "auth-msg err";
             msg.textContent = "Vui lòng nhập mật khẩu.";
             return;
           }
-          const inputHash = await sha256Hex(rawPass);
-          const expectedHash = await getStoredAdminHash();
-          if (inputHash === expectedHash) {
-            loginAttempts = 0;
-            isAuthenticated = true;
-            authMethod = "local";
-            authUserLabel = "Admin";
-            inp.value = "";
-            inp.blur();
-            const submitBtn = document.getElementById("btnLocalLoginSubmit");
+
+          const userKey = normalizeUserKey(rawUser);
+          let loggedOk = false;
+
+          // 1. Nếu có nhập tên tài khoản -> kiểm tra trên Firebase (/plant/users/<userKey>)
+          if (userKey.length > 0) {
+            msg.className = "auth-msg";
+            msg.textContent = "Đang kiểm tra tài khoản trên Firebase...";
+            if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = "Đang kiểm tra..."; }
+            try {
+              const res = await fetch(`${DB_URL}/plant/users/${encodeURIComponent(userKey)}.json?t=${Date.now()}`, { cache: "no-store" });
+              if (res.ok) {
+                const userObj = await res.json();
+                if (userObj && typeof userObj === "object" && userObj.passHash) {
+                  const saltedHash = await sha256Hex(`${userKey}:${rawPass}`);
+                  const plainHash  = await sha256Hex(rawPass);
+                  if (userObj.passHash === saltedHash || userObj.passHash === plainHash) {
+                    loginAttempts = 0;
+                    isAuthenticated = true;
+                    authMethod = "fb_user";
+                    authUserKey = userKey;
+                    authUserLabel = userObj.username || rawUser;
+                    loggedOk = true;
+                  } else {
+                    resetAuthButtons();
+                    loginAttempts++;
+                    shakeAuthCard();
+                    if (loginAttempts >= 5) {
+                      loginLockUntil = Date.now() + 60000;
+                      loginAttempts = 0;
+                      msg.className = "auth-msg err";
+                      msg.textContent = "Sai 5 lần liên tiếp — tạm khóa đăng nhập 60 giây.";
+                    } else {
+                      msg.className = "auth-msg err";
+                      msg.textContent = `Sai mật khẩu cho tài khoản "${rawUser}" (lần ${loginAttempts}/5).`;
+                    }
+                    if (passInp) { passInp.select(); passInp.focus(); }
+                    return;
+                  }
+                } else if (userKey !== "admin") {
+                  resetAuthButtons();
+                  shakeAuthCard();
+                  msg.className = "auth-msg err";
+                  msg.textContent = `Không tìm thấy tài khoản "${rawUser}" trên Firebase. Hãy chuyển sang tab "Tạo tài khoản".`;
+                  return;
+                }
+              } else if (userKey !== "admin") {
+                resetAuthButtons();
+                msg.className = "auth-msg err";
+                msg.textContent = `Không đọc được /plant/users (HTTP ${res.status}). Kiểm tra Firebase Rules.`;
+                return;
+              }
+            } catch (err) {
+              if (userKey !== "admin") {
+                resetAuthButtons();
+                msg.className = "auth-msg err";
+                msg.textContent = "Lỗi kết nối mạng tới Firebase khi kiểm tra tài khoản.";
+                return;
+              }
+            }
+          }
+
+          // 2. Fallback tài khoản Admin mặc định cục bộ (khi để trống tên hoặc gõ "admin" chưa tạo trên Firebase)
+          if (!loggedOk && (userKey === "" || userKey === "admin")) {
+            const inputHash = await sha256Hex(rawPass);
+            const expectedHash = await getStoredAdminHash();
+            if (inputHash === expectedHash) {
+              loginAttempts = 0;
+              isAuthenticated = true;
+              authMethod = "local";
+              authUserKey = "";
+              authUserLabel = "Admin";
+              loggedOk = true;
+            }
+          }
+
+          if (loggedOk) {
+            if (passInp) { passInp.value = ""; passInp.blur(); }
             if (submitBtn) {
               submitBtn.disabled = true;
               submitBtn.textContent = "✓ Đang mở giao diện...";
             }
             msg.className = "auth-msg ok";
-            msg.textContent = "Mật khẩu chính xác! Đang mở khóa hệ thống...";
+            msg.textContent = `Xin chào ${authUserLabel}! Đang mở khóa hệ thống...`;
             saveAuthSession();
             updateAuthUI();
-            addHistory("Đăng nhập quản trị thành công", "green", "WEB");
+            addHistory(`Đăng nhập thành công (${authUserLabel})`, "green", "WEB");
             revealDashboardWithUnblur(true);
           } else {
+            resetAuthButtons();
             loginAttempts++;
             shakeAuthCard();
             if (loginAttempts >= 5) {
@@ -4771,7 +5131,123 @@
               msg.className = "auth-msg err";
               msg.textContent = `Mật khẩu không đúng (lần ${loginAttempts}/5).`;
             }
-            if (inp) { inp.select(); inp.focus(); }
+            if (passInp) { passInp.select(); passInp.focus(); }
+          }
+        });
+      }
+
+      // Form tạo tài khoản mới bằng Tên + Mật khẩu lưu trực tiếp vào Firebase (/plant/users)
+      const regForm = document.getElementById("registerForm");
+      if (regForm) {
+        regForm.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const msg     = document.getElementById("registerAuthMsg");
+          const uInp    = document.getElementById("regUsernameInput");
+          const pInp    = document.getElementById("regPassInput");
+          const cInp    = document.getElementById("regPassConfirmInput");
+          const regBtn  = document.getElementById("btnRegisterSubmit");
+
+          const rawUser = uInp ? uInp.value.trim() : "";
+          const userKey = normalizeUserKey(rawUser);
+          const pass    = pInp ? pInp.value : "";
+          const confirm = cInp ? cInp.value : "";
+
+          if (userKey.length < 3 || userKey.length > 24) {
+            shakeAuthCard();
+            msg.className = "auth-msg err";
+            msg.textContent = "Tên tài khoản phải dài 3–24 ký tự (chỉ dùng chữ không dấu, số, _ hoặc -).";
+            if (uInp) uInp.focus();
+            return;
+          }
+          if (pass.length < 4) {
+            shakeAuthCard();
+            msg.className = "auth-msg err";
+            msg.textContent = "Mật khẩu phải có ít nhất 4 ký tự.";
+            if (pInp) pInp.focus();
+            return;
+          }
+          if (pass !== confirm) {
+            shakeAuthCard();
+            msg.className = "auth-msg err";
+            msg.textContent = "Mật khẩu nhập lại không khớp.";
+            if (cInp) cInp.focus();
+            return;
+          }
+
+          if (regBtn) { regBtn.disabled = true; regBtn.textContent = "Đang lưu Firebase..."; }
+          msg.className = "auth-msg";
+          msg.textContent = "Đang kiểm tra tên tài khoản trên Firebase...";
+
+          try {
+            const checkRes = await fetch(`${DB_URL}/plant/users/${encodeURIComponent(userKey)}.json?t=${Date.now()}`, { cache: "no-store" });
+            if (checkRes.status === 401 || checkRes.status === 403) {
+              throw new Error('Firebase từ chối quyền đọc /plant/users (cần mở Rules cho mục users)');
+            }
+            if (checkRes.ok) {
+              const existing = await checkRes.json();
+              if (existing !== null) {
+                resetAuthButtons();
+                shakeAuthCard();
+                msg.className = "auth-msg err";
+                msg.textContent = `Tên tài khoản "${userKey}" đã tồn tại. Vui lòng chọn tên khác hoặc đăng nhập.`;
+                if (uInp) { uInp.select(); uInp.focus(); }
+                return;
+              }
+            }
+
+            const passHash = await sha256Hex(`${userKey}:${pass}`);
+            const userPayload = {
+              username: rawUser,
+              userKey,
+              passHash,
+              role: "admin",
+              createdAt: Date.now(),
+              updatedAt: Date.now()
+            };
+
+            const saveRes = await fetch(`${DB_URL}/plant/users/${encodeURIComponent(userKey)}.json`, {
+              method: "PUT",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(userPayload)
+            });
+
+            if (saveRes.status === 401 || saveRes.status === 403) {
+              throw new Error('Firebase từ chối quyền ghi /plant/users (401/403). Cần bật ".write": true cho users trong Firebase Rules.');
+            }
+            if (!saveRes.ok) {
+              throw new Error(`HTTP ${saveRes.status}`);
+            }
+
+            isAuthenticated = true;
+            authMethod = "fb_user";
+            authUserKey = userKey;
+            authUserLabel = rawUser;
+            if (uInp) uInp.value = "";
+            if (pInp) { pInp.value = ""; pInp.blur(); }
+            if (cInp) { cInp.value = ""; cInp.blur(); }
+            if (regBtn) { regBtn.disabled = true; regBtn.textContent = "✓ Đã tạo & đang mở..."; }
+            msg.className = "auth-msg ok";
+            msg.textContent = `Tạo tài khoản "${rawUser}" thành công và đã lưu lên Firebase!`;
+            saveAuthSession();
+            updateAuthUI();
+            addHistory(`Tạo tài khoản mới: ${rawUser}`, "green", "WEB");
+            pushFirebaseLog("WEB", "USER_REGISTER", `Tạo tài khoản mới: ${rawUser}`);
+            revealDashboardWithUnblur(true);
+          } catch (err) {
+            resetAuthButtons();
+            shakeAuthCard();
+            msg.className = "auth-msg err";
+            msg.textContent = `Lỗi tạo tài khoản: ${err.message}`;
+          }
+        });
+      }
+
+      const newPassInp = document.getElementById("newAdminPassInput");
+      if (newPassInp) {
+        newPassInp.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            saveNewAdminPassword();
           }
         });
       }
@@ -4785,7 +5261,7 @@
           const password = document.getElementById("fbPassInput").value;
           if (!FIREBASE_WEB_API_KEY) {
             msg.className = "auth-msg err";
-            msg.textContent = "Chưa điền FIREBASE_WEB_API_KEY trong mã nguồn. Hãy dùng tab Mật khẩu Quản trị hoặc điền API Key Firebase.";
+            msg.textContent = "Chưa điền FIREBASE_WEB_API_KEY trong mã nguồn. Hãy dùng tab Đăng nhập hoặc Tạo tài khoản.";
             return;
           }
           if (!email || !password) {
@@ -4811,6 +5287,7 @@
             isAuthenticated = true;
             authMethod = "firebase";
             firebaseIdToken = data.idToken;
+            authUserKey = "";
             authUserLabel = email.split("@")[0];
             const fbPassEl = document.getElementById("fbPassInput");
             if (fbPassEl) { fbPassEl.value = ""; fbPassEl.blur(); }
@@ -4834,19 +5311,65 @@
       }
     }
 
-    /* ===== GHI NHẬT KÝ SỰ KIỆN LÊN FIREBASE (/plant/logs) ===== */
+    /* ===== GHI NHẬT KÝ SỰ KIỆN & TỰ ĐỘNG CẮT GỌN TRÊN FIREBASE (/plant/logs) ===== */
+    async function pruneOldFirebaseLogs(forceNow = false) {
+      const nowMs = Date.now();
+      if (!forceNow && (nowMs - lastLogPruneAt < 12000)) return;
+      lastLogPruneAt = nowMs;
+      try {
+        const res = await fetch(`${DB_URL}/plant/logs.json?t=${nowMs}`, { cache: "no-store" });
+        if (!res.ok) return;
+        const rawLogs = await res.json();
+        if (!rawLogs || typeof rawLogs !== "object") return;
+
+        const allRefs = [];
+        Object.keys(rawLogs).forEach((dateKey) => {
+          const dayObj = rawLogs[dateKey];
+          if (!dayObj || typeof dayObj !== "object") return;
+          Object.keys(dayObj).forEach((logKey) => {
+            const item = dayObj[logKey];
+            const ts = (item && Number(item.ts)) ? Number(item.ts) : 0;
+            allRefs.push({ path: `${dateKey}/${logKey}`, sortKey: `${dateKey}_${logKey}`, ts });
+          });
+        });
+
+        if (allRefs.length <= MAX_FIREBASE_LOGS) return;
+
+        // Sắp xếp mới nhất lên đầu, xóa tất cả bản ghi vượt quá MAX_FIREBASE_LOGS bằng 1 lệnh PATCH
+        allRefs.sort((a, b) => (b.ts !== a.ts ? b.ts - a.ts : b.sortKey.localeCompare(a.sortKey)));
+        const deletePatch = {};
+        allRefs.slice(MAX_FIREBASE_LOGS).forEach((entry) => {
+          deletePatch[entry.path] = null;
+        });
+
+        await fetch(`${DB_URL}/plant/logs.json${buildAuthQuery("?")}`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(deletePatch)
+        });
+      } catch (e) {}
+    }
+
     async function pushFirebaseLog(source, eventCode, detailText) {
       try {
-        const now = new Date();
+        const sig = `${source}|${eventCode}|${detailText}`;
+        const nowMs = Date.now();
+        if (sig === lastPushedLogSig && (nowMs - lastPushedLogAt < 2500)) {
+          return; // Chống ghi trùng lặp khi thao tác liên tiếp
+        }
+        lastPushedLogSig = sig;
+        lastPushedLogAt = nowMs;
+
+        const now = new Date(nowMs);
         const pad = (n, w = 2) => String(n).padStart(w, "0");
         const dateKey = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
         const timeKey = `${pad(now.getHours())}-${pad(now.getMinutes())}-${pad(now.getSeconds())}_${pad(now.getMilliseconds(), 3)}`;
         const payload = {
-          ts: now.getTime(),
+          ts: nowMs,
           timeStr: `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`,
           source,
           event: eventCode,
-          detail: detailText,
+          detail: String(detailText).slice(0, 140),
           pumpState,
           servoState,
           pumpRunning: hwPumpRunning,
@@ -4857,6 +5380,7 @@
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload)
         });
+        pruneOldFirebaseLogs(true);
       } catch (e) {}
     }
 
@@ -4866,7 +5390,7 @@
         await fetch(`${DB_URL}/plant/logs.json${buildAuthQuery("?")}`, { method: "DELETE" });
         firebaseLogItems = [];
         localHistoryItems = [];
-        addHistory("Đã xóa nhật ký trên Firebase", "orange", "WEB");
+        addHistory("Đã xóa sạch nhật ký trên Firebase", "orange", "WEB");
       } catch (e) {
         addHistory("Không thể xóa nhật ký (kiểm tra quyền Firebase)", "red", "WEB");
       }
@@ -5317,38 +5841,50 @@
     }
 
     function addHistory(text, type = "blue", source = "WEB") {
-      const time = new Date().toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-      localHistoryItems.unshift({ text, time, type, source, ts: Date.now() });
-      if (localHistoryItems.length > 15) localHistoryItems.pop();
+      const nowMs = Date.now();
+      const top = localHistoryItems[0];
+      if (top && top.text === text && top.source === source && (nowMs - top.ts < 2500)) {
+        return;
+      }
+      const time = new Date(nowMs).toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      localHistoryItems.unshift({ text, time, type, source, ts: nowMs });
+      if (localHistoryItems.length > MAX_UI_LOGS) localHistoryItems.length = MAX_UI_LOGS;
       renderCombinedHistory();
     }
 
     function parseFirebaseLogs(rawLogs) {
       const list = [];
+      let totalCount = 0;
       if (!rawLogs || typeof rawLogs !== "object") return list;
-      Object.keys(rawLogs).sort().slice(-3).forEach((dateKey) => {
+      Object.keys(rawLogs).sort().forEach((dateKey) => {
         const dayObj = rawLogs[dateKey];
         if (!dayObj || typeof dayObj !== "object") return;
         Object.keys(dayObj).sort().forEach((k) => {
+          totalCount++;
           const item = dayObj[k];
           if (!item || !item.detail) return;
           const src = String(item.source || "ESP32").toUpperCase();
           const ev  = String(item.event || "");
           let dotType = "blue";
           if (ev.includes("SAFETY") || ev.includes("LOCK") || ev.includes("OFFLINE") || ev.includes("ERROR")) dotType = "red";
-          else if (ev.includes("PUMP_ON")) dotType = "green";
+          else if (ev.includes("PUMP_ON") || ev.includes("REGISTER")) dotType = "green";
           else if (ev.includes("SHADE") || ev.includes("SERVO")) dotType = "orange";
           list.push({
             text: item.detail,
             time: item.timeStr || k.slice(0, 8).replace(/-/g, ":"),
             type: dotType,
             source: src,
-            ts: Number(item.ts) || 0
+            ts: Number(item.ts) || 0,
+            sortKey: `${dateKey}_${k}`
           });
         });
       });
-      list.sort((a, b) => b.ts - a.ts);
-      return list.slice(0, 25);
+      // Nếu nhật ký trên Firebase vượt quá 25 bản ghi (kể cả do ESP32 ghi nhiều), tự dọn bản cũ
+      if (totalCount > MAX_FIREBASE_LOGS) {
+        pruneOldFirebaseLogs(false);
+      }
+      list.sort((a, b) => (b.ts !== a.ts ? b.ts - a.ts : b.sortKey.localeCompare(a.sortKey)));
+      return list.slice(0, MAX_FIREBASE_LOGS);
     }
 
     function renderCombinedHistory() {
@@ -5367,16 +5903,21 @@
         return true;
       });
 
+      const shown = filtered.slice(0, MAX_UI_LOGS);
+      const countBadge = document.getElementById("logCountBadge");
+      if (countBadge) {
+        countBadge.textContent = `${shown.length}/${MAX_FIREBASE_LOGS}`;
+      }
+
       const listEl = document.getElementById("historyList");
       if (!listEl) return;
 
-      if (filtered.length === 0) {
-        listEl.innerHTML = `<li><span class="history-msg"><span class="log-dot log-blue"></span><span>Chưa có bản ghi nhật ký nào.</span></span><span class="history-time">--:--</span></li>`;
+      if (shown.length === 0) {
+        listEl.innerHTML = `<li><span class="history-msg"><span class="log-dot log-blue"></span><span class="history-msg-text">Chưa có bản ghi nhật ký nào.</span></span><span class="history-time">--:--</span></li>`;
         return;
       }
 
-      listEl.innerHTML = filtered
-        .slice(0, 12)
+      listEl.innerHTML = shown
         .map((item) => {
           const isWeb = item.source.includes("WEB");
           const isSafety = item.type === "red";
@@ -5386,7 +5927,7 @@
             <span class="history-msg">
               <span class="log-dot log-${item.type}"></span>
               <span class="${tagCls}">${item.source}</span>
-              <span>${safeText}</span>
+              <span class="history-msg-text" title="${safeText}">${safeText}</span>
             </span>
             <span class="history-time">${item.time}</span>
           </li>`;
@@ -5394,9 +5935,10 @@
         .join("");
     }
 
-    function updateAlerts(soil, temp, water) {
+    function updateAlerts(soil, temp, water, rainVal = latestSensors.rain) {
       const panel = document.getElementById("alertPanel");
       const alerts = [];
+      const rainPct = Number(rainVal) || 0;
 
       if (deviceOnline === false) {
         alerts.push({
@@ -5416,6 +5958,7 @@
             : `Đà Nẵng: ${latestWeather.reason} — Cần đóng mái che ngay`
         });
       }
+      if (rainPct >= RAIN_HIGH) alerts.push({ level: "danger", short: "Mưa tại chậu", pin: "D32", text: servoState ? `Cảm biến mưa D32 phát hiện mưa to (${rainPct}%) — Đã đóng mái che` : `Cảm biến mưa D32 phát hiện mưa to (${rainPct}%) — Cần đóng mái che ngay` });
       if (water <= WATER_LOW) alerts.push({ level: "danger", short: "Cạn nước", pin: "D15", text: `Bình sắp cạn (${water}%) — Khóa chống cháy bơm đang kích hoạt` });
       if (temp > TEMP_HIGH)   alerts.push({ level: "danger", short: "Quá nóng", pin: "D2",  text: `Nhiệt độ tại chậu cao (${temp.toFixed(1)}°C) — Cần đóng mái che` });
       else if (temp > 0 && temp < TEMP_LOW) alerts.push({ level: "cold", short: "Quá lạnh", pin: "D2", text: `Nhiệt độ thấp (${temp.toFixed(1)}°C) — Lưu ý giữ ấm` });
@@ -5442,8 +5985,9 @@
 
     let pollCycleCount = 0;
 
-    function applySensorsToUI(soil, temp, humidity, water, hasNewTick) {
-      latestSensors = { soil, temp, humidity, water };
+    function applySensorsToUI(soil, temp, humidity, water, hasNewTick, rain = latestSensors.rain) {
+      const rainPct = Math.min(100, Math.max(0, Math.round(Number(rain) || 0)));
+      latestSensors = { soil, temp, humidity, water, rain: rainPct };
       document.querySelectorAll(".card-value.is-loading").forEach((el) => el.classList.remove("is-loading"));
 
       const soilCard = document.getElementById("soilCard");
@@ -5496,6 +6040,26 @@
       } else {
         waterCard.classList.remove("is-warn"); waterBar.className = "progress-bar bg-water"; waterNote.className = "water-tag"; waterNote.innerText = "Đủ nước"; waterIcon.className = "icon-box ic-water";
         if (waterLvlTag) waterLvlTag.innerText = water >= 60 ? "Dồi dào" : "An toàn";
+      }
+
+      const rainEl = document.getElementById("rainSensor");
+      const rainCard = document.getElementById("rainCard");
+      const rainBar = document.getElementById("rainBar");
+      const rainIcon = document.getElementById("rainIcon");
+      const rainTag = document.getElementById("rainStatusTag");
+      if (rainEl) rainEl.innerText = rainPct + "%";
+      if (rainBar) rainBar.style.width = rainPct + "%";
+      if (rainCard && rainBar && rainIcon) {
+        if (rainPct >= RAIN_HIGH) {
+          rainCard.classList.add("is-wet"); rainBar.className = "progress-bar bg-warn"; rainIcon.className = "icon-box ic-warn";
+          if (rainTag) rainTag.innerText = "Mưa to • Đóng mái";
+        } else if (rainPct >= 20) {
+          rainCard.classList.add("is-wet"); rainBar.className = "progress-bar bg-rain"; rainIcon.className = "icon-box ic-rain";
+          if (rainTag) rainTag.innerText = "Mưa nhẹ";
+        } else {
+          rainCard.classList.remove("is-wet"); rainBar.className = "progress-bar bg-rain"; rainIcon.className = "icon-box ic-rain";
+          if (rainTag) rainTag.innerText = "Khô ráo";
+        }
       }
 
       if (hasNewTick || chartStore.labels.length === 0) {
@@ -5592,7 +6156,11 @@
         const temp = Number(sensors.temp) || 0;
         const humidity = Math.round(Number(sensors.humidity) || 0);
         const water = Number(sensors.water) || 0;
-        applySensorsToUI(soil, temp, humidity, water, hasNewTick);
+        const rainRaw = sensors.rain !== undefined
+          ? Number(sensors.rain)
+          : (sensors.rainLevel !== undefined ? Number(sensors.rainLevel) : (sensors.isRaining ? 85 : 0));
+        const rain = Number.isFinite(rainRaw) ? rainRaw : 0;
+        applySensorsToUI(soil, temp, humidity, water, hasNewTick, rain);
 
         // ===== ĐỒNG BỘ 2 BIẾN TRẠNG THÁI BƠM & SERVO (LỆNH + THỰC TẾ TỪ ESP32) =====
         if (ctrl.pumpRev !== undefined)  pumpRev  = Number(ctrl.pumpRev)  || pumpRev;
@@ -5896,7 +6464,10 @@
       if (humidity < 40 || humidity > 90) {
         score -= 6;
       }
-      if (latestWeather && latestWeather.extreme && !servoState) {
+      if ((latestSensors.rain || 0) >= RAIN_HIGH && !servoState) {
+        score -= 16;
+        issues.push(`cảm biến mưa D32 báo mưa (${latestSensors.rain}%) chưa đóng mái`);
+      } else if (latestWeather && latestWeather.extreme && !servoState) {
         score -= 15;
         issues.push(`thời tiết cực đoan chưa đóng mái`);
       }
@@ -6010,7 +6581,7 @@
     const DEMO_SCENARIOS = {
       ideal: {
         label: "Nắng đẹp lý tưởng",
-        soil: 64, temp: 28.4, humidity: 68, water: 86,
+        soil: 64, temp: 28.4, humidity: 68, water: 86, rain: 0,
         auto: true, pump: false, shade: false,
         weather: { temp: 29.2, humidity: 66, rain: 0, wind: 11.4, code: 1, uv: 4.8, rainProbNext: 15, rainNext: 0, codeNext: 1, isDay: true },
         series: {
@@ -6022,7 +6593,7 @@
       },
       dry: {
         label: "Đất khô cần tưới",
-        soil: 29, temp: 31.8, humidity: 54, water: 72,
+        soil: 29, temp: 31.8, humidity: 54, water: 72, rain: 0,
         auto: true, pump: true, shade: false,
         weather: { temp: 32.5, humidity: 52, rain: 0, wind: 14.2, code: 0, uv: 6.4, rainProbNext: 10, rainNext: 0, codeNext: 0, isDay: true },
         series: {
@@ -6034,7 +6605,7 @@
       },
       hotuv: {
         label: "Nắng nóng & UV cao",
-        soil: 48, temp: 37.2, humidity: 46, water: 65,
+        soil: 48, temp: 37.2, humidity: 46, water: 65, rain: 0,
         auto: true, pump: false, shade: true,
         weather: { temp: 37.6, humidity: 44, rain: 0, wind: 16.0, code: 0, uv: 9.8, rainProbNext: 5, rainNext: 0, codeNext: 0, isDay: true },
         series: {
@@ -6046,7 +6617,7 @@
       },
       storm: {
         label: "Mưa bão Đà Nẵng",
-        soil: 79, temp: 24.5, humidity: 91, water: 94,
+        soil: 79, temp: 24.5, humidity: 91, water: 94, rain: 88,
         auto: true, pump: false, shade: true,
         weather: { temp: 24.8, humidity: 92, rain: 14.6, wind: 48.5, code: 95, uv: 1.2, rainProbNext: 95, rainNext: 18.0, codeNext: 95, isDay: true },
         series: {
@@ -6058,7 +6629,7 @@
       },
       lowwater: {
         label: "Cạn nước khóa bơm",
-        soil: 31, temp: 30.5, humidity: 58, water: 11,
+        soil: 31, temp: 30.5, humidity: 58, water: 11, rain: 0,
         auto: true, pump: false, shade: false,
         weather: { temp: 31.0, humidity: 56, rain: 0, wind: 12.0, code: 2, uv: 5.5, rainProbNext: 20, rainNext: 0, codeNext: 2, isDay: true },
         series: {
@@ -6132,7 +6703,7 @@
 
       deviceOnline = true;
       setConnectionBadge(true, `Mô phỏng • ${sc.label}`, `Chế độ mô phỏng báo cáo (${new Date().toLocaleTimeString("vi-VN")})`, true);
-      applySensorsToUI(sc.soil, sc.temp, sc.humidity, sc.water, false);
+      applySensorsToUI(sc.soil, sc.temp, sc.humidity, sc.water, false, sc.rain || 0);
       renderControls();
       updateWeatherUI(sc.weather);
       addHistory(sc.log, key === "storm" || key === "lowwater" ? "red" : (key === "dry" ? "green" : "blue"), "DEMO");
@@ -6329,7 +6900,18 @@
             soil: hasFetch && sensorsObj ? sensorsObj.soil : null,
             temp: hasFetch && sensorsObj ? sensorsObj.temp : null,
             humidity: parsedHumidity,
-            water: hasFetch && sensorsObj ? sensorsObj.water : null
+            water: hasFetch && sensorsObj ? sensorsObj.water : null,
+            rainD32: hasFetch && sensorsObj && Number.isFinite(sensorsObj.rain) ? sensorsObj.rain : null
+          },
+          hardwarePins: {
+            soil: "D34",
+            water: "D35",
+            rain: "D32",
+            pumpRelay: "D26",
+            shadeServo: "D19",
+            touchPump: "D25",
+            touchShade: "D27",
+            touchAuto: "D33"
           },
           control: {
             auto: typeof isAuto !== 'undefined' ? Boolean(isAuto) : null,
