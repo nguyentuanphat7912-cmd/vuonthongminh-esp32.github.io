@@ -7499,5 +7499,28 @@
       }
     })();
   </script>
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      const h = (location.hash || '').replace('#', '');
+      if ((h === 'stats' || h === 'chat') && typeof switchTab === 'function') {
+        switchTab(h);
+      }
+      // Nếu vừa bấm "Hỏi Garden Assistant" từ trang camera.html -> tự điền & gửi câu hỏi
+      try {
+        const pending = sessionStorage.getItem('ggPendingChatPrompt');
+        if (pending && h === 'chat') {
+          sessionStorage.removeItem('ggPendingChatPrompt');
+          setTimeout(() => {
+            const inp = document.getElementById('fullChatInput');
+            const form = document.getElementById('fullChatForm');
+            if (inp && form) {
+              inp.value = pending;
+              form.dispatchEvent(new Event('submit', { cancelable: true }));
+            }
+          }, 350);
+        }
+      } catch (e) {}
+    });
+  </script>
 </body>
 </html>
