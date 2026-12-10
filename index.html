@@ -10,6 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
   <style>
+    
     :root {
       --bg-top: #f4f7f5;
       --bg-bottom: #000000;
@@ -3194,7 +3195,15 @@
       font-size: 12px;
       font-weight: 600;
     }
-
+  /* ================= LIÊN KẾT TRANG CAMERA AI (DOCK 5 MỤC) ================= */
+    .glass-dock-wrap { max-width: 460px; }
+    .glass-dock { grid-template-columns: repeat(5, 1fr); }
+    .dock-item { font-size: 10.2px; padding: 8px 2px; }
+    @media (min-width: 860px) {
+      .glass-dock-wrap { max-width: 650px; }
+      .glass-dock { grid-template-columns: repeat(5, 1fr); }
+      .dock-item { font-size: 12.8px; padding: 10px 12px; }
+    }
   </style>
 </head>
 <body class="auth-locked">
