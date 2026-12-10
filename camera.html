@@ -1,1 +1,1270 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <link rel="shortcut icon" href="img/Gemini_Generated_Image_xygaw4xygaw4xyga.png" type="image/x-icon">
+  <title>Camera AI • GREEN GUARD</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-top: #f4f7f5;
+      --bg-bottom: #000000;
+      --text-card: #f8fafc;
+      --muted-card: #94a3b8;
+      --green: #34d399;
+      --orange: #fbbf24;
+      --purple: #a78bfa;
+      --blue: #38bdf8;
+      --red: #fb7185;
+    }
 
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      width: 100%; height: 100%;
+      overflow: hidden; overscroll-behavior: none;
+      background-color: #000000;
+      -webkit-text-size-adjust: 100%;
+      font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-card);
+    }
+
+    /* Nền chuyển sắc đồng bộ 100% với index.html */
+    .bg-fixed {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background-color: #000000;
+      background-image: linear-gradient(
+        165deg,
+        var(--bg-top) 0%,
+        #dce3e0 18%,
+        #8a9491 40%,
+        #2a3136 60%,
+        var(--bg-bottom) 78%,
+        var(--bg-bottom) 100%
+      );
+      transform: translate3d(0, 0, 0);
+    }
+
+    .scroll-viewport {
+      position: fixed; inset: 0; z-index: 1;
+      overflow-y: auto; overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-y: contain;
+      padding: max(20px, env(safe-area-inset-top)) 14px calc(112px + env(safe-area-inset-bottom));
+      touch-action: pan-y manipulation;
+    }
+
+    .app { width: 100%; max-width: 460px; margin: 0 auto; display: flex; flex-direction: column; gap: 15px; }
+
+    /* ================= HEADER ================= */
+    .header { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; padding: 4px 2px; }
+    .brand-wrap { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-logo {
+      display: block; width: 42px; height: 42px; border-radius: 12px; object-fit: cover;
+      border: 1px solid rgba(18, 26, 22, 0.14); box-shadow: 0 6px 16px rgba(0, 0, 0, 0.16); flex-shrink: 0;
+    }
+    .header h1 { font-size: 20px; font-weight: 700; color: #121a16; line-height: 1.2; }
+    .header p { font-size: 12px; color: #3b4a43; margin-top: 2px; font-weight: 500; }
+
+    .header-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+
+    .header-pill-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 5.5px;
+      font-family: inherit; font-size: 11.5px; font-weight: 700; padding: 6.5px 12px; border-radius: 999px;
+      background: linear-gradient(135deg, rgba(22, 29, 38, 0.92), rgba(10, 14, 20, 0.96));
+      backdrop-filter: blur(16px) saturate(160%); -webkit-backdrop-filter: blur(16px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.2); color: #e2e8f0;
+      white-space: nowrap; flex-shrink: 0; cursor: pointer; text-decoration: none;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+    .header-pill-btn:hover { transform: translateY(-1px); border-color: rgba(52, 211, 153, 0.55); color: #ffffff; }
+    .header-pill-btn:active { transform: scale(0.95); }
+    .header-pill-btn.is-active {
+      background: linear-gradient(135deg, rgba(96, 54, 12, 0.94), rgba(32, 18, 8, 0.97));
+      border-color: rgba(251, 191, 36, 0.68); color: #fde68a;
+    }
+
+    .status-badge {
+      position: relative; display: inline-flex; align-items: center; gap: 7px;
+      font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 999px;
+      background: linear-gradient(135deg, rgba(28, 36, 46, 0.88), rgba(10, 15, 18, 0.92));
+      backdrop-filter: blur(16px) saturate(160%); -webkit-backdrop-filter: blur(16px) saturate(160%);
+      border: 1px solid rgba(148, 163, 184, 0.4); color: #cbd5e1; white-space: nowrap;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    }
+    .status-badge.online { background: linear-gradient(135deg, rgba(16, 40, 32, 0.88), rgba(10, 15, 18, 0.9)); border-color: rgba(52, 211, 153, 0.45); color: var(--green); }
+    .status-badge.offline { background: linear-gradient(135deg, rgba(58, 16, 26, 0.9), rgba(18, 10, 14, 0.92)); border-color: rgba(251, 113, 133, 0.5); color: var(--red); }
+    .status-badge.scanning { background: linear-gradient(135deg, rgba(14, 48, 72, 0.9), rgba(10, 16, 24, 0.94)); border-color: rgba(56, 189, 248, 0.55); color: var(--blue); }
+    .status-badge.demo { background: linear-gradient(135deg, rgba(92, 52, 12, 0.92), rgba(28, 18, 10, 0.95)); border-color: rgba(251, 191, 36, 0.65); color: #fde68a; }
+
+    .status-dot { position: relative; width: 8px; height: 8px; border-radius: 50%; background: currentColor; box-shadow: 0 0 8px currentColor; }
+    .status-badge.online .status-dot::after,
+    .status-badge.scanning .status-dot::after {
+      content: ''; position: absolute; inset: -3px; border-radius: 50%; border: 1.5px solid currentColor;
+      animation: pulseRing 2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+
+    @keyframes pulseRing { 0% { transform: scale(0.8); opacity: 0.9; } 75%, 100% { transform: scale(2.1); opacity: 0; } }
+    @keyframes ledBlink { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(0.85); } }
+    @keyframes fadeSlideIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes laserSweep { 0% { top: 4%; opacity: 0.25; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { top: 93%; opacity: 0.25; } }
+    @keyframes btnShine { 0% { transform: translateX(-120%) skewX(-20deg); } 100% { transform: translateX(260%) skewX(-20deg); } }
+    @keyframes dockIconPop { 0% { transform: scale(0.82) translateY(1px); } 55% { transform: scale(1.16) translateY(-2px); } 100% { transform: scale(1) translateY(-1px); } }
+
+    .section-title {
+      display: inline-block; align-self: flex-start; font-size: 11.5px; font-weight: 600; color: #e2e8f0;
+      background: linear-gradient(135deg, rgba(28, 36, 46, 0.72), rgba(12, 16, 22, 0.78));
+      border: 1px solid rgba(255, 255, 255, 0.16); padding: 4px 12px; border-radius: 999px; margin-bottom: -5px;
+      backdrop-filter: blur(12px) saturate(150%); -webkit-backdrop-filter: blur(12px) saturate(150%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+
+    /* ================= LIQUID GLASS CARD ================= */
+    .card {
+      --mx: 50%; --my: 0%; --glow-opacity: 0; --glass-tint: rgba(52, 211, 153, 0.18);
+      position: relative; overflow: hidden; contain: layout style; min-width: 0;
+      background: linear-gradient(148deg, rgba(24, 34, 46, 0.84) 0%, rgba(10, 14, 21, 0.93) 100%);
+      backdrop-filter: blur(20px) saturate(170%); -webkit-backdrop-filter: blur(20px) saturate(170%);
+      border: 1px solid rgba(255, 255, 255, 0.17); border-radius: 22px; padding: 16px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.38), inset 0 1.5px 1px rgba(255, 255, 255, 0.25), inset 0 -1px 1px rgba(255, 255, 255, 0.06);
+      transition: border-color 0.3s ease, box-shadow 0.35s ease, background 0.35s ease;
+      animation: fadeSlideIn 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .card::before {
+      content: ''; position: absolute; inset: 0; border-radius: inherit;
+      background: radial-gradient(280px circle at var(--mx) var(--my), rgba(255, 255, 255, 0.15) 0%, var(--glass-tint) 36%, transparent 74%);
+      opacity: var(--glow-opacity); transition: opacity 0.35s ease; pointer-events: none; z-index: 1;
+    }
+    .card::after {
+      content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1.2px;
+      background: radial-gradient(240px circle at var(--mx) var(--my), rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.14) 46%, transparent 76%);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor; mask-composite: exclude;
+      opacity: var(--glow-opacity); transition: opacity 0.35s ease; pointer-events: none; z-index: 2;
+    }
+    .card > * { position: relative; z-index: 3; }
+
+    /* ================= DẢI MÔ PHỎNG AI ================= */
+    .demo-panel {
+      display: none; flex-direction: column; gap: 9px; padding: 12px 14px; border-radius: 18px;
+      background: linear-gradient(145deg, rgba(24, 30, 40, 0.92), rgba(10, 14, 20, 0.96));
+      border: 1px dashed rgba(251, 191, 36, 0.55);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32);
+      animation: fadeSlideIn 0.22s ease;
+    }
+    .demo-panel.open { display: flex; }
+    .demo-panel-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 11.5px; color: #fde68a; font-weight: 600; }
+    .demo-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .demo-chip {
+      border: 1px solid rgba(255, 255, 255, 0.16); background: rgba(255, 255, 255, 0.06);
+      color: #e2e8f0; font-family: inherit; font-size: 11.5px; font-weight: 600;
+      padding: 6px 11px; border-radius: 999px; cursor: pointer; transition: all 0.18s ease;
+    }
+    .demo-chip:hover { background: rgba(251, 191, 36, 0.16); border-color: rgba(251, 191, 36, 0.48); color: #ffffff; }
+    .demo-chip.active { background: linear-gradient(135deg, rgba(245, 158, 11, 0.34), rgba(251, 191, 36, 0.16)); border-color: rgba(251, 191, 36, 0.68); color: #fef3c7; }
+
+    /* ================= BỐ CỤC CHÍNH CAMERA AI (BENTO 2 CỘT) ================= */
+    .cam-workspace { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+
+    .stage-card {
+      padding: 0;
+      background: linear-gradient(152deg, rgba(14, 34, 42, 0.9) 0%, rgba(9, 14, 22, 0.96) 58%, rgba(5, 8, 14, 0.98) 100%);
+      border-color: rgba(52, 211, 153, 0.36);
+    }
+    .stage-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      padding: 14px 16px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.01) 100%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .stage-head-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .cam-icon-orb {
+      width: 38px; height: 38px; border-radius: 13px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, rgba(52, 211, 153, 0.32), rgba(56, 189, 248, 0.18));
+      border: 1px solid rgba(110, 231, 183, 0.5); color: #a7f3d0;
+      box-shadow: 0 6px 16px rgba(16, 185, 129, 0.24);
+    }
+    .stage-title { font-size: 14.5px; font-weight: 700; color: #f8fafc; line-height: 1.2; }
+    .stage-sub { font-size: 11.5px; color: #94a3b8; margin-top: 2px; }
+
+    .stage-body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 13px; }
+
+    /* Khung ngắm HUD Camera */
+    .cam-viewport {
+      position: relative; width: 100%; aspect-ratio: 16 / 10; border-radius: 18px; overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(52, 211, 153, 0.1), transparent 62%),
+        linear-gradient(160deg, #060d14, #020407);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: inset 0 2px 18px rgba(0, 0, 0, 0.65), 0 12px 28px rgba(0, 0, 0, 0.42);
+      display: flex; align-items: center; justify-content: center; cursor: zoom-in;
+    }
+    .cam-viewport img { width: 100%; height: 100%; object-fit: cover; display: none; transition: filter 0.3s ease; }
+    .cam-viewport img.show { display: block; }
+    .cam-viewport.is-scanning img.show { filter: brightness(0.72) contrast(1.08); }
+
+    .hud-corner {
+      position: absolute; width: 18px; height: 18px; pointer-events: none; z-index: 4;
+      border-color: rgba(110, 231, 183, 0.72); border-style: solid;
+    }
+    .hud-corner.tl { top: 10px; left: 10px; border-width: 2px 0 0 2px; border-radius: 5px 0 0 0; }
+    .hud-corner.tr { top: 10px; right: 10px; border-width: 2px 2px 0 0; border-radius: 0 5px 0 0; }
+    .hud-corner.bl { bottom: 10px; left: 10px; border-width: 0 0 2px 2px; border-radius: 0 0 0 5px; }
+    .hud-corner.br { bottom: 10px; right: 10px; border-width: 0 2px 2px 0; border-radius: 0 0 5px 0; }
+
+    .scan-laser {
+      display: none; position: absolute; left: 0; right: 0; height: 3px; z-index: 5; pointer-events: none;
+      background: linear-gradient(90deg, transparent 0%, #34d399 18%, #a7f3d0 50%, #38bdf8 82%, transparent 100%);
+      box-shadow: 0 0 18px 4px rgba(52, 211, 153, 0.68), 0 0 36px 8px rgba(56, 189, 248, 0.35);
+      animation: laserSweep 1.6s ease-in-out infinite alternate;
+    }
+    .cam-viewport.is-scanning .scan-laser { display: block; }
+
+    .scan-banner {
+      display: none; position: absolute; z-index: 6; padding: 8px 14px; border-radius: 999px;
+      background: rgba(6, 14, 22, 0.84); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(56, 189, 248, 0.55); color: #bae6fd;
+      font-size: 12px; font-weight: 700; letter-spacing: 0.2px; pointer-events: none;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    }
+    .cam-viewport.is-scanning .scan-banner { display: inline-flex; align-items: center; gap: 7px; }
+
+    .cam-top-bar {
+      position: absolute; top: 10px; left: 12px; right: 12px; z-index: 7;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; pointer-events: none;
+    }
+    .mode-tabs {
+      display: inline-flex; gap: 3px; padding: 3px; border-radius: 999px;
+      background: rgba(4, 9, 15, 0.78); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.16); pointer-events: auto;
+    }
+    .mode-tab {
+      border: none; background: transparent; color: #cbd5e1; font-family: inherit;
+      font-size: 11px; font-weight: 700; padding: 5px 11px; border-radius: 999px; cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .mode-tab.active { background: linear-gradient(135deg, #059669, #34d399); color: #032615; box-shadow: 0 2px 10px rgba(16, 185, 129, 0.38); }
+
+    .zoom-pill {
+      pointer-events: auto; display: inline-flex; align-items: center; gap: 5px;
+      border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(4, 9, 15, 0.76);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      color: #f8fafc; font-family: inherit; font-size: 11px; font-weight: 600;
+      padding: 5px 10px; border-radius: 999px; cursor: pointer; transition: all 0.2s ease;
+    }
+    .zoom-pill:hover { background: rgba(16, 185, 129, 0.28); border-color: rgba(52, 211, 153, 0.6); }
+
+    .cam-bottom-bar {
+      position: absolute; bottom: 10px; left: 12px; right: 12px; z-index: 7;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; pointer-events: none;
+    }
+    .hud-tag {
+      display: inline-flex; align-items: center; gap: 6px; font-size: 10.6px; font-weight: 600;
+      padding: 4.5px 10px; border-radius: 999px; background: rgba(4, 9, 15, 0.78);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.14); color: #e2e8f0; font-variant-numeric: tabular-nums;
+    }
+
+    .cam-placeholder {
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 9px;
+      text-align: center; padding: 20px; color: #94a3b8; font-size: 12.5px; line-height: 1.5; max-width: 310px;
+    }
+    .cam-ph-icon {
+      width: 50px; height: 50px; border-radius: 16px; display: flex; align-items: center; justify-content: center;
+      background: rgba(52, 211, 153, 0.12); border: 1px solid rgba(52, 211, 153, 0.3); color: #6ee7b7;
+    }
+
+    /* Thanh nút hành động dưới khung ảnh */
+    .cam-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    .btn-scan-main {
+      position: relative; overflow: hidden; flex: 1; min-width: 195px; min-height: 45px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      border: 1px solid rgba(110, 231, 183, 0.65);
+      background: linear-gradient(135deg, #059669 0%, #10b981 50%, #34d399 100%);
+      color: #032615; font-family: inherit; font-size: 13.5px; font-weight: 800;
+      padding: 0 16px; border-radius: 14px; cursor: pointer;
+      box-shadow: 0 8px 22px rgba(16, 185, 129, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      transition: transform 0.16s ease, filter 0.2s ease, opacity 0.2s ease;
+    }
+    .btn-scan-main::after {
+      content: ''; position: absolute; top: 0; left: 0; width: 42%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.48), transparent);
+      transform: translateX(-140%) skewX(-20deg); pointer-events: none;
+    }
+    .btn-scan-main:hover:not(:disabled) { filter: brightness(1.06); transform: translateY(-1px); }
+    .btn-scan-main:hover:not(:disabled)::after { animation: btnShine 0.78s ease forwards; }
+    .btn-scan-main:active:not(:disabled) { transform: scale(0.96); }
+    .btn-scan-main:disabled { opacity: 0.6; cursor: wait; }
+
+    .btn-tool {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      min-height: 45px; padding: 0 13px; border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.16); background: rgba(255, 255, 255, 0.06);
+      color: #e2e8f0; font-family: inherit; font-size: 12.2px; font-weight: 600;
+      text-decoration: none; cursor: pointer; white-space: nowrap; transition: all 0.2s ease;
+    }
+    .btn-tool:hover:not(.disabled) { background: rgba(52, 211, 153, 0.16); border-color: rgba(52, 211, 153, 0.45); color: #ffffff; transform: translateY(-1px); }
+    .btn-tool.disabled { opacity: 0.4; pointer-events: none; }
+
+    /* ================= CỘT PHẢI: CHẨN ĐOÁN AI & LỊCH SỬ ================= */
+    .side-col { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+
+    .diag-card {
+      padding: 16px; display: flex; flex-direction: column; gap: 14px;
+      background: linear-gradient(148deg, rgba(16, 46, 42, 0.88) 0%, rgba(11, 18, 28, 0.94) 60%, rgba(7, 10, 16, 0.97) 100%);
+      border-color: rgba(52, 211, 153, 0.38);
+    }
+    .diag-card.st-warn {
+      --glass-tint: rgba(251, 191, 36, 0.22);
+      background: linear-gradient(148deg, rgba(84, 48, 14, 0.9) 0%, rgba(24, 17, 18, 0.94) 60%, rgba(10, 11, 15, 0.98) 100%);
+      border-color: rgba(251, 191, 36, 0.52);
+    }
+    .diag-card.st-danger {
+      --glass-tint: rgba(251, 113, 133, 0.24);
+      background: linear-gradient(148deg, rgba(108, 20, 36, 0.92) 0%, rgba(30, 13, 20, 0.95) 60%, rgba(12, 9, 14, 0.98) 100%);
+      border-color: rgba(251, 113, 133, 0.6);
+      box-shadow: 0 18px 40px rgba(190, 24, 60, 0.28), inset 0 1.5px 1px rgba(255, 205, 215, 0.3);
+    }
+    .diag-card.st-scan {
+      --glass-tint: rgba(56, 189, 248, 0.22);
+      background: linear-gradient(148deg, rgba(14, 48, 72, 0.92) 0%, rgba(11, 19, 32, 0.95) 60%, rgba(7, 11, 18, 0.98) 100%);
+      border-color: rgba(56, 189, 248, 0.52);
+    }
+
+    .diag-hero { display: flex; align-items: center; gap: 14px; }
+
+    .conf-ring-box {
+      position: relative; width: 78px; height: 78px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .conf-ring-box svg { width: 78px; height: 78px; transform: rotate(-90deg); }
+    .ring-bg { fill: none; stroke: rgba(255, 255, 255, 0.12); stroke-width: 6.5; }
+    .ring-fg {
+      fill: none; stroke: #34d399; stroke-width: 6.5; stroke-linecap: round;
+      stroke-dasharray: 201.1; stroke-dashoffset: 201.1;
+      transition: stroke-dashoffset 0.72s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.35s ease;
+      filter: drop-shadow(0 0 7px rgba(52, 211, 153, 0.55));
+    }
+    .ring-val { position: absolute; display: flex; flex-direction: column; align-items: center; line-height: 1; }
+    .ring-num { font-size: 19px; font-weight: 800; color: #ffffff; font-variant-numeric: tabular-nums; }
+    .ring-lbl { font-size: 8.8px; color: #94a3b8; margin-top: 3px; font-weight: 600; }
+
+    .diag-main { display: flex; flex-direction: column; gap: 6px; min-width: 0; flex: 1; }
+    .diag-pill {
+      display: inline-flex; align-items: center; align-self: flex-start; gap: 6px;
+      font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+      background: rgba(52, 211, 153, 0.18); border: 1px solid rgba(52, 211, 153, 0.48); color: #6ee7b7;
+    }
+    .diag-pill::before { content: ''; width: 6.5px; height: 6.5px; border-radius: 50%; background: currentColor; box-shadow: 0 0 8px currentColor; }
+    .diag-pill.warn { background: rgba(251, 191, 36, 0.18); border-color: rgba(251, 191, 36, 0.5); color: #fde68a; }
+    .diag-pill.danger { background: rgba(251, 113, 133, 0.22); border-color: rgba(251, 113, 133, 0.58); color: #ffe4e6; }
+    .diag-pill.danger::before { animation: ledBlink 1.1s ease-in-out infinite; }
+    .diag-pill.scan { background: rgba(56, 189, 248, 0.18); border-color: rgba(56, 189, 248, 0.52); color: #7dd3fc; }
+    .diag-pill.scan::before { animation: ledBlink 0.8s ease-in-out infinite; }
+    .diag-pill.idle { background: rgba(148, 163, 184, 0.16); border-color: rgba(148, 163, 184, 0.36); color: #cbd5e1; }
+
+    .diag-title { font-size: 17px; font-weight: 700; color: #ffffff; line-height: 1.28; }
+
+    .metrics-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .m-tile {
+      padding: 9px 7px; border-radius: 13px; background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.09); text-align: center;
+    }
+    .m-tile span { display: block; font-size: 10px; color: #94a3b8; margin-bottom: 3px; }
+    .m-tile strong { display: block; font-size: 12px; color: #f8fafc; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .advice-box {
+      padding: 12px 13px; border-radius: 15px; background: rgba(5, 10, 16, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.1); border-left: 3.5px solid #34d399;
+      display: flex; flex-direction: column; gap: 5px;
+    }
+    .diag-card.st-warn .advice-box { border-left-color: #fbbf24; }
+    .diag-card.st-danger .advice-box { border-left-color: #fb7185; }
+    .diag-card.st-scan .advice-box { border-left-color: #38bdf8; }
+    .advice-head { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.35px; color: #6ee7b7; }
+    .diag-card.st-warn .advice-head { color: #fde68a; }
+    .diag-card.st-danger .advice-head { color: #fda4af; }
+    .diag-card.st-scan .advice-head { color: #7dd3fc; }
+    .advice-text { font-size: 13px; line-height: 1.55; color: #e2e8f0; }
+
+    .btn-ask-bot {
+      width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 14px; border-radius: 14px; border: 1px solid rgba(56, 189, 248, 0.45);
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.22), rgba(52, 211, 153, 0.14));
+      color: #e0f2fe; font-family: inherit; font-size: 12.5px; font-weight: 700;
+      cursor: pointer; transition: all 0.2s ease;
+    }
+    .btn-ask-bot:hover { background: linear-gradient(135deg, rgba(14, 165, 233, 0.34), rgba(52, 211, 153, 0.22)); border-color: rgba(125, 211, 252, 0.7); transform: translateY(-1px); }
+
+    /* Thẻ cài đặt tự động quét & Lịch sử AI */
+    .side-card { padding: 15px 16px; display: flex; flex-direction: column; gap: 11px; }
+    .side-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; font-weight: 700; color: #f1f5f9; }
+    .side-head-left { display: flex; align-items: center; gap: 7px; }
+    .dot-em { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); }
+    .dot-sky { width: 7px; height: 7px; border-radius: 50%; background: var(--blue); box-shadow: 0 0 8px var(--blue); }
+
+    .setting-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 9px 12px; border-radius: 13px; background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1); font-size: 12.2px; color: #cbd5e1;
+    }
+    .interval-select {
+      background: rgba(8, 13, 21, 0.9); color: #ffffff; border: 1px solid rgba(52, 211, 153, 0.4);
+      border-radius: 9px; padding: 5px 9px; font-family: inherit; font-size: 12px; font-weight: 700; outline: none; cursor: pointer;
+    }
+    .interval-select option { background: #0f172a; color: #f8fafc; }
+
+    .ai-log-list {
+      list-style: none; display: flex; flex-direction: column; gap: 7px;
+      max-height: 185px; overflow-y: auto; padding-right: 3px;
+      scrollbar-width: thin; scrollbar-color: rgba(148, 163, 184, 0.35) transparent;
+    }
+    .ai-log-list li {
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 8px;
+      padding: 7px 9px; border-radius: 11px; background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.07); font-size: 11.8px; line-height: 1.4; color: #cbd5e1;
+    }
+    .log-left { display: flex; align-items: flex-start; gap: 7px; min-width: 0; flex: 1; }
+    .log-dot { width: 7px; height: 7px; border-radius: 50%; margin-top: 5px; flex-shrink: 0; }
+    .log-dot.ok { background: var(--green); box-shadow: 0 0 6px var(--green); }
+    .log-dot.bad { background: var(--red); box-shadow: 0 0 6px var(--red); }
+    .log-dot.info { background: var(--blue); box-shadow: 0 0 6px var(--blue); }
+    .log-time { font-size: 10.5px; color: #94a3b8; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+    .footer { display: flex; flex-direction: column; gap: 5px; font-size: 11.5px; color: rgba(255, 255, 255, 0.52); padding: 6px 4px 0; }
+    .footer-top { display: flex; justify-content: space-between; align-items: center; }
+    .footer-note { text-align: center; font-size: 11px; color: rgba(255, 255, 255, 0.4); }
+
+    /* ================= LIGHTBOX PHÓNG TO ẢNH ================= */
+    .lightbox {
+      position: fixed; inset: 0; z-index: 150; display: none; align-items: center; justify-content: center;
+      padding: 18px; background: rgba(2, 6, 12, 0.88);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-inner { max-width: 980px; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    .lightbox-inner img {
+      max-width: 100%; max-height: 78dvh; border-radius: 18px; object-fit: contain; background: #000;
+      border: 1px solid rgba(255, 255, 255, 0.22); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.78);
+    }
+    .lightbox-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; max-width: 720px;
+      padding: 9px 14px; border-radius: 999px; background: rgba(15, 23, 34, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.18); font-size: 12.5px; color: #f8fafc;
+    }
+
+    /* ================= THANH ĐIỀU HƯỚNG NỔI LIQUID GLASS (5 MỤC) ================= */
+    .glass-dock-wrap {
+      position: fixed; left: 50%; bottom: max(12px, env(safe-area-inset-bottom));
+      transform: translateX(-50%); z-index: 60; width: calc(100% - 20px); max-width: 460px; pointer-events: none;
+    }
+    .glass-dock {
+      --mx: 50%; --my: 50%; pointer-events: auto; position: relative;
+      display: grid; grid-template-columns: repeat(5, 1fr); align-items: center;
+      padding: 5px; border-radius: 28px;
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.1) 0%, rgba(22, 30, 38, 0.24) 48%, rgba(8, 12, 16, 0.38) 100%);
+      backdrop-filter: blur(22px) saturate(195%); -webkit-backdrop-filter: blur(22px) saturate(195%);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.42), inset 0 1.5px 1px rgba(255, 255, 255, 0.36);
+      overflow: hidden;
+    }
+    .dock-indicator {
+      position: absolute; top: 5px; bottom: 5px; left: 5px; width: 80px; border-radius: 22px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.07) 55%, rgba(52, 211, 153, 0.18) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18), inset 0 1.5px 1px rgba(255, 255, 255, 0.48);
+      transition: transform 0.38s cubic-bezier(0.34, 1.32, 0.64, 1), width 0.35s ease;
+      pointer-events: none; z-index: 2;
+    }
+    .dock-item {
+      position: relative; z-index: 3; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 3px; min-height: 50px; padding: 7px 2px; border-radius: 22px; border: none; background: transparent;
+      color: rgba(241, 245, 249, 0.78); text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+      text-decoration: none; font-family: inherit; font-size: 10.2px; font-weight: 600;
+      line-height: 1.1; white-space: nowrap; cursor: pointer; transition: color 0.24s ease, transform 0.16s ease;
+    }
+    .dock-item svg { width: 18px; height: 18px; flex-shrink: 0; }
+    .dock-item:hover { color: #ffffff; }
+    .dock-item:active { transform: scale(0.92); }
+    .dock-item.active { color: #ffffff; }
+    .dock-item.active svg {
+      color: #6ee7b7; animation: dockIconPop 0.42s cubic-bezier(0.34, 1.4, 0.64, 1) forwards;
+      filter: drop-shadow(0 0 8px rgba(52, 211, 153, 0.65));
+    }
+
+    /* ================= PC LAYOUT ================= */
+    @media (min-width: 860px) {
+      .scroll-viewport { padding: 28px 32px 118px; }
+      .app { max-width: 1160px; gap: 20px; }
+      .header { padding: 6px 4px 10px; border-bottom: 1px solid rgba(18, 26, 22, 0.1); }
+      .brand-logo { width: 48px; height: 48px; border-radius: 14px; }
+      .header h1 { font-size: 25px; letter-spacing: -0.3px; }
+      .header p { font-size: 13px; }
+      .cam-workspace { display: grid; grid-template-columns: 1.32fr 1fr; gap: 20px; align-items: start; }
+      .glass-dock-wrap { max-width: 650px; bottom: 20px; }
+      .glass-dock { padding: 6px; border-radius: 999px; gap: 4px; }
+      .dock-indicator { top: 6px; bottom: 6px; left: 6px; border-radius: 999px; }
+      .dock-item { flex-direction: row; gap: 7px; min-height: 40px; font-size: 12.8px; padding: 10px 12px; border-radius: 999px; }
+      .dock-item svg { width: 17px; height: 17px; }
+      .footer { flex-direction: row; justify-content: space-between; align-items: center; padding: 14px 6px 0; border-top: 1px solid rgba(255, 255, 255, 0.09); font-size: 12px; }
+      .footer-top { display: contents; }
+    }
+
+    @media (max-width: 480px) {
+      .cam-actions { flex-direction: column; align-items: stretch; }
+      .btn-tool { width: 100%; }
+      .header-pill-btn { font-size: 11px; padding: 6px 10px; }
+      .dock-item { font-size: 9.4px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-fixed" aria-hidden="true"></div>
+
+  <!-- LIGHTBOX XEM ẢNH PHÓNG TO -->
+  <div class="lightbox" id="camLightbox" onclick="if(event.target===this) closeLightbox()">
+    <div class="lightbox-inner">
+      <img id="lightboxImg" alt="Ảnh lá cây phóng to">
+      <div class="lightbox-bar">
+        <span id="lightboxCaption">Ảnh chẩn đoán từ ESP32-S3 OV5640</span>
+        <button type="button" class="header-pill-btn" onclick="closeLightbox()">Đóng ×</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-viewport">
+    <div class="app">
+      <!-- HEADER -->
+      <header class="header">
+        <div class="brand-wrap">
+          <img src="img/Gemini_Generated_Image_xygaw4xygaw4xyga.png" alt="Logo GREEN GUARD" class="brand-logo" onerror="this.style.display='none'">
+          <div>
+            <h1>Camera AI • GREEN GUARD</h1>
+            <p>Phân tích hình ảnh &amp; chẩn đoán sâu bệnh lá • ESP32-S3 OV5640</p>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button type="button" class="header-pill-btn" id="btnDemoToggle" onclick="toggleDemoMode()">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            <span id="btnDemoLabel">Mô phỏng AI</span>
+          </button>
+
+          <a href="index.html" class="header-pill-btn">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+            <span>Về Vườn</span>
+          </a>
+
+          <div id="camConnBadge" class="status-badge">
+            <span class="status-dot"></span>
+            <span id="camConnText">Đang kết nối...</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- DẢI KỊCH BẢN MÔ PHỎNG AI (DÙNG THUYẾT TRÌNH / TEST GIAO DIỆN) -->
+      <div class="demo-panel" id="demoPanel">
+        <div class="demo-panel-head">
+          <span>Chế độ Mô phỏng chẩn đoán lá (không ghi đè dữ liệu thật trên Firebase)</span>
+          <button type="button" class="demo-chip" onclick="toggleDemoMode()">Thoát mô phỏng</button>
+        </div>
+        <div class="demo-chips">
+          <button type="button" class="demo-chip active" data-demo="healthy" onclick="applyDemo('healthy')">Lá khỏe mạnh (96%)</button>
+          <button type="button" class="demo-chip" data-demo="spot" onclick="applyDemo('spot')">Bệnh đốm lá nấm (89%)</button>
+          <button type="button" class="demo-chip" data-demo="pest" onclick="applyDemo('pest')">Sâu ăn lá &amp; cháy mép (94%)</button>
+        </div>
+      </div>
+
+      <div class="section-title">Trạm thị giác máy tính • OV5640 &amp; Gemini Vision</div>
+
+      <!-- BỐ CỤC CHÍNH 2 CỘT -->
+      <div class="cam-workspace">
+        <!-- CỘT TRÁI: KHUNG HÌNH ẢNH / LIVE STREAM -->
+        <section class="card stage-card liquid-glass">
+          <div class="stage-head">
+            <div class="stage-head-left">
+              <div class="cam-icon-orb" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/>
+                  <circle cx="12" cy="13" r="3"/>
+                </svg>
+              </div>
+              <div>
+                <div class="stage-title">Khung hình trực tiếp &amp; Ảnh chẩn đoán</div>
+                <div class="stage-sub" id="camTimeSub">Lần quét gần nhất: --:--:--</div>
+              </div>
+            </div>
+            <span class="hud-tag" id="camIpTag">IP: --</span>
+          </div>
+
+          <div class="stage-body">
+            <div class="cam-viewport" id="camViewport" onclick="openLightbox()">
+              <span class="hud-corner tl"></span>
+              <span class="hud-corner tr"></span>
+              <span class="hud-corner bl"></span>
+              <span class="hud-corner br"></span>
+              <div class="scan-laser" aria-hidden="true"></div>
+              <div class="scan-banner" aria-live="polite">
+                <span class="status-dot" style="color:#38bdf8"></span>
+                <span>AI đang chụp &amp; phân tích bề mặt lá...</span>
+              </div>
+
+              <div class="cam-top-bar" onclick="event.stopPropagation()">
+                <div class="mode-tabs">
+                  <button type="button" class="mode-tab active" id="tabSnap" onclick="setCamMode('snap')">Ảnh chẩn đoán</button>
+                  <button type="button" class="mode-tab" id="tabLive" onclick="setCamMode('live')">Live LAN</button>
+                </div>
+                <button type="button" class="zoom-pill" onclick="openLightbox()">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                  <span>Phóng to</span>
+                </button>
+              </div>
+
+              <img id="camImg" alt="Ảnh lá cây từ ESP32-S3 OV5640">
+
+              <div class="cam-placeholder" id="camPlaceholder">
+                <div class="cam-ph-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/>
+                    <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+                  </svg>
+                </div>
+                <div id="camPhText">Chưa có hình ảnh từ ESP32-S3.<br>Bấm <b>Quét AI sâu bệnh ngay</b> hoặc bật <b>Mô phỏng AI</b> để xem trước.</div>
+              </div>
+
+              <div class="cam-bottom-bar">
+                <span class="hud-tag" id="camModeHud">Chế độ: Ảnh lưu Firebase</span>
+                <span class="hud-tag" id="camSensorHud">OV5640 • HD</span>
+              </div>
+            </div>
+
+            <div class="cam-actions">
+              <button type="button" class="btn-scan-main" id="btnScanNow" onclick="triggerAiScan()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/></svg>
+                <span id="btnScanText">Quét AI sâu bệnh ngay</span>
+              </button>
+
+              <button type="button" class="btn-tool" id="btnDownloadImg" onclick="downloadCurrentImage()">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span>Lưu ảnh</span>
+              </button>
+
+              <a class="btn-tool disabled" id="btnOpenLan" href="#" target="_blank" rel="noopener">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                <span>Mở LAN</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- CỘT PHẢI: KẾT QUẢ CHẨN ĐOÁN + CÀI ĐẶT + NHẬT KÝ AI -->
+        <aside class="side-col">
+          <!-- Thẻ Chẩn đoán AI -->
+          <section class="card diag-card liquid-glass" id="diagCard">
+            <div class="diag-hero">
+              <div class="conf-ring-box" aria-label="Độ tin cậy chẩn đoán AI">
+                <svg viewBox="0 0 78 78">
+                  <circle class="ring-bg" cx="39" cy="39" r="32"></circle>
+                  <circle class="ring-fg" id="confRingFg" cx="39" cy="39" r="32"></circle>
+                </svg>
+                <div class="ring-val">
+                  <span class="ring-num" id="diagConfNum">0%</span>
+                  <span class="ring-lbl">TIN CẬY</span>
+                </div>
+              </div>
+
+              <div class="diag-main">
+                <span class="diag-pill idle" id="diagBadge">Sẵn sàng</span>
+                <div class="diag-title" id="diagLabel">Chưa có dữ liệu chẩn đoán</div>
+              </div>
+            </div>
+
+            <div class="metrics-3">
+              <div class="m-tile">
+                <span>Mức độ</span>
+                <strong id="diagSeverity">--</strong>
+              </div>
+              <div class="m-tile">
+                <span>Đối tượng</span>
+                <strong id="diagPlant">--</strong>
+              </div>
+              <div class="m-tile">
+                <span>Mô hình AI</span>
+                <strong id="diagModel">Gemini</strong>
+              </div>
+            </div>
+
+            <div class="advice-box">
+              <div class="advice-head">Khuyến nghị chăm sóc &amp; xử lý</div>
+              <div class="advice-text" id="diagAdvice">
+                Đặt tán lá cây cách ống kính OV5640 khoảng 15–25cm trong điều kiện đủ sáng, sau đó nhấn "Quét AI sâu bệnh ngay".
+              </div>
+            </div>
+
+            <button type="button" class="btn-ask-bot" onclick="askGardenAssistantAboutLeaf()">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              <span>Hỏi Garden Assistant cách chữa chi tiết</span>
+            </button>
+          </section>
+
+          <!-- Thẻ Cài đặt & Lịch sử quét AI -->
+          <section class="card side-card liquid-glass">
+            <div class="side-head">
+              <span class="side-head-left">
+                <span class="dot-sky"></span>
+                <span>Tự động quét &amp; Lịch sử AI</span>
+              </span>
+              <span class="hud-tag" id="aiLogCount">0 lần</span>
+            </div>
+
+            <div class="setting-row">
+              <span>Chu kỳ tự quét lá (ESP32-S3):</span>
+              <select class="interval-select" id="autoIntervalSelect" onchange="updateAutoInterval(this.value)">
+                <option value="0">Tắt (chỉ bấm tay)</option>
+                <option value="5">Mỗi 5 phút</option>
+                <option value="10" selected>Mỗi 10 phút</option>
+                <option value="30">Mỗi 30 phút</option>
+                <option value="60">Mỗi 60 phút</option>
+              </select>
+            </div>
+
+            <ul class="ai-log-list" id="aiLogList">
+              <li>
+                <span class="log-left"><span class="log-dot info"></span><span>Đang đồng bộ lịch sử quét AI từ Firebase...</span></span>
+                <span class="log-time">--:--</span>
+              </li>
+            </ul>
+          </section>
+        </aside>
+      </div>
+
+      <div class="footer">
+        <div class="footer-top">
+          <span id="lastSyncFoot">Đồng bộ: --:--:--</span>
+          <span>GREEN GUARD • ESP32-S3 AI Vision</span>
+        </div>
+        <p class="footer-note">done with all one's heart.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= THANH ĐIỀU HƯỚNG NỔI LIQUID GLASS (5 MỤC) ================= -->
+  <nav class="glass-dock-wrap" aria-label="Điều hướng chính">
+    <div class="glass-dock" id="glassDock">
+      <div class="dock-indicator" id="dockIndicator" aria-hidden="true"></div>
+
+      <a href="index.html" class="dock-item" id="navLive">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7" rx="1.8"/><rect x="14" y="3" width="7" height="7" rx="1.8"/>
+          <rect x="14" y="14" width="7" height="7" rx="1.8"/><rect x="3" y="14" width="7" height="7" rx="1.8"/>
+        </svg>
+        <span>Trực tiếp</span>
+      </a>
+
+      <a href="camera.html" class="dock-item active" id="navCamera" aria-current="page">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/>
+          <circle cx="12" cy="13" r="3"/>
+        </svg>
+        <span>Camera AI</span>
+      </a>
+
+      <a href="index.html#stats" class="dock-item" id="navStats">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>
+        </svg>
+        <span>Thống kê</span>
+      </a>
+
+      <a href="index.html#chat" class="dock-item" id="navChat">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+        </svg>
+        <span>Chatbot</span>
+      </a>
+
+      <a href="contact.html" class="dock-item" id="navContact">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+          <polyline points="22,6 12,13 2,6"/>
+        </svg>
+        <span>Liên hệ</span>
+      </a>
+    </div>
+  </nav>
+
+  <script>
+    const DB_URL = "https://smart-iot-fcbfb-default-rtdb.asia-southeast1.firebasedatabase.app";
+
+    let camMode = "snap"; // "snap" (Firebase Base64) | "live" (LAN MJPEG)
+    let isDemoMode = false;
+    let activeDemoKey = "healthy";
+    let aiData = {};
+    let cachedImageUri = "";
+    let lastImageKey = "";
+    let demoScanTimer = null;
+
+    const $ = id => document.getElementById(id);
+
+    // ===== ẢNH LÁ MINH HỌA CHẤT LƯỢNG CAO CHO CHẾ ĐỘ MÔ PHỎNG =====
+    function makeDemoLeafSvg(type) {
+      const spots = type === "spot"
+        ? `<circle cx="315" cy="185" r="14" fill="#78350f" opacity="0.88"/><circle cx="315" cy="185" r="20" fill="#f59e0b" opacity="0.32"/>
+           <circle cx="365" cy="230" r="11" fill="#78350f" opacity="0.85"/><circle cx="365" cy="230" r="17" fill="#fbbf24" opacity="0.3"/>
+           <circle cx="275" cy="245" r="9" fill="#92400e" opacity="0.82"/><circle cx="340" cy="150" r="8" fill="#78350f" opacity="0.8"/>`
+        : type === "pest"
+          ? `<path d="M372 150 Q355 168 378 186 Q398 176 402 156 Z" fill="#06120e"/>
+             <circle cx="285" cy="205" r="11" fill="#06120e"/><circle cx="330" cy="255" r="8" fill="#06120e"/>
+             <path d="M225 270 Q255 282 295 292" stroke="#b45309" stroke-width="10" stroke-linecap="round" opacity="0.72" fill="none"/>
+             <g transform="translate(335,172) rotate(22)">
+               <ellipse cx="0" cy="0" rx="8" ry="6" fill="#bef264"/><ellipse cx="12" cy="1" rx="8" ry="6" fill="#a3e635"/>
+               <ellipse cx="24" cy="0" rx="8" ry="6" fill="#84cc16"/><ellipse cx="36" cy="-1" rx="7" ry="5.5" fill="#65a30d"/>
+               <circle cx="40" cy="-3" r="1.4" fill="#0f172a"/>
+             </g>`
+          : "";
+
+      const leafFill = type === "pest" ? "#22c55e" : (type === "spot" ? "#16a34a" : "#10b981");
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400">
+          <defs>
+            <radialGradient id="bg" cx="50%" cy="45%" r="65%">
+              <stop offset="0%" stop-color="#0f2922"/><stop offset="100%" stop-color="#040a0c"/>
+            </radialGradient>
+            <linearGradient id="lf" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#6ee7b7"/><stop offset="45%" stop-color="${leafFill}"/><stop offset="100%" stop-color="#065f46"/>
+            </linearGradient>
+          </defs>
+          <rect width="640" height="400" fill="url(#bg)"/>
+          <circle cx="320" cy="200" r="150" fill="rgba(52,211,153,0.08)"/>
+          <path d="M165 325 C175 180, 275 85, 455 75 C445 240, 355 320, 195 318 Z" fill="url(#lf)" stroke="#a7f3d0" stroke-opacity="0.35" stroke-width="2"/>
+          <path d="M145 345 C225 275, 325 180, 440 90" stroke="#d1fae5" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.72"/>
+          <path d="M245 258 L260 185 M295 215 L312 145 M345 170 L362 115 M272 238 L345 248 M320 194 L390 202" stroke="#d1fae5" stroke-width="2" stroke-linecap="round" opacity="0.45"/>
+          ${spots}
+        </svg>`;
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    }
+
+    const DEMO_CASES = {
+      healthy: {
+        hasPlant: true, healthy: true, status: "KHOE_MANH",
+        label: "Lá xanh tươi, phát triển khỏe mạnh",
+        confidence: 96, severity: "Không", model: "gemini-3.8-flash",
+        advice: "Bề mặt lá đồng đều, không phát hiện đốm nấm hay dấu vết sâu cắn. Duy trì chế độ tưới AUTO hiện tại và kiểm tra lại sau 1–2 ngày.",
+        img: makeDemoLeafSvg("healthy")
+      },
+      spot: {
+        hasPlant: true, healthy: false, status: "CANH_BAO",
+        label: "Phát hiện bệnh đốm lá do nấm",
+        confidence: 89, severity: "Trung bình", model: "gemini-3.8-flash",
+        advice: "Cắt tỉa sớm các lá có đốm nâu viền vàng, hạn chế tưới lên mặt lá vào buổi tối và phun dầu Neem hoặc dung dịch nấm sinh học.",
+        img: makeDemoLeafSvg("spot")
+      },
+      pest: {
+        hasPlant: true, healthy: false, status: "NGUY_HIEM",
+        label: "Sâu ăn lá & cháy mép lá cần xử lý",
+        confidence: 94, severity: "Nặng", model: "gemini-3.8-flash",
+        advice: "Kiểm tra ngay mặt dưới tán lá để bắt sâu thủ công, loại bỏ lá thủng nặng và phun chế phẩm sinh học BT (Bacillus thuringiensis) vào chiều mát.",
+        img: makeDemoLeafSvg("pest")
+      }
+    };
+
+    function formatTimeNow() {
+      return new Date().toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+    }
+
+    function updateDockIndicator() {
+      const indicator = $("dockIndicator");
+      const dock = $("glassDock");
+      const activeEl = document.querySelector(".dock-item.active");
+      if (!indicator || !dock || !activeEl) return;
+      const padLeft = parseFloat(getComputedStyle(dock).paddingLeft) || 5;
+      indicator.style.width = `${activeEl.offsetWidth}px`;
+      indicator.style.transform = `translate3d(${activeEl.offsetLeft - padLeft}px, 0, 0)`;
+    }
+
+    // ===== HIỂN THỊ ẢNH / LIVE LAN =====
+    const elImg = $("camImg");
+    const elPh  = $("camPlaceholder");
+    const elPhText = $("camPhText");
+
+    elImg.onerror = () => {
+      elImg.classList.remove("show");
+      elPh.style.display = "flex";
+      if (camMode === "live" && location.protocol === "https:") {
+        elPhText.innerHTML = "Trình duyệt chặn luồng <b>HTTP</b> trên trang <b>HTTPS</b>.<br>Hãy dùng tab <b>Ảnh chẩn đoán</b> hoặc bấm nút <b>Mở LAN</b> bên dưới.";
+      } else if (camMode === "live") {
+        elPhText.innerHTML = "Không kết nối được Live LAN.<br>Đảm bảo thiết bị dùng chung Wi-Fi với mạch ESP32-S3.";
+      }
+    };
+
+    function updateMediaView() {
+      if (isDemoMode) {
+        const dc = DEMO_CASES[activeDemoKey] || DEMO_CASES.healthy;
+        elImg.src = dc.img;
+        elImg.classList.add("show");
+        elPh.style.display = "none";
+        $("camModeHud").textContent = "Chế độ: Ảnh mô phỏng AI";
+        return;
+      }
+
+      if (camMode === "live") {
+        $("camModeHud").textContent = "Chế độ: Live Stream LAN (:81)";
+        const sUrl = aiData.streamUrl || "";
+        if (sUrl.startsWith("http://") || sUrl.startsWith("https://")) {
+          if (elImg.dataset.src !== sUrl) {
+            elImg.dataset.src = sUrl;
+            elImg.src = sUrl;
+          }
+          elImg.classList.add("show");
+          elPh.style.display = "none";
+        } else {
+          elImg.classList.remove("show");
+          elPh.style.display = "flex";
+          elPhText.innerHTML = "Chưa nhận được địa chỉ IP từ mạch ESP32-S3 Camera.";
+        }
+        return;
+      }
+
+      $("camModeHud").textContent = "Chế độ: Ảnh lưu Firebase";
+      if (cachedImageUri.startsWith("data:image/")) {
+        if (elImg.dataset.src !== lastImageKey) {
+          elImg.dataset.src = lastImageKey;
+          elImg.src = cachedImageUri;
+        }
+        elImg.classList.add("show");
+        elPh.style.display = "none";
+      } else {
+        elImg.classList.remove("show");
+        elPh.style.display = "flex";
+        elPhText.innerHTML = "Chưa có ảnh chẩn đoán trên Firebase.<br>Bấm <b>Quét AI sâu bệnh ngay</b> hoặc bật <b>Mô phỏng AI</b>.";
+      }
+    }
+
+    function setCamMode(mode) {
+      camMode = mode;
+      $("tabSnap").classList.toggle("active", mode === "snap");
+      $("tabLive").classList.toggle("active", mode === "live");
+      elImg.dataset.src = "";
+      updateMediaView();
+    }
+
+    // ===== HIỂN THỊ CHẨN ĐOÁN AI =====
+    function renderDiagnosis(d) {
+      const scanning = Boolean(d.scanning);
+      const st = d.status || "SAN_SANG";
+      const conf = Math.max(0, Math.min(100, Number(d.confidence || 0)));
+
+      // Vòng tròn độ tin cậy (r=32 => chu vi ~201.06)
+      const circ = 2 * Math.PI * 32;
+      const ring = $("confRingFg");
+      ring.style.strokeDasharray = circ.toFixed(1);
+      ring.style.strokeDashoffset = (circ * (1 - (scanning ? 0.25 : conf / 100))).toFixed(1);
+      $("diagConfNum").textContent = scanning ? "..." : `${conf}%`;
+
+      const diagCard = $("diagCard");
+      const diagBadge = $("diagBadge");
+      const viewport = $("camViewport");
+      const scanBtn = $("btnScanNow");
+      const scanTxt = $("btnScanText");
+
+      diagCard.classList.remove("st-warn", "st-danger", "st-scan");
+      viewport.classList.toggle("is-scanning", scanning);
+
+      if (scanning) {
+        diagCard.classList.add("st-scan");
+        diagBadge.className = "diag-pill scan";
+        diagBadge.textContent = "Đang phân tích ảnh...";
+        ring.style.stroke = "#38bdf8";
+        scanBtn.disabled = true;
+        scanTxt.textContent = "ESP32-S3 đang chụp & phân tích...";
+      } else {
+        scanBtn.disabled = false;
+        scanTxt.textContent = "Quét AI sâu bệnh ngay";
+
+        if (st === "KHOE_MANH") {
+          diagBadge.className = "diag-pill";
+          diagBadge.textContent = "Lá khỏe mạnh";
+          ring.style.stroke = "#34d399";
+        } else if (st === "CANH_BAO") {
+          diagCard.classList.add("st-warn");
+          diagBadge.className = "diag-pill warn";
+          diagBadge.textContent = "Cảnh báo sâu / bệnh";
+          ring.style.stroke = "#fbbf24";
+        } else if (st === "NGUY_HIEM") {
+          diagCard.classList.add("st-danger");
+          diagBadge.className = "diag-pill danger";
+          diagBadge.textContent = "Nguy hiểm • Xử lý ngay";
+          ring.style.stroke = "#fb7185";
+        } else {
+          diagBadge.className = "diag-pill idle";
+          diagBadge.textContent = st === "KHONG_THAY_CAY" ? "Không thấy lá cây" : (st === "LOI" ? "Lỗi kết nối AI" : "Sẵn sàng");
+          ring.style.stroke = "#94a3b8";
+        }
+      }
+
+      $("diagLabel").textContent = d.label || "Chưa có dữ liệu chẩn đoán";
+      $("diagSeverity").textContent = d.severity || "Không";
+      $("diagPlant").textContent = d.hasPlant === false ? "Không thấy lá" : (d.hasPlant ? "Đã nhận diện lá" : "--");
+      $("diagModel").textContent = d.model ? String(d.model).replace("gemini-", "G-") : "Gemini";
+      $("diagAdvice").textContent = d.advice || "Chưa có khuyến nghị xử lý.";
+      $("camTimeSub").textContent = `Lần quét gần nhất: ${d.lastScan || "--:--:--"}`;
+      $("camIpTag").textContent = d.camIp ? `IP: ${d.camIp}` : (isDemoMode ? "DEMO • OV5640" : "IP: --");
+
+      const lanBtn = $("btnOpenLan");
+      if (d.camIp && !isDemoMode) {
+        lanBtn.href = `http://${d.camIp}`;
+        lanBtn.classList.remove("disabled");
+      } else {
+        lanBtn.href = "#";
+        lanBtn.classList.add("disabled");
+      }
+
+      // Badge trạng thái đầu trang
+      const conn = $("camConnBadge");
+      const connTxt = $("camConnText");
+      conn.className = "status-badge";
+      if (isDemoMode) {
+        conn.classList.add("demo");
+        connTxt.textContent = "Chế độ Mô phỏng";
+      } else if (scanning) {
+        conn.classList.add("scanning");
+        connTxt.textContent = "AI đang phân tích";
+      } else if (d.camIp) {
+        conn.classList.add("online");
+        connTxt.textContent = "ESP32-S3 Sẵn sàng";
+      } else {
+        conn.classList.add("offline");
+        connTxt.textContent = "Chờ ESP32-S3";
+      }
+    }
+
+    // ===== KÍCH HOẠT QUÉT AI =====
+    async function triggerAiScan() {
+      if (isDemoMode) {
+        if (demoScanTimer) clearTimeout(demoScanTimer);
+        const dc = DEMO_CASES[activeDemoKey] || DEMO_CASES.healthy;
+        renderDiagnosis({ ...dc, scanning: true, lastScan: formatTimeNow() });
+        demoScanTimer = setTimeout(() => {
+          renderDiagnosis({ ...dc, scanning: false, lastScan: formatTimeNow() });
+          prependLocalAiLog(dc.healthy, `[MÔ PHỎNG] ${dc.label} (${dc.confidence}%)`);
+        }, 1700);
+        return;
+      }
+
+      $("btnScanNow").disabled = true;
+      $("btnScanText").textContent = "Đang gửi lệnh tới ESP32-S3...";
+      $("camViewport").classList.add("is-scanning");
+      try {
+        await fetch(`${DB_URL}/plant/aiControl.json`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ scanNow: true })
+        });
+      } catch (e) {
+        $("btnScanNow").disabled = false;
+        $("btnScanText").textContent = "Quét AI sâu bệnh ngay";
+        $("camViewport").classList.remove("is-scanning");
+        alert("Không thể gửi lệnh quét lên Firebase. Kiểm tra kết nối mạng!");
+      }
+    }
+
+    async function updateAutoInterval(minutesStr) {
+      if (isDemoMode) return;
+      const mins = Math.max(0, Number(minutesStr) || 0);
+      try {
+        await fetch(`${DB_URL}/plant/aiControl.json`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ autoIntervalMin: mins })
+        });
+      } catch (e) {}
+    }
+
+    // ===== ĐỒNG BỘ FIREBASE =====
+    async function pollFirebaseAi() {
+      if (isDemoMode) return;
+      try {
+        const ts = Date.now();
+        const [aiRes, ctrlRes] = await Promise.all([
+          fetch(`${DB_URL}/plant/ai.json?t=${ts}`, { cache: "no-store" }),
+          fetch(`${DB_URL}/plant/aiControl.json?t=${ts}`, { cache: "no-store" })
+        ]);
+
+        if (ctrlRes.ok) {
+          const ctrl = await ctrlRes.json();
+          if (ctrl && ctrl.autoIntervalMin !== undefined) {
+            const sel = $("autoIntervalSelect");
+            if (document.activeElement !== sel) sel.value = String(ctrl.autoIntervalMin);
+          }
+        }
+
+        if (aiRes.ok) {
+          const d = await aiRes.json();
+          if (d) {
+            aiData = d;
+            renderDiagnosis(d);
+
+            const key = String(d.imageTs || d.lastScan || "");
+            if (key && key !== lastImageKey) {
+              const imgRes = await fetch(`${DB_URL}/plant/aiImage.json?t=${ts}`, { cache: "no-store" });
+              if (imgRes.ok) {
+                const uri = await imgRes.json();
+                if (typeof uri === "string" && uri.startsWith("data:image/")) {
+                  cachedImageUri = uri;
+                  lastImageKey = key;
+                }
+              }
+            }
+            updateMediaView();
+          }
+        }
+        $("lastSyncFoot").textContent = `Đồng bộ: ${formatTimeNow()}`;
+      } catch (e) {
+        $("camConnBadge").className = "status-badge offline";
+        $("camConnText").textContent = "Mất kết nối mạng";
+      }
+    }
+
+    function prependLocalAiLog(healthy, text) {
+      const list = $("aiLogList");
+      const li = document.createElement("li");
+      li.innerHTML = `<span class="log-left"><span class="log-dot ${healthy ? "ok" : "bad"}"></span><span>${text}</span></span><span class="log-time">${formatTimeNow()}</span>`;
+      list.prepend(li);
+    }
+
+    async function pollAiLogs() {
+      if (isDemoMode) return;
+      try {
+        const res = await fetch(`${DB_URL}/plant/logs.json?orderBy=%22$key%22&limitToLast=3&t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) return;
+        const raw = await res.json();
+        const items = [];
+        if (raw && typeof raw === "object") {
+          Object.keys(raw).forEach(dk => {
+            const day = raw[dk];
+            if (!day || typeof day !== "object") return;
+            Object.keys(day).forEach(k => {
+              const it = day[k];
+              if (!it || it.source !== "ESP32_S3_AI") return;
+              items.push({
+                ts: Number(it.ts) || 0,
+                time: it.timeStr || k.slice(0, 8).replace(/-/g, ":"),
+                ok: it.event === "AI_LEAF_HEALTHY",
+                detail: String(it.detail || "").replace(/</g, "&lt;")
+              });
+            });
+          });
+        }
+        items.sort((a, b) => b.ts - a.ts);
+        $("aiLogCount").textContent = `${items.length} lần`;
+        const list = $("aiLogList");
+        if (items.length === 0) {
+          list.innerHTML = `<li><span class="log-left"><span class="log-dot info"></span><span>Chưa có lần quét AI nào được lưu.</span></span><span class="log-time">--:--</span></li>`;
+          return;
+        }
+        list.innerHTML = items.slice(0, 12).map(x => `
+          <li>
+            <span class="log-left"><span class="log-dot ${x.ok ? "ok" : "bad"}"></span><span>${x.detail}</span></span>
+            <span class="log-time">${x.time}</span>
+          </li>`).join("");
+      } catch (e) {}
+    }
+
+    // ===== MÔ PHỎNG AI =====
+    function toggleDemoMode() {
+      isDemoMode = !isDemoMode;
+      $("btnDemoToggle").classList.toggle("is-active", isDemoMode);
+      $("btnDemoLabel").textContent = isDemoMode ? "Đang mô phỏng" : "Mô phỏng AI";
+      $("demoPanel").classList.toggle("open", isDemoMode);
+      if (isDemoMode) {
+        applyDemo(activeDemoKey);
+      } else {
+        elImg.dataset.src = "";
+        pollFirebaseAi();
+        pollAiLogs();
+      }
+    }
+
+    function applyDemo(key) {
+      activeDemoKey = DEMO_CASES[key] ? key : "healthy";
+      document.querySelectorAll(".demo-chip[data-demo]").forEach(b => {
+        b.classList.toggle("active", b.getAttribute("data-demo") === activeDemoKey);
+      });
+      const dc = DEMO_CASES[activeDemoKey];
+      renderDiagnosis({ ...dc, scanning: false, lastScan: formatTimeNow() });
+      updateMediaView();
+      $("aiLogCount").textContent = "Mô phỏng";
+      $("aiLogList").innerHTML = `<li><span class="log-left"><span class="log-dot ${dc.healthy ? "ok" : "bad"}"></span><span>[MÔ PHỎNG] ${dc.label} (${dc.confidence}%)</span></span><span class="log-time">${formatTimeNow()}</span></li>`;
+    }
+
+    // ===== TIỆN ÍCH LIGHTBOX, TẢI ẢNH & CHUYỂN HỎI CHATBOT =====
+    function openLightbox() {
+      if (!elImg.classList.contains("show") || !elImg.src) return;
+      $("lightboxImg").src = elImg.src;
+      $("lightboxCaption").textContent = `${$("diagLabel").textContent} • ${$("camTimeSub").textContent}`;
+      $("camLightbox").classList.add("open");
+    }
+
+    function closeLightbox() {
+      $("camLightbox").classList.remove("open");
+    }
+
+    function downloadCurrentImage() {
+      if (!elImg.classList.contains("show") || !elImg.src) {
+        alert("Chưa có ảnh để lưu. Hãy bấm Quét AI hoặc bật Mô phỏng trước.");
+        return;
+      }
+      const a = document.createElement("a");
+      a.href = elImg.src;
+      a.download = `greenguard-leaf-${Date.now()}.${elImg.src.startsWith("data:image/svg") ? "svg" : "jpg"}`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    function askGardenAssistantAboutLeaf() {
+      const lbl = $("diagLabel").textContent || "lá cây";
+      const sev = $("diagSeverity").textContent || "";
+      const adv = $("diagAdvice").textContent || "";
+      const prompt = `Camera AI vừa chẩn đoán lá cây: "${lbl}" (mức độ: ${sev}). Gợi ý ban đầu: ${adv}. Hãy hướng dẫn chi tiết từng bước chăm sóc và phòng ngừa an toàn cho cây.`;
+      try { sessionStorage.setItem("ggPendingChatPrompt", prompt.slice(0, 490)); } catch (e) {}
+      window.location.href = "index.html#chat";
+    }
+
+    // Hiệu ứng kính Liquid Glass theo chuột trên PC
+    function initGlassGlow() {
+      document.querySelectorAll(".liquid-glass").forEach(card => {
+        card.addEventListener("pointermove", e => {
+          if (e.pointerType !== "mouse") return;
+          const r = card.getBoundingClientRect();
+          card.style.setProperty("--mx", `${(e.clientX - r.left).toFixed(1)}px`);
+          card.style.setProperty("--my", `${(e.clientY - r.top).toFixed(1)}px`);
+          card.style.setProperty("--glow-opacity", "1");
+        });
+        card.addEventListener("pointerleave", e => {
+          if (e.pointerType !== "mouse") return;
+          card.style.setProperty("--glow-opacity", "0");
+        });
+      });
+    }
+
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeLightbox(); });
+    window.addEventListener("resize", updateDockIndicator);
+    window.addEventListener("load", updateDockIndicator);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(updateDockIndicator);
+
+    initGlassGlow();
+    pollFirebaseAi();
+    pollAiLogs();
+    setInterval(pollFirebaseAi, 2500);
+    setInterval(pollAiLogs, 12000);
+    requestAnimationFrame(updateDockIndicator);
+  </script>
+</body>
+</html>
